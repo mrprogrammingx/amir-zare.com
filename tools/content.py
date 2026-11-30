@@ -341,7 +341,7 @@ PROJECTS = [
         ],
         "impact": ["Running as a live demo with a published sample site."],
         "tech": ["Python", "FastAPI", "SQLite", "Content Security Policy"],
-        "links": [("Live demo", "https://agentpages-sites.amir-zare.com/"), ("Sample site", "https://agentpages-sites.amir-zare.com/s/tgzpvjmfzujwjk3d/")],
+        "links": [("Live demo", "https://agentack.site/"), ("Sample site", "https://sites.agentack.site/s/tgzpvjmfzujwjk3d/")],
         "note": "The source code is in a private repository.",
     },
     {
