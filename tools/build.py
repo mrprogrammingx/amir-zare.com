@@ -245,7 +245,7 @@ def header(home, active=None, lang="en", alts=None):
 # not by script.js, so the page doesn't jump. Dismissing stores AP_BAR_KEY; AP_BAR_HEAD runs in <head> before the body is
 # parsed and adds .ap-bar-off to <html>, so a dismissed bar never flashes. Bump the key's -vN for a new announcement.
 AP_BAR_KEY = "ap-bar-dismissed-v1"
-AP_BAR_URL = "https://agentpages.amir-zare.com/?utm_source=amir-zare&amp;utm_medium=banner"
+AP_BAR_URL = "https://agentack.site/?utm_source=amir-zare&amp;utm_medium=banner"
 AP_BAR_HEAD = (f'<script>try{{if(localStorage.getItem("{AP_BAR_KEY}"))document.documentElement.classList.add("ap-bar-off")}}'
                'catch(e){}</script>')
 
@@ -2206,13 +2206,13 @@ def privacy_page():
         <section class="pg-sec">
           <h2>AgentPages</h2>
           <p><a href="/projects/agentpages/">AgentPages</a> is a project by Amir Zare that publishes websites for people and AI agents. Its home page
-          (agentpages-sites.amir-zare.com) and API page (agentpages-api.amir-zare.com) use the same Google Analytics and Microsoft Clarity
+          and API documentation (agentack.site) use the same Google Analytics and Microsoft Clarity
           measurement described above, with the same retention and choices. Analytics events there record actions such as requesting a trial key or
           keeping a site, never the API key, email address, or site address itself.</p>
           <ul class="pg-list">
-            <li>The dashboard (agentpages-api.amir-zare.com/dashboard) uses Google Analytics page views only. Clarity doesn&rsquo;t run there, so it
+            <li>The dashboard (agentack.site/dashboard) uses Google Analytics page views only. Clarity doesn&rsquo;t run there, so it
             never records API keys.</li>
-            <li>Websites published with AgentPages (addresses under /s/) have no analytics from this site.</li>
+            <li>Websites published with AgentPages (addresses under sites.agentack.site/s/) have no analytics from this site.</li>
           </ul>
           <p>This section covers analytics only. For questions about data AgentPages keeps to run the service, such as published sites and API keys,
           email <a href="mailto:{SITE["email"]}">{SITE["email"]}</a>.</p>
