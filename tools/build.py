@@ -675,7 +675,8 @@ def all_projects_button():
 # cover_image and tags (optional: updated, seo_title for a <title> under 70 characters). Keys only dev.to uses (published, canonical_url, series, ...) are ignored:
 # each post's canonical URL is its own page here. Images referenced by a relative path (./x.png, x.png) must be in
 # images/ and are served from /images/. A paragraph that is only !video[Caption](/images/x.mp4 "/images/x-poster.jpg")
-# embeds that video with the project-page player (in the RSS feed it becomes a link). English only.
+# embeds that video with the project-page player (in the RSS feed it becomes a link). A paragraph that is only
+# !tweet[Text](https://x.com/user/status/123 "Name (@user) · date") embeds a post on X (in the feed: a quote). English only.
 
 BLOG_DIR = ROOT / "content" / "blog"
 BLOG_TITLE = "Blog | Amir Zare"
@@ -735,6 +736,16 @@ def post_video(src, poster, caption):
     return video_figure(src, poster, "Demo video", caption)
 
 
+def post_tweet(quote, url):
+    """!tweet[...] in a post: X's own embed in the site's theme (same rule as script.js), only on pages that use it.
+    The quote and the link under it stay if widgets.js is blocked or fails."""
+    theme = ('<script>(function(q){var t;try{t=localStorage.getItem("site-theme")}catch(e){}'
+             'q.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")'
+             '})(document.currentScript.previousElementSibling)</script>')
+    return (f'<figure class="post-fig">{quote}{theme}<script async src="https://platform.twitter.com/widgets.js"></script>'
+            f'<figcaption><a href="{url}" target="_blank" rel="noopener">View this post on X</a></figcaption></figure>')
+
+
 def feed_video(post_url):
     """Feed readers mostly strip <video>, so in the RSS feed a video is a link: to the project page that shows the same
     video, if there is one, else to the post itself."""
@@ -771,7 +782,7 @@ def load_posts():
             body = "\n".join(lines[1:])
         for sentence in [title, str(meta["description"])] + body.split("\n"):
             kb_check_private(f"content/blog/{f.name}", sentence)
-        content, heads = mdl.render(body, blog_url, img_dims, post_video)
+        content, heads = mdl.render(body, blog_url, img_dims, post_video, post_tweet)
         feed_html, _ = mdl.render(body, blog_url, img_dims, feed_video(f"{SITE['url']}/blog/{f.stem}/"))
         words = len(mdl.plain_text(body).split())
         cover = blog_url(meta.get("cover_image") or "")
@@ -1238,10 +1249,14 @@ def sync_existing(path, home=False):
 # ---------------------------------------------------------------- site files
 
 def sitemap(paths):
+    # posts carry their own date, and the blog index that of its latest change; the other pages share LASTMOD
+    dates = {f"/blog/{post['slug']}/": post["updated"].isoformat() for post in POSTS}
+    if dates:
+        dates["/blog/"] = max(dates.values())
     rows = "".join(f'''
   <url>
     <loc>{SITE["url"]}{p}</loc>
-    <lastmod>{LASTMOD}</lastmod>
+    <lastmod>{dates.get(p, LASTMOD)}</lastmod>
     <changefreq>{freq}</changefreq>
     <priority>{prio}</priority>
   </url>''' for p, freq, prio in paths)

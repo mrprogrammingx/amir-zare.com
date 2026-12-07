@@ -38,7 +38,14 @@
     "slug": "blog",
     "title": "Blog",
     "subtitle": "Notes on data engineering, AI systems, and building in public",
-    "image": "/images/ask-about-amir-cover.jpg",
+    "image": "/images/agentack-cover.jpg",
+    "fit": "cover"
+  },
+  {
+    "slug": "blog-agentack-ask-claude-for-a-website",
+    "title": "AgenTack: Ask Claude for a Website, Get a Live Link",
+    "subtitle": "An MCP server that lets Claude publish the websites it writes. How to connect it, what it hosts, and a demo made from one sentence.",
+    "image": "/images/agentack-cover.jpg",
     "fit": "cover"
   },
   {

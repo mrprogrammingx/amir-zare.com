@@ -4,12 +4,17 @@ Supports what the posts use: front matter, ATX headings, paragraphs, emphasis, i
 (a paragraph that is only an image becomes a <figure>), fenced code blocks, block quotes, nested lists,
 horizontal rules and GitHub-style tables. Raw HTML in the source is escaped, not passed through.
 
-One extension: a paragraph that is only
+Two extensions. A paragraph that is only
 
     !video[Caption](/images/demo.mp4 "/images/demo-poster.jpg")
 
 embeds a local video (the poster in the title slot is optional). render() hands it to its video callback;
-without one it becomes a plain link to the file.
+without one it becomes a plain link to the file. And a paragraph that is only
+
+    !tweet[The post's text](https://x.com/user/status/123 "Name (@user) · December 7, 2026")
+
+quotes a post on X, in the markup X's widgets.js turns into an embed (a backslash at the end of a line is a line break).
+render() hands the quote to its tweet callback, which adds the script; without one the quote stays as it is.
 """
 import html
 import re
@@ -106,21 +111,23 @@ LIST_ITEM = re.compile(r"^(\s*)([-*+]|\d{1,9}[.)])\s+(.*)$")
 TABLE_SEP = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$")
 VIDEO = re.compile(r'!video\[([^\]]*)\]\(\s*<?([^\s)>]+)>?(?:\s+"([^"]*)")?\s*\)')
 
+TWEET = re.compile(r'!tweet\[([^\]]+)\]\(\s*(https://(?:x|twitter)\.com/\w+/status/\d+)\s+"([^"]+?) · ([^"]+)"\s*\)')
 
-def render(md, url_for=lambda u: u, img_attrs=lambda src: "", video=None):
+
+def render(md, url_for=lambda u: u, img_attrs=lambda src: "", video=None, tweet=None):
     """Markdown -> (html, headings[(level, id, text)]). Headings are shifted so the largest one is <h2>
     (the page title is the only <h1>). video(src, poster, caption_html) renders a !video[...] paragraph
-    (src and poster already passed through url_for; poster may be "")."""
+    (src and poster already passed through url_for; poster may be ""). tweet(quote_html, url) renders a !tweet[...] one."""
     lines = md.replace("\r\n", "\n").replace("\t", "    ").split("\n")
     levels = [len(m.group(1)) for line in lines if (m := HEADING.match(line))]
     shift = 2 - min(levels) if levels else 0
     out, heads, used = [], [], set()
-    _blocks(lines, out, heads, used, shift, (url_for, img_attrs, video))
+    _blocks(lines, out, heads, used, shift, (url_for, img_attrs, video, tweet))
     return "\n".join(out), heads
 
 
 def _blocks(lines, out, heads, used, shift, url_for):
-    # url_for here is the (url_for, img_attrs, video) tuple passed down from render()
+    # url_for here is the (url_for, img_attrs, video, tweet) tuple passed down from render()
     i, para = 0, []
     inline = lambda t: render_inline(t, url_for[0], url_for[1])
 
@@ -128,6 +135,7 @@ def _blocks(lines, out, heads, used, shift, url_for):
         if para:
             text = "\n".join(para).strip()
             only_video = VIDEO.fullmatch(text)
+            only_tweet = TWEET.fullmatch(text)
             only_img = re.fullmatch(r'!\[[^\]]*\]\(\s*<?[^\s)>]+>?(?:\s+"([^"]*)")?\s*\)', text)
             if only_video:
                 cap, src = only_video.group(1), url_for[0](only_video.group(2))
@@ -136,6 +144,13 @@ def _blocks(lines, out, heads, used, shift, url_for):
                     out.append(url_for[2](src, poster, inline(cap) if cap else ""))
                 else:
                     out.append(f'<p><a href="{html.escape(src)}">{inline(cap) if cap else "Watch the video"}</a></p>')
+            elif only_tweet:
+                words, url, author, date = only_tweet.groups()
+                quote = (f'<blockquote class="twitter-tweet" data-align="center" data-dnt="true" data-theme="dark"><p lang="en" dir="ltr">{inline(words)}</p>'
+                         f'&mdash; {html.escape(author)} <a href="{url}" target="_blank" rel="noopener">{html.escape(date)}</a></blockquote>')
+                out.append(url_for[3](quote, url) if url_for[3] else quote)
+            elif text.startswith("!tweet["):
+                raise ValueError(f'can\'t read {text!r}: use !tweet[text](https://x.com/user/status/123 "Name (@user) · date")')
             elif only_img:
                 # a paragraph that is only an image becomes a figure; its caption is the image title, if any
                 # (not the alt text, which screen readers already read)
@@ -267,6 +282,7 @@ def plain_text(md):
     """Rough plain text of a Markdown body (for word counts)."""
     md = re.sub(r"```.*?```", " ", md, flags=re.S)
     md = VIDEO.sub(r"\1", md)
+    md = TWEET.sub(r"\1", md)
     md = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", md)
     md = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", md)
     return re.sub(r"[#>*_`|~-]", " ", md)

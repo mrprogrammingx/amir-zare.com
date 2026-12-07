@@ -5,8 +5,56 @@
     <link>https://amirzare.com/blog/</link>
     <description>Notes from Amir Zare on data engineering, AI systems, and what it takes to make them reliable in production.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 25 Nov 2026 08:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 08:00:00 +0000</lastBuildDate>
     <atom:link href="https://amirzare.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>AgenTack: Ask Claude for a Website, Get a Live Link</title>
+      <link>https://amirzare.com/blog/agentack-ask-claude-for-a-website/</link>
+      <guid isPermaLink="true">https://amirzare.com/blog/agentack-ask-claude-for-a-website/</guid>
+      <pubDate>Tue, 08 Dec 2026 08:00:00 +0000</pubDate>
+      <description>An MCP server that lets Claude publish the websites it writes. How to connect it, what it hosts, and a demo made from one sentence.</description>
+      <category>claude</category>
+      <category>mcp</category>
+      <category>ai</category>
+      <category>webdev</category>
+      <content:encoded><![CDATA[<p><img src="https://amirzare.com/images/agentack-cover.jpg" alt=""></p>
+<p><a href="https://agentack.app" target="_blank" rel="noopener">AgenTack</a> is an MCP server that lets Claude publish the websites it writes. You ask for a site, and instead of a block of HTML you get a live link like <a href="https://yerevan-running-club.agentack.site" target="_blank" rel="noopener">yerevan-running-club.agentack.site</a> that anyone can open.</p>
+<h2 id="the-last-step-was-always-yours">The last step was always yours</h2>
+<p>Claude is good at writing a landing page, a portfolio or an event page. Getting that page online is still on you: copy the code, make a repo, pick a host, deploy, set a domain. For a one-page site that takes longer than writing it did.</p>
+<p>AgenTack removes that step. Claude writes the files and puts them online in the same conversation, and can update them later at the same address.</p>
+<h2 id="what-agentack-is">What AgenTack is</h2>
+<p>AgenTack is a remote MCP (Model Context Protocol) server at <code>https://mcp.agentack.app/mcp</code>. MCP is the open standard Claude uses to call outside tools, so once AgenTack is connected, Claude can call its tools whenever a request calls for a website.</p>
+<p>It gives Claude eight tools:</p>
+<ul><li><code>create_website</code>: Publish a new static site and return its live URL</li><li><code>update_website</code>: Replace a site's files with a new version at the same address</li><li><code>rename_website</code>: Change a site's address; the old one redirects for 90 days</li><li><code>list_websites</code>: List every site on the account</li><li><code>get_website</code>: Show one site's details and files</li><li><code>delete_website</code>: Take a site down</li><li><code>check_site_name</code>: Check whether an address is free, and suggest one if not</li><li><code>account_status</code>: Show the plan's limits and usage</li></ul>
+<h2 id="connect-it-in-four-steps">Connect it in four steps</h2>
+<p>Setup takes about a minute and needs no API key or code.</p>
+<ol><li>In Claude, open Plugins from the sidebar.</li><li>Search for <a href="https://claude.ai/directory/agentack" target="_blank" rel="noopener">AgenTack</a> and open the connector by Amir Zare.</li><li>Click Connect.</li><li>Enter your email and click Email me a sign-in link. Open the link within 15 minutes and you're back in Claude, connected.</li></ol>
+<p>There is no password. The sign-in link works once, and AgenTack uses your email only to sign you in.</p>
+<h2 id="demo-a-website-for-a-yerevan-running-club">Demo: a website for a Yerevan running club</h2>
+<p>The whole request was one sentence: create a modern website for a Yerevan Running Club, use local and modern pictures.</p>
+<blockquote class="twitter-tweet" data-align="center" data-dnt="true" data-theme="dark"><p lang="en" dir="ltr">I built AgenTack so Claude can publish websites for you.<br>
+<br>
+Connect it once, then ask for a site.<br>
+It is open source and free.<br>
+<br>
+I asked for a Yerevan Running Club website. 30 seconds later it was live:<br>
+yerevan-running-club.agentack.site<br>
+<br>
+Try it: claude.ai/directory/agentack</p>&mdash; Amir Zare (@AmirZareDev) <a href="https://x.com/AmirZareDev/status/2130033263754318285" target="_blank" rel="noopener">December 7, 2026</a></blockquote>
+<p>Claude checked the free address, wrote the page and published it with <code>create_website</code>. The result is live at <a href="https://yerevan-running-club.agentack.site" target="_blank" rel="noopener">yerevan-running-club.agentack.site</a>:</p>
+<ul><li>A full-screen hero, "Run the Pink City.", over Mount Ararat and the Yerevan skyline</li><li>A live countdown to the next group run, on Yerevan time</li><li>A weekly schedule, five route cards (the Cascade, Republic Square, Victory Park and more), an FAQ and a join section</li><li>Real photos of Yerevan from Wikimedia Commons, credited in the footer</li></ul>
+<p>When the club's details change, asking Claude for the edit calls <code>update_website</code>, and the new version goes live at the same link.</p>
+<h2 id="how-it-works-and-what-it-hosts">How it works and what it hosts</h2>
+<p>AgenTack hosts static sites: HTML, CSS, JavaScript, images, fonts and video. Each site gets its own subdomain on agentack.site. There is no server code, database or build step, which keeps publishing to a single tool call.</p>
+<p>Standard account limits:</p>
+<ul><li>Sites: 10</li><li>Files per site: 100</li><li>File size: 1 MiB</li><li>Upload per request: 5 MiB</li><li>Updates: Unlimited</li></ul>
+<p>Free trial accounts have lower limits and no JavaScript, forms or video, and a trial's sites are removed when the trial ends. Pages can load images, styles and fonts from other HTTPS addresses, so a site can use web fonts and hosted photos.</p>
+<h2 id="who-it-s-for">Who it's for</h2>
+<p>AgenTack fits anyone who needs a page online today rather than a web project:</p>
+<ul><li>Small businesses and clubs that want a simple site without a developer</li><li>Founders testing a landing page or waitlist for an idea</li><li>Event organizers who need a page per meetup, workshop or launch</li><li>Developers who want Claude to ship prototypes and demos they can share</li></ul>
+<h2 id="try-it">Try it</h2>
+<p>Connect AgenTack from <a href="https://claude.ai/directory/agentack" target="_blank" rel="noopener">Claude's Plugins page</a>, then ask Claude for any website. More at <a href="https://agentack.app" target="_blank" rel="noopener">agentack.app</a>.</p>]]></content:encoded>
+    </item>
     <item>
       <title>I Added an AI to My Portfolio. Here&#x27;s How I Stopped It From Making Things Up</title>
       <link>https://amirzare.com/blog/ask-about-amir/</link>
