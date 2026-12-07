@@ -5,21 +5,21 @@
   <script>try{if(localStorage.getItem("ap-bar-dismissed-v1"))document.documentElement.classList.add("ap-bar-off")}catch(e){}</script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="index, follow">
-  <title>AgentPages | Amir Zare</title>
-  <meta name="description" content="An HTTP API that lets AI agents publish static websites: an agent sends the site’s files as JSON, gets back a live URL, and can update or delete the site later.">
+  <title>AgenTack | Amir Zare</title>
+  <meta name="description" content="A static-site host and MCP server that publishes websites from chat, API requests, or AI agents. Each site goes live at its own *.agentack.site address.">
   <link rel="canonical" href="https://amir-zare.com/projects/agentpages/">
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Amir Zare">
-  <meta property="og:title" content="AgentPages | Amir Zare">
-  <meta property="og:description" content="An HTTP API that lets AI agents publish static websites: an agent sends the site’s files as JSON, gets back a live URL, and can update or delete the site later.">
+  <meta property="og:title" content="AgenTack | Amir Zare">
+  <meta property="og:description" content="A static-site host and MCP server that publishes websites from chat, API requests, or AI agents. Each site goes live at its own *.agentack.site address.">
   <meta property="og:url" content="https://amir-zare.com/projects/agentpages/">
   <meta property="og:image" content="https://amir-zare.com/images/og/agentpages.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="AgentPages | Amir Zare">
-  <meta name="twitter:description" content="An HTTP API that lets AI agents publish static websites: an agent sends the site’s files as JSON, gets back a live URL, and can update or delete the site later.">
+  <meta name="twitter:title" content="AgenTack | Amir Zare">
+  <meta name="twitter:description" content="A static-site host and MCP server that publishes websites from chat, API requests, or AI agents. Each site goes live at its own *.agentack.site address.">
   <meta name="twitter:image" content="https://amir-zare.com/images/og/agentpages.jpg">
   <link rel="icon" href="/favicon.ico" type="image/x-icon">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -27,23 +27,23 @@
   <link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="stylesheet" href="/styles.css?v=4f755c433d">
+  <link rel="stylesheet" href="/styles.css?v=b979e00a2f">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "CreativeWork",
-      "name": "AgentPages",
-      "headline": "A static-site publishing API for AI agents",
-      "description": "An HTTP API that lets AI agents publish static websites: an agent sends the site’s files as JSON, gets back a live URL, and can update or delete the site later.",
+      "name": "AgenTack",
+      "headline": "Static-site host and MCP server for AI agents",
+      "description": "A static-site host and MCP server that publishes websites from chat, API requests, or AI agents. Each site goes live at its own *.agentack.site address.",
       "url": "https://amir-zare.com/projects/agentpages/",
       "image": "https://amir-zare.com/images/og/agentpages.jpg",
       "dateCreated": "2026",
       "author": {
         "@id": "https://amir-zare.com/#person"
       },
-      "keywords": "Python, FastAPI, SQLite, Content Security Policy"
+      "keywords": "Python, FastAPI, MCP, SQLite, Content Security Policy"
     },
     {
       "@type": "BreadcrumbList",
@@ -63,7 +63,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "AgentPages",
+          "name": "AgenTack",
           "item": "https://amir-zare.com/projects/agentpages/"
         }
       ]
@@ -144,7 +144,7 @@
 <body class="subpage">
   <div id="scroll-progress" aria-hidden="true"></div>
   <section class="ap-bar" id="ap-bar" aria-label="Announcement" data-key="ap-bar-dismissed-v1">
-    <p class="ap-bar-text"><strong>Amir&rsquo;s new project:</strong> <span class="ap-long">free websites for you or your AI agent, in 30 seconds.</span><span class="ap-short">free websites &middot;</span> <a href="https://agentack.site/?utm_source=amir-zare&amp;utm_medium=banner" target="_blank" rel="noopener" aria-label="Try it (opens in a new tab)">Try it <span aria-hidden="true">&rarr;</span></a></p>
+    <p class="ap-bar-text"><strong>Amir&rsquo;s new project:</strong> <span class="ap-long">free websites for you or your AI agent, in 30 seconds.</span><span class="ap-short">free websites &middot;</span> <a href="https://agentack.app/?utm_source=amirzare&amp;utm_medium=banner" target="_blank" rel="noopener" aria-label="Try it (opens in a new tab)">Try it <span aria-hidden="true">&rarr;</span></a></p>
     <button type="button" class="ap-bar-x" aria-label="Dismiss"><span aria-hidden="true">&times;</span></button>
   </section>
   <header class="site-header">
@@ -183,19 +183,19 @@
   <main>
     <article class="section pg">
       <div class="container">
-        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/projects/">Projects</a></li><li aria-current="page">AgentPages</li></ol></nav>
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/projects/">Projects</a></li><li aria-current="page">AgenTack</li></ol></nav>
         <header class="pg-head">
-          <p class="pg-eyebrow">AI / Agents · 2026 · Live demo</p>
-          <h1 class="pg-title">AgentPages</h1>
-          <p class="pg-subtitle">A static-site publishing API for AI agents</p>
-          <p class="pg-lead">An HTTP API that lets AI agents publish static websites: an agent sends the site&rsquo;s files as JSON, gets back a live URL, and can update or delete the site later.</p>
-          <ul class="sk-chips"><li class="hot">CSP-sandboxed sites</li><li class="hot">Read-only sites service</li><li class="hot">Live demo</li></ul>
-          <div class="pg-actions"><a class="cta-btn primary" href="https://agentack.site/" target="_blank" rel="noopener">Live demo <span aria-hidden="true">&#8599;</span></a><a class="cta-btn" href="https://sites.agentack.site/s/tgzpvjmfzujwjk3d/" target="_blank" rel="noopener">Sample site <span aria-hidden="true">&#8599;</span></a></div>
+          <p class="pg-eyebrow">AI / Agents · 2026 · Live</p>
+          <h1 class="pg-title">AgenTack</h1>
+          <p class="pg-subtitle">Static-site host and MCP server for AI agents</p>
+          <p class="pg-lead">A static-site host and MCP server that publishes websites from chat, API requests, or AI agents. Each site goes live at its own *.agentack.site address.</p>
+          <ul class="sk-chips"><li class="hot">MCP server</li><li class="hot">CSP-sandboxed sites</li><li class="hot">Read-only sites service</li></ul>
+          <div class="pg-actions"><a class="cta-btn primary" href="https://agentack.app/" target="_blank" rel="noopener">Open AgenTack <span aria-hidden="true">&#8599;</span></a><a class="cta-btn" href="https://agentack.app/agents/docs" target="_blank" rel="noopener">API docs <span aria-hidden="true">&#8599;</span></a><a class="cta-btn" href="https://heyangaj.agentack.site/" target="_blank" rel="noopener">Sample site <span aria-hidden="true">&#8599;</span></a></div>
 
           <p class="pg-note">The source code is in a private repository.</p>
         </header>
         <figure class="pg-figure fit-top">
-          <img src="/images/agentpages.webp" alt="AgentPages: A static-site publishing API for AI agents" loading="eager">
+          <img src="/images/agentpages.webp" alt="AgenTack: Static-site host and MCP server for AI agents" loading="eager">
         </figure>
 
 
@@ -203,19 +203,19 @@
         <div class="pg-grid">
           <section class="pg-block wide">
             <h2>The problem</h2>
-            <p>AI agents can generate websites but have no safe, simple way to publish them.</p>
+            <p>AI agents can write a web page in seconds, but putting it online still takes accounts, build steps, and settings.</p>
           </section>
           <section class="pg-block wide">
             <h2>What I built</h2>
-            <ul class="pg-list"><li>A publishing API separated from the sites service; the sites service only reads published files and never touches the database.</li><li>Untrusted pages served from a separate origin inside a CSP sandbox, with a sandbox test page that checks the isolation guarantees (opaque origin; storage, cookies, and fetch blocked).</li><li>API-key bearer authentication, upload size limits, and a web dashboard for publishing, updating, and deleting sites.</li></ul>
+            <ul class="pg-list"><li>A web app at <a href="https://agentack.app/" target="_blank" rel="noopener">agentack.app</a> where people describe a site in a chat or upload their files, then update or delete their sites in a dashboard.</li><li>An HTTP API: an agent or script sends the site&rsquo;s files as JSON with its API key and gets back a live URL.</li><li>An MCP server at <code>https://mcp.agentack.app/mcp</code> that gives AI apps tools to publish, update, rename, list, and delete sites.</li><li>A separate service that shows the published sites. It can only read their files and never sees the database.</li><li>Untrusted pages served with a sandbox Content Security Policy, each site at its own address, so a page can&rsquo;t read cookies or browser storage or act as AgenTack or another site.</li><li>API keys stored only as hashes, sign-in links by email instead of passwords, and upload size limits.</li></ul>
           </section>
           <section class="pg-block">
             <h2>Results</h2>
-            <ul class="pg-list"><li>Running as a live demo with a published sample site.</li></ul>
+            <ul class="pg-list"><li>Live at agentack.app and in active development.</li></ul>
           </section>
           <section class="pg-block">
             <h2>Tech stack</h2>
-            <ul class="sk-chips"><li>Python</li><li>FastAPI</li><li>SQLite</li><li>Content Security Policy</li></ul>
+            <ul class="sk-chips"><li>Python</li><li>FastAPI</li><li>MCP</li><li>SQLite</li><li>Content Security Policy</li></ul>
           </section>
         </div>
 
@@ -273,6 +273,6 @@
     </div>
     <div class="ask"><a class="ask-btn" href="/#ask" data-ask-jump aria-label="Ask my AI about me"><svg viewBox="0 0 32 32" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 6h20a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H14l-6 5v-5H6a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z"/><circle cx="11" cy="15" r="1.3" fill="currentColor" stroke="none"/><circle cx="16" cy="15" r="1.3" fill="currentColor" stroke="none"/><circle cx="21" cy="15" r="1.3" fill="currentColor" stroke="none"/></svg><span class="ask-label">Ask my AI about me</span></a></div>
   </footer>
-  <script src="/script.js?v=e11b0f1e83" defer></script>
+  <script src="/script.js?v=73c77fa293" defer></script>
 </body>
 </html>

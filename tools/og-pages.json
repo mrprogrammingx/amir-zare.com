@@ -120,8 +120,8 @@
   },
   {
     "slug": "agentpages",
-    "title": "AgentPages",
-    "subtitle": "A static-site publishing API for AI agents",
+    "title": "AgenTack",
+    "subtitle": "Static-site host and MCP server for AI agents",
     "image": "/images/agentpages.webp",
     "fit": "cover"
   },

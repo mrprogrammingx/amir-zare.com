@@ -245,7 +245,7 @@ def header(home, active=None, lang="en", alts=None):
 # not by script.js, so the page doesn't jump. Dismissing stores AP_BAR_KEY; AP_BAR_HEAD runs in <head> before the body is
 # parsed and adds .ap-bar-off to <html>, so a dismissed bar never flashes. Bump the key's -vN for a new announcement.
 AP_BAR_KEY = "ap-bar-dismissed-v1"
-AP_BAR_URL = "https://agentack.site/?utm_source=amir-zare&amp;utm_medium=banner"
+AP_BAR_URL = "https://agentack.app/?utm_source=amirzare&amp;utm_medium=banner"
 AP_BAR_HEAD = (f'<script>try{{if(localStorage.getItem("{AP_BAR_KEY}"))document.documentElement.classList.add("ap-bar-off")}}'
                'catch(e){}</script>')
 
@@ -2152,7 +2152,7 @@ def local_community(lang):
     return page(c["title"], c["desc"], path, body, og_image("community"), graph, active="community", lang=lang, alts=alts_for("community"))
 
 
-PRIVACY_UPDATED = "November 27, 2026"
+PRIVACY_UPDATED = "December 7, 2026"
 
 
 def privacy_page():
@@ -2204,18 +2204,19 @@ def privacy_page():
           </ul>
         </section>
         <section class="pg-sec">
-          <h2>AgentPages</h2>
-          <p><a href="/projects/agentpages/">AgentPages</a> is a project by Amir Zare that publishes websites for people and AI agents. Its home page
-          and API documentation (agentack.site) use the same Google Analytics and Microsoft Clarity
-          measurement described above, with the same retention and choices. Analytics events there record actions such as requesting a trial key or
-          keeping a site, never the API key, email address, or site address itself.</p>
+          <h2>AgenTack</h2>
+          <p><a href="/projects/agentpages/">AgenTack</a> is a project by Amir Zare that publishes websites for people and AI agents. The service is
+          the web app at agentack.app, an MCP server that AI apps connect to, and the published sites at *.agentack.site addresses. Analytics there
+          works like this:</p>
           <ul class="pg-list">
-            <li>The dashboard (agentack.site/dashboard) uses Google Analytics page views only. Clarity doesn&rsquo;t run there, so it
-            never records API keys.</li>
-            <li>Websites published with AgentPages (addresses under sites.agentack.site/s/) have no analytics from this site.</li>
+            <li>AgenTack&rsquo;s home page, Connect page, API docs and sites home page use Google Analytics and Microsoft Clarity. Google Analytics
+            is never sent API keys, email addresses or site addresses, and Clarity masks them.</li>
+            <li>The dashboards (such as agentack.app/dashboard) use Google Analytics page views only, never Clarity.</li>
+            <li>Build with AI, the About and legal pages, and the sign-in confirmation pages have no analytics.</li>
+            <li>Websites published with AgenTack (*.agentack.site addresses) never get analytics from AgenTack.</li>
           </ul>
-          <p>This section covers analytics only. For questions about data AgentPages keeps to run the service, such as published sites and API keys,
-          email <a href="mailto:{SITE["email"]}">{SITE["email"]}</a>.</p>
+          <p>For the data AgenTack keeps to run the service, such as accounts, sites and API keys, see the
+          <a href="https://agentack.app/privacy" target="_blank" rel="noopener">AgenTack Privacy Policy</a>.</p>
         </section>
         <section class="pg-sec">
           <h2>Video and contact card</h2>
@@ -2231,10 +2232,10 @@ def privacy_page():
         </section>
       </div>
     </section>"""
-    graph = [{"@type": "WebPage", "name": "Privacy Policy — Amir Zare", "url": SITE["url"] + path, "dateModified": "2026-11-27",
+    graph = [{"@type": "WebPage", "name": "Privacy Policy — Amir Zare", "url": SITE["url"] + path, "dateModified": "2026-12-07",
               "isPartOf": {"@id": SITE["url"] + "/#website"}}, breadcrumbs(trail)]
     return page("Privacy Policy | Amir Zare",
-                "How amir-zare.com and AgentPages use Google Analytics and Microsoft Clarity, what is collected, how long it is kept, and your choices.",
+                "How amir-zare.com and AgenTack use Google Analytics and Microsoft Clarity, what is collected, how long it is kept, and your choices.",
                 path, body, og_image("home"), graph)
 
 

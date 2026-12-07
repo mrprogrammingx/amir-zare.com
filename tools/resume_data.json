@@ -222,20 +222,20 @@
   "projects": [
     {
       "group": "AI / Agents",
-      "name": "AgentPages",
-      "subtitle": "Static Site Publishing API for AI Agents",
+      "name": "AgenTack",
+      "subtitle": "Static-Site Host and MCP Server for AI Agents",
       "date": "2026",
       "note": "",
       "links": [
         {
           "text": "GitHub Repository",
-          "url": "https://github.com/mrprogrammingx/agentpages",
+          "url": "https://github.com/mrprogrammingx/agentack",
           "private": true
         }
       ],
       "selected": false,
       "bullets": [
-        "Built an HTTP API that lets AI agents publish static websites: an agent sends the site files as JSON, gets back a live URL, and can update or delete the site later.",
+        "Built a static-site host and MCP server that publishes websites from chat, API requests, or AI agents. Each site goes live at its own *.agentack.site address.",
         "Separated the API service from the sites service. The sites service is read-only, only reads published files and never touches the database.",
         "Served untrusted uploaded pages from a separate origin inside a CSP sandbox, and built a sandbox test page that checks the isolation guarantees (opaque origin; storage, cookies and fetch blocked).",
         "Added API-key bearer authentication, upload size limits, and a web dashboard for publishing, updating and deleting sites from a folder."

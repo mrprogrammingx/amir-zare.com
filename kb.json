@@ -131,16 +131,17 @@
   },
   {
     "id": "project-agentpages",
-    "title": "AgentPages — Static Site Publishing API for AI Agents",
+    "title": "AgenTack — Static-Site Host and MCP Server for AI Agents",
     "url": "https://amir-zare.com/projects/agentpages/",
     "sentences": [
-      "AgentPages — Static Site Publishing API for AI Agents (2026) is one of Amir Zare's projects.",
-      "In AgentPages, Amir built an HTTP API that lets AI agents publish static websites: an agent sends the site files as JSON, gets back a live URL, and can update or delete the site later.",
-      "In AgentPages, Amir separated the API service from the sites service.",
-      "In AgentPages, the sites service is read-only, only reads published files and never touches the database.",
-      "In AgentPages, Amir served untrusted uploaded pages from a separate origin inside a CSP sandbox, and built a sandbox test page that checks the isolation guarantees (opaque origin; storage, cookies and fetch blocked).",
-      "In AgentPages, Amir added API-key bearer authentication, upload size limits, and a web dashboard for publishing, updating and deleting sites from a folder.",
-      "AgentPages uses Python, FastAPI, SQLite, and Content Security Policy."
+      "AgenTack — Static-Site Host and MCP Server for AI Agents (2026) is one of Amir Zare's projects.",
+      "In AgenTack, Amir built a static-site host and MCP server that publishes websites from chat, API requests, or AI agents.",
+      "In AgenTack, each site goes live at its own *.agentack.site address.",
+      "In AgenTack, Amir separated the API service from the sites service.",
+      "In AgenTack, the sites service is read-only, only reads published files and never touches the database.",
+      "In AgenTack, Amir served untrusted uploaded pages from a separate origin inside a CSP sandbox, and built a sandbox test page that checks the isolation guarantees (opaque origin; storage, cookies and fetch blocked).",
+      "In AgenTack, Amir added API-key bearer authentication, upload size limits, and a web dashboard for publishing, updating and deleting sites from a folder.",
+      "AgenTack uses Python, FastAPI, SQLite, and Content Security Policy."
     ]
   },
   {
