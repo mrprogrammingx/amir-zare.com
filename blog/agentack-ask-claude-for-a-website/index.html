@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>try{if(localStorage.getItem("ap-bar-dismissed-v1"))document.documentElement.classList.add("ap-bar-off")}catch(e){}</script>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="index, follow">
+  <title>AgenTack: Ask Claude for a Website, Get a Live Link | Amir Zare</title>
+  <meta name="description" content="An MCP server that lets Claude publish the websites it writes. How to connect it, what it hosts, and a demo made from one sentence.">
+  <link rel="canonical" href="https://amirzare.com/blog/agentack-ask-claude-for-a-website/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Amir Zare">
+  <meta property="og:title" content="AgenTack: Ask Claude for a Website, Get a Live Link">
+  <meta property="og:description" content="An MCP server that lets Claude publish the websites it writes. How to connect it, what it hosts, and a demo made from one sentence.">
+  <meta property="og:url" content="https://amirzare.com/blog/agentack-ask-claude-for-a-website/">
+  <meta property="og:image" content="https://amirzare.com/images/og/blog-agentack-ask-claude-for-a-website.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AgenTack: Ask Claude for a Website, Get a Live Link">
+  <meta name="twitter:description" content="An MCP server that lets Claude publish the websites it writes. How to connect it, what it hosts, and a demo made from one sentence.">
+  <meta name="twitter:image" content="https://amirzare.com/images/og/blog-agentack-ask-claude-for-a-website.jpg">
+  <link rel="alternate" type="application/rss+xml" title="Amir Zare – Blog" href="https://amirzare.com/blog/feed.xml">
+  <meta property="article:published_time" content="2026-12-08">
+  <meta property="article:modified_time" content="2026-12-08">
+  <meta property="article:tag" content="claude">
+  <meta property="article:tag" content="mcp">
+  <meta property="article:tag" content="ai">
+  <meta property="article:tag" content="webdev">
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/styles.css?v=86eb7e2eff">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "AgenTack: Ask Claude for a Website, Get a Live Link",
+      "description": "An MCP server that lets Claude publish the websites it writes. How to connect it, what it hosts, and a demo made from one sentence.",
+      "url": "https://amirzare.com/blog/agentack-ask-claude-for-a-website/",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://amirzare.com/blog/agentack-ask-claude-for-a-website/"
+      },
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "inLanguage": "en",
+      "wordCount": 702,
+      "author": {
+        "@id": "https://amirzare.com/#person"
+      },
+      "publisher": {
+        "@id": "https://amirzare.com/#person"
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://amirzare.com/blog/#blog"
+      },
+      "image": "https://amirzare.com/images/agentack-cover.jpg",
+      "keywords": "claude, mcp, ai, webdev"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://amirzare.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://amirzare.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AgenTack: Ask Claude for a Website, Get a Live Link",
+          "item": "https://amirzare.com/blog/agentack-ask-claude-for-a-website/"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://amirzare.com/#person",
+      "name": "Amir Zare",
+      "jobTitle": "AI & Data Engineer",
+      "description": "Amir Zare is an AI & Data Engineer and the founder of DataLayer, based in Yerevan, Armenia. He builds data pipelines, analytics platforms, and production LLM applications.",
+      "url": "https://amirzare.com/",
+      "image": "https://amirzare.com/images/amir-portrait.webp",
+      "email": "mailto:info@amirzare.com",
+      "sameAs": [
+        "https://linkedin.com/in/binahayat00",
+        "https://t.me/MrProgrammingX",
+        "https://github.com/mrprogrammingx",
+        "https://huggingface.co/amirzaredev",
+        "https://www.kaggle.com/amirzaredev",
+        "https://www.youtube.com/@AmirZareDev",
+        "https://t.me/amirzarecom"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Yerevan",
+        "addressCountry": "AM"
+      },
+      "worksFor": {
+        "@type": "Organization",
+        "@id": "https://usedatalayer.com/#org",
+        "name": "DataLayer",
+        "url": "https://usedatalayer.com"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Meybod University"
+      },
+      "subjectOf": {
+        "@type": "NewsArticle",
+        "headline": "From Excel to AI: A startup by specialists who relocated from Iran to Armenia helps businesses make sense of their data",
+        "url": "https://tech.news.am/en/news/7656",
+        "datePublished": "2026-08-26",
+        "publisher": {
+          "@type": "Organization",
+          "name": "NEWS.am Tech",
+          "url": "https://tech.news.am/"
+        },
+        "about": [
+          {
+            "@id": "https://amirzare.com/#person"
+          },
+          {
+            "@id": "https://usedatalayer.com/#org"
+          }
+        ]
+      },
+      "knowsAbout": [
+        "Data engineering",
+        "Apache Airflow",
+        "dbt",
+        "Apache Kafka",
+        "Apache Flink",
+        "BigQuery",
+        "Python",
+        "SQL",
+        "LLM applications",
+        "Retrieval-augmented generation",
+        "Multi-agent systems",
+        "A/B testing",
+        "FastAPI",
+        "Laravel"
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="subpage">
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <section class="ap-bar" id="ap-bar" aria-label="Announcement" data-key="ap-bar-dismissed-v1">
+    <p class="ap-bar-text"><strong>Amir&rsquo;s new project:</strong> <span class="ap-long">free websites for you or your AI agent, in 30 seconds.</span><span class="ap-short">free websites &middot;</span> <a href="https://agentack.app/?utm_source=amirzare&amp;utm_medium=banner" target="_blank" rel="noopener" aria-label="Try it (opens in a new tab)">Try it <span aria-hidden="true">&rarr;</span></a></p>
+    <button type="button" class="ap-bar-x" aria-label="Dismiss"><span aria-hidden="true">&times;</span></button>
+  </section>
+  <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="/">Amir Zare</a>
+        <nav id="site-nav" class="nav nav-pill" aria-label="Main">
+          <a href="/">Home</a>
+          <a href="/projects/">Projects</a>
+          <a href="/#experience">Experience</a>
+          <a href="/community/">Community</a>
+          <a href="/resume.html" class="nav-ext" target="_blank" rel="noopener" aria-label="Resume (opens in a new tab)">Resume<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          <a class="nav-book nav-book--ext" href="https://cal.com/amirzaredev" target="_blank" rel="noopener" aria-label="Book a call (opens in a new tab)" title="Book a call"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></svg><span>Book a call</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+        </nav>
+        <div class="header-actions">
+          <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+          <div class="connect" id="connect">
+            <button type="button" class="connect-btn" id="connect-btn" aria-label="Connect" aria-expanded="false" aria-controls="connect-panel">
+              <span class="connect-label">Connect</span>
+              <span class="connect-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+            </button>
+            <div class="connect-panel" id="connect-panel">
+              <a class="connect-row" href="https://linkedin.com/in/binahayat00" target="_blank" rel="noopener"><span class="connect-dot" data-brand="linkedin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM0 24V7h5v17H0zM8 7h4.7v2.3h.1c.7-1.3 2.4-2.7 4.9-2.7C23 6.6 24 9.1 24 13.5V24h-5v-9.6c0-2.3 0-5.3-3.2-5.3-3.2 0-3.7 2.5-3.7 5.1V24H8V7z"/></svg></span><span>LinkedIn</span></a>
+              <a class="connect-row" href="https://t.me/MrProgrammingX" target="_blank" rel="noopener"><span class="connect-dot" data-brand="telegram" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M9.8 15.6l-.4 4.3c.6 0 .8-.3 1.1-.6l2.7-2.5 5.5 4c1 .6 1.7.3 2-.9l3.6-16.8c.3-1.5-.6-2.1-1.6-1.7L1.5 9.6c-1.4.6-1.4 1.4-.2 1.8l5.4 1.7L19 5.3c.6-.4 1.1-.2.7.2z"/></svg></span><span>Telegram</span></a>
+              <a class="connect-row" href="mailto:info@amirzare.com"><span class="connect-dot" data-brand="email" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></span><span>info@amirzare.com</span></a>
+              <a class="connect-row" href="https://github.com/mrprogrammingx" target="_blank" rel="noopener"><span class="connect-dot" data-brand="github" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M12 .5C5.7.5.6 5.7.6 12c0 5.1 3.3 9.5 7.9 11 .6.1.8-.3.8-.6v-2.1c-3.2.7-3.8-1.4-3.8-1.4-.5-1.2-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 .1 1.6.7 2 1.1.1-.9.4-1.5.7-1.8-2.6-.3-5.3-1.3-5.3-6 0-1.3.5-2.4 1.2-3.3-.1-.3-.5-1.6.1-3.3 0 0 1-.3 3.3 1.3 1-.3 2-.4 3-.4s2 .1 3 .4c2.3-1.6 3.3-1.3 3.3-1.3.6 1.7.2 3 .1 3.3.8.9 1.2 2 1.2 3.3 0 4.7-2.7 5.7-5.3 6 .4.3.7 1 .7 2v3c0 .3.2.7.8.6 4.6-1.5 7.9-5.9 7.9-11C23.4 5.7 18.3.5 12 .5z"/></svg></span><span>GitHub</span></a>
+              <a class="connect-row" href="https://huggingface.co/amirzaredev" target="_blank" rel="noopener"><span class="connect-dot" data-brand="huggingface" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M12 1a11 11 0 1 1 0 22a11 11 0 1 1 0-22zM12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM8.5 8a1.5 1.5 0 1 1 0 3a1.5 1.5 0 1 1 0-3zM15.5 8a1.5 1.5 0 1 1 0 3a1.5 1.5 0 1 1 0-3zM7 13.5h10a5 5 0 0 1-10 0z"/></svg></span><span>Hugging Face</span></a>
+              <a class="connect-row" href="https://www.kaggle.com/amirzaredev" target="_blank" rel="noopener"><span class="connect-dot" data-brand="kaggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M6 2h3v11.2L15.2 7H19l-6.1 6.2L19.5 22h-3.8l-5-6.6L9 17.1V22H6z"/></svg></span><span>Kaggle</span></a>
+              <a class="connect-row" href="https://www.youtube.com/@AmirZareDev" target="_blank" rel="noopener"><span class="connect-dot" data-brand="youtube" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></span><span>YouTube</span></a>
+              <a class="connect-row connect-row-qr" href="/connect/"><span class="connect-dot" data-brand="qr" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 18v3M17.5 17.5v3.5"/></svg></span><span>My QR / digital card</span></a>
+            </div>
+          </div>
+          <button id="nav-toggle" aria-controls="site-nav" aria-expanded="false" class="nav-toggle" aria-label="Open site navigation"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        </div>
+      </div>
+    </header>
+  <main>
+    <article class="section pg post">
+      <div class="container post-wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li aria-current="page">AgenTack: Ask Claude for a Website, Get a Live Link</li></ol></nav>
+        <header class="post-head">
+          <p class="pg-eyebrow">Blog</p>
+          <h1 class="pg-title">AgenTack: Ask Claude for a Website, Get a Live Link</h1>
+          <p class="post-desc">An MCP server that lets Claude publish the websites it writes. How to connect it, what it hosts, and a demo made from one sentence.</p>
+          <p class="post-meta"><time datetime="2026-12-08">8 December 2026</time> · 3 min read</p>
+          <ul class="post-tags"><li>claude</li><li>mcp</li><li>ai</li><li>webdev</li></ul>
+        </header>
+        <figure class="post-cover"><img src="/images/agentack-cover.jpg" alt="" width="1200" height="675" loading="eager" decoding="async"></figure>
+        <div class="post-body">
+<p><a href="https://agentack.app" target="_blank" rel="noopener">AgenTack</a> is an MCP server that lets Claude publish the websites it writes. You ask for a site, and instead of a block of HTML you get a live link like <a href="https://yerevan-running-club.agentack.site" target="_blank" rel="noopener">yerevan-running-club.agentack.site</a> that anyone can open.</p>
+<h2 id="the-last-step-was-always-yours">The last step was always yours</h2>
+<p>Claude is good at writing a landing page, a portfolio or an event page. Getting that page online is still on you: copy the code, make a repo, pick a host, deploy, set a domain. For a one-page site that takes longer than writing it did.</p>
+<p>AgenTack removes that step. Claude writes the files and puts them online in the same conversation, and can update them later at the same address.</p>
+<h2 id="what-agentack-is">What AgenTack is</h2>
+<p>AgenTack is a remote MCP (Model Context Protocol) server at <code>https://mcp.agentack.app/mcp</code>. MCP is the open standard Claude uses to call outside tools, so once AgenTack is connected, Claude can call its tools whenever a request calls for a website.</p>
+<p>It gives Claude eight tools:</p>
+<ul><li><code>create_website</code>: Publish a new static site and return its live URL</li><li><code>update_website</code>: Replace a site's files with a new version at the same address</li><li><code>rename_website</code>: Change a site's address; the old one redirects for 90 days</li><li><code>list_websites</code>: List every site on the account</li><li><code>get_website</code>: Show one site's details and files</li><li><code>delete_website</code>: Take a site down</li><li><code>check_site_name</code>: Check whether an address is free, and suggest one if not</li><li><code>account_status</code>: Show the plan's limits and usage</li></ul>
+<h2 id="connect-it-in-four-steps">Connect it in four steps</h2>
+<p>Setup takes about a minute and needs no API key or code.</p>
+<ol><li>In Claude, open Plugins from the sidebar.</li><li>Search for <a href="https://claude.ai/directory/agentack" target="_blank" rel="noopener">AgenTack</a> and open the connector by Amir Zare.</li><li>Click Connect.</li><li>Enter your email and click Email me a sign-in link. Open the link within 15 minutes and you're back in Claude, connected.</li></ol>
+<p>There is no password. The sign-in link works once, and AgenTack uses your email only to sign you in.</p>
+<h2 id="demo-a-website-for-a-yerevan-running-club">Demo: a website for a Yerevan running club</h2>
+<p>The whole request was one sentence: create a modern website for a Yerevan Running Club, use local and modern pictures.</p>
+<figure class="post-fig"><blockquote class="twitter-tweet" data-align="center" data-dnt="true" data-theme="dark"><p lang="en" dir="ltr">I built AgenTack so Claude can publish websites for you.<br>
+<br>
+Connect it once, then ask for a site.<br>
+It is open source and free.<br>
+<br>
+I asked for a Yerevan Running Club website. 30 seconds later it was live:<br>
+yerevan-running-club.agentack.site<br>
+<br>
+Try it: claude.ai/directory/agentack</p>&mdash; Amir Zare (@AmirZareDev) <a href="https://x.com/AmirZareDev/status/2130033263754318285" target="_blank" rel="noopener">December 7, 2026</a></blockquote><script>(function(q){var t;try{t=localStorage.getItem("site-theme")}catch(e){}q.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")})(document.currentScript.previousElementSibling)</script><script async src="https://platform.twitter.com/widgets.js"></script><figcaption><a href="https://x.com/AmirZareDev/status/2130033263754318285" target="_blank" rel="noopener">View this post on X</a></figcaption></figure>
+<p>Claude checked the free address, wrote the page and published it with <code>create_website</code>. The result is live at <a href="https://yerevan-running-club.agentack.site" target="_blank" rel="noopener">yerevan-running-club.agentack.site</a>:</p>
+<ul><li>A full-screen hero, "Run the Pink City.", over Mount Ararat and the Yerevan skyline</li><li>A live countdown to the next group run, on Yerevan time</li><li>A weekly schedule, five route cards (the Cascade, Republic Square, Victory Park and more), an FAQ and a join section</li><li>Real photos of Yerevan from Wikimedia Commons, credited in the footer</li></ul>
+<p>When the club's details change, asking Claude for the edit calls <code>update_website</code>, and the new version goes live at the same link.</p>
+<h2 id="how-it-works-and-what-it-hosts">How it works and what it hosts</h2>
+<p>AgenTack hosts static sites: HTML, CSS, JavaScript, images, fonts and video. Each site gets its own subdomain on agentack.site. There is no server code, database or build step, which keeps publishing to a single tool call.</p>
+<p>Standard account limits:</p>
+<ul><li>Sites: 10</li><li>Files per site: 100</li><li>File size: 1 MiB</li><li>Upload per request: 5 MiB</li><li>Updates: Unlimited</li></ul>
+<p>Free trial accounts have lower limits and no JavaScript, forms or video, and a trial's sites are removed when the trial ends. Pages can load images, styles and fonts from other HTTPS addresses, so a site can use web fonts and hosted photos.</p>
+<h2 id="who-it-s-for">Who it's for</h2>
+<p>AgenTack fits anyone who needs a page online today rather than a web project:</p>
+<ul><li>Small businesses and clubs that want a simple site without a developer</li><li>Founders testing a landing page or waitlist for an idea</li><li>Event organizers who need a page per meetup, workshop or launch</li><li>Developers who want Claude to ship prototypes and demos they can share</li></ul>
+<h2 id="try-it">Try it</h2>
+<p>Connect AgenTack from <a href="https://claude.ai/directory/agentack" target="_blank" rel="noopener">Claude's Plugins page</a>, then ask Claude for any website. More at <a href="https://agentack.app" target="_blank" rel="noopener">agentack.app</a>.</p>
+        </div>
+        <footer class="post-foot">
+          <a href="/blog/">&larr; All posts</a>
+          <a href="/blog/feed.xml">RSS feed</a>
+        </footer>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer footer-rich">
+    <div class="container">
+      <div class="footer-line" aria-hidden="true"></div>
+      <div class="footer-cols">
+        <div class="footer-brand">
+          <a class="logo" href="/">Amir Zare</a>
+          <p>AI & Data Engineer and founder of DataLayer. Turning raw data into real decisions.</p>
+          <p class="footer-loc"><span class="footer-dot" aria-hidden="true"></span>Based in Yerevan, Armenia</p>
+        </div>
+        <nav aria-label="Footer">
+          <h3>Navigation</h3>
+          <a href="/">Home</a>
+          <a href="/about/">About</a>
+          <a href="/projects/">Projects</a>
+          <a href="/community/">Community</a>
+          <a href="/blog/">Blog</a>
+          <a href="/resume.html" target="_blank" rel="noopener" aria-label="Resume (opens in a new tab)">Resume &#8599;</a>
+        </nav>
+        <div>
+          <h3>Connect</h3>
+          <a href="https://linkedin.com/in/binahayat00" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM0 24V7h5v17H0zM8 7h4.7v2.3h.1c.7-1.3 2.4-2.7 4.9-2.7C23 6.6 24 9.1 24 13.5V24h-5v-9.6c0-2.3 0-5.3-3.2-5.3-3.2 0-3.7 2.5-3.7 5.1V24H8V7z"/></svg>LinkedIn</a>
+          <a href="https://t.me/MrProgrammingX" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M9.8 15.6l-.4 4.3c.6 0 .8-.3 1.1-.6l2.7-2.5 5.5 4c1 .6 1.7.3 2-.9l3.6-16.8c.3-1.5-.6-2.1-1.6-1.7L1.5 9.6c-1.4.6-1.4 1.4-.2 1.8l5.4 1.7L19 5.3c.6-.4 1.1-.2.7.2z"/></svg>Telegram</a>
+          <a href="https://t.me/amirzarecom" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M9.8 15.6l-.4 4.3c.6 0 .8-.3 1.1-.6l2.7-2.5 5.5 4c1 .6 1.7.3 2-.9l3.6-16.8c.3-1.5-.6-2.1-1.6-1.7L1.5 9.6c-1.4.6-1.4 1.4-.2 1.8l5.4 1.7L19 5.3c.6-.4 1.1-.2.7.2z"/></svg>Telegram channel</a>
+          <a href="https://github.com/mrprogrammingx" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M12 .5C5.7.5.6 5.7.6 12c0 5.1 3.3 9.5 7.9 11 .6.1.8-.3.8-.6v-2.1c-3.2.7-3.8-1.4-3.8-1.4-.5-1.2-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 .1 1.6.7 2 1.1.1-.9.4-1.5.7-1.8-2.6-.3-5.3-1.3-5.3-6 0-1.3.5-2.4 1.2-3.3-.1-.3-.5-1.6.1-3.3 0 0 1-.3 3.3 1.3 1-.3 2-.4 3-.4s2 .1 3 .4c2.3-1.6 3.3-1.3 3.3-1.3.6 1.7.2 3 .1 3.3.8.9 1.2 2 1.2 3.3 0 4.7-2.7 5.7-5.3 6 .4.3.7 1 .7 2v3c0 .3.2.7.8.6 4.6-1.5 7.9-5.9 7.9-11C23.4 5.7 18.3.5 12 .5z"/></svg>GitHub</a>
+          <a href="https://huggingface.co/amirzaredev" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M12 1a11 11 0 1 1 0 22a11 11 0 1 1 0-22zM12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM8.5 8a1.5 1.5 0 1 1 0 3a1.5 1.5 0 1 1 0-3zM15.5 8a1.5 1.5 0 1 1 0 3a1.5 1.5 0 1 1 0-3zM7 13.5h10a5 5 0 0 1-10 0z"/></svg>Hugging Face</a>
+          <a href="https://www.kaggle.com/amirzaredev" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M6 2h3v11.2L15.2 7H19l-6.1 6.2L19.5 22h-3.8l-5-6.6L9 17.1V22H6z"/></svg>Kaggle</a>
+          <a href="https://www.youtube.com/@AmirZareDev" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>YouTube</a>
+          <a href="mailto:info@amirzare.com"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>Email</a>
+          <a class="footer-sponsor" href="https://github.com/sponsors/mrprogrammingx" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4h2c.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>Sponsor</a>
+          <a href="/connect/"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 18v3M17.5 17.5v3.5"/></svg>Digital card</a>
+        </div>
+        <div>
+          <h3>Built</h3>
+          <a href="https://usedatalayer.com" target="_blank" rel="noopener">DataLayer &#8599;</a>
+          <a href="https://usedatalayer.com/products/evolution-agent" target="_blank" rel="noopener">Evolution Agent &#8599;</a>
+          <a href="/projects/flowfleet/">FlowFleet</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <small>© <span id="year"></span> Amir Zare — AI & Data Engineer</small>
+        <a href="/privacy/" class="footer-privacy">Privacy</a>
+        <a href="#" class="footer-top">Back to top <span aria-hidden="true">&#8593;</span></a>
+      </div>
+    </div>
+    <div class="ask"><a class="ask-btn" href="/#ask" data-ask-jump aria-label="Ask my AI about me"><svg viewBox="0 0 32 32" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 6h20a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H14l-6 5v-5H6a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z"/><circle cx="11" cy="15" r="1.3" fill="currentColor" stroke="none"/><circle cx="16" cy="15" r="1.3" fill="currentColor" stroke="none"/><circle cx="21" cy="15" r="1.3" fill="currentColor" stroke="none"/></svg><span class="ask-label">Ask my AI about me</span></a></div>
+  </footer>
+  <script src="/script.js?v=120bd2105e" defer></script>
+</body>
+</html>
