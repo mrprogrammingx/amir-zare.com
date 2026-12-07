@@ -346,6 +346,7 @@ PROJECTS = [
         "impact": ["Live at agentack.app and in active development."],
         "tech": ["Python", "FastAPI", "MCP", "SQLite", "Content Security Policy"],
         "links": [("Open AgenTack", "https://agentack.app/"), ("API docs", "https://agentack.app/agents/docs"), ("Sample site", "https://heyangaj.agentack.site/")],
+        "writeup": "/blog/agentack-ask-claude-for-a-website/",
         "claude_listing": "https://claude.ai/directory/agentack",  # optional: the "Published on Claude" button (build.py claude_button)
         "note": "The source code is in a private repository.",
     },
