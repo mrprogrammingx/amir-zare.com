@@ -1898,7 +1898,7 @@ html:not([lang="en"]) .section .sec-h{font-size:clamp(1.5rem,3vw,2rem);letter-sp
   .post-body pre.post-code{padding:12px 14px;font-size:.82rem;border-radius:10px}
 }
 
-/* ---------- AgentPages announcement bar (tools/build.py ap_bar) ----------
+/* ---------- AgenTack announcement bar (tools/build.py ap_bar) ----------
    Above the sticky header, in normal flow: it scrolls away and the header then pins at top:0, so nothing overlaps.
    Dismissed: <html class="ap-bar-off"> (set in <head> before the body is parsed) removes it and the gap with it.
    One solid colour per theme; contrast 9.6:1 (dark) and 10.4:1 (light). */

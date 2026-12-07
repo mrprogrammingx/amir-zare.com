@@ -151,6 +151,7 @@
   const apBar = document.getElementById('ap-bar');
   const apClose = apBar && apBar.querySelector('.ap-bar-x');
   const apLink = apBar && apBar.querySelector('a');
+  // The AgenTack bar's events keep the project's old name, so GA4 history and the key event stay in one piece.
   // agentpages_banner_click / _dismiss to GA4 and Clarity, through the setup at the end of this file (so the same rules:
   // every visit, never on localhost). Fire-and-forget: nothing waits for it, and if either tool is blocked or not loaded
   // the call is skipped. device follows the bar's own phone breakpoint (styles.css), i.e. which text the visitor saw.
