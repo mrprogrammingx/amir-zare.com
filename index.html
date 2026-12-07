@@ -155,7 +155,7 @@
   <link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="/site.webmanifest">
-    <link rel="stylesheet" href="/styles.css?v=b979e00a2f">
+    <link rel="stylesheet" href="/styles.css?v=86eb7e2eff">
   </head>
   <body>
     <!-- scroll progress bar -->
@@ -392,17 +392,17 @@
         <article class="featured-project reveal">
           <div class="featured-media">
             <div class="img-placeholder">
-              <img class="img-src" src="images/run-walk.png" alt="Run/Walk screenshot" loading="lazy">
-              <div class="img-fallback" aria-hidden="true">Run/Walk</div>
+              <img class="img-src img-top" src="images/agentpages.webp" alt="AgenTack home page with a box to describe the website to build" loading="lazy" width="1200" height="900">
+              <div class="img-fallback" aria-hidden="true">AgenTack</div>
             </div>
           </div>
           <div class="featured-content">
-            <h3><span class="proj-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3l3-8 4 8h4" /></svg></span> <a class="proj-link" href="/run-walk">Run/Walk Data Pipeline</a></h3>
-            <p class="proj-summary">A batch pipeline that turns raw CSV activity data into fast DuckDB analytics, orchestrated by Airflow.</p>
-            <ul class="proj-chips"><li>Sub-second queries</li><li>Daily automated reports</li></ul>
-            <ul class="proj-tags"><li>Python</li><li>Airflow</li><li>DuckDB</li><li>Parquet</li><li class="proj-tag-more" title="Streamlit">+1</li></ul>
-            <div class="proj-actions"><button type="button" class="btn proj-more" aria-expanded="false" aria-controls="d-runwalk"><span>Read more</span><svg class="btn-icon chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><a class="btn primary" href="/run-walk">Case study</a><a class="btn" href="https://github.com/mrprogrammingx/run-walk-pipeline" target="_blank" rel="noopener"><svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="14" height="14"><path d="M12 .5C5.7.5.6 5.7.6 12c0 5.1 3.3 9.5 7.9 11 .6.1.8-.3.8-.6v-2.1c-3.2.7-3.8-1.4-3.8-1.4-.5-1.2-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 .1 1.6.7 2 1.1.1-.9.4-1.5.7-1.8-2.6-.3-5.3-1.3-5.3-6 0-1.3.5-2.4 1.2-3.3-.1-.3-.5-1.6.1-3.3 0 0 1-.3 3.3 1.3 1-.3 2-.4 3-.4s2 .1 3 .4c2.3-1.6 3.3-1.3 3.3-1.3.6 1.7.2 3 .1 3.3.8.9 1.2 2 1.2 3.3 0 4.7-2.7 5.7-5.3 6 .4.3.7 1 .7 2v3c0 .3.2.7.8.6 4.6-1.5 7.9-5.9 7.9-11C23.4 5.7 18.3.5 12 .5z"/></svg>Repository</a></div>
-            <div class="proj-details" id="d-runwalk" hidden><p><strong>Problem:</strong> CSV telemetry ingestion was slow and hard to query, blocking analytics.</p><p><strong>Solution:</strong> Designed and built a production-ready pipeline (CSV → Parquet → DuckDB) orchestrated with Apache Airflow, with automated materialized transforms and daily reports for analysts.</p><p><strong>Impact:</strong> Enabled daily materialized reports and sub-second queries for analysts. Converted raw CSV into compressed Parquet to cut storage and speed downstream processing. Automation reduced manual reporting time from hours to minutes and improved data quality visibility.</p><p class="muted"><strong>Tech:</strong> Python, Airflow, DuckDB, Parquet, Streamlit</p></div>
+            <h3><span class="proj-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3 12h18" /><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" /></svg></span> <a class="proj-link" href="/projects/agentpages/">AgenTack</a></h3>
+            <p class="proj-summary">A static-site host and MCP server that publishes websites from chat, API requests, or AI agents.</p>
+            <ul class="proj-chips"><li>MCP server</li><li>CSP-sandboxed sites</li><li>Read-only sites service</li></ul>
+            <ul class="proj-tags"><li>Python</li><li>FastAPI</li><li>MCP</li><li>SQLite</li><li class="proj-tag-more" title="Content Security Policy">+1</li></ul>
+            <div class="proj-actions"><button type="button" class="btn proj-more" aria-expanded="false" aria-controls="d-agentack"><span>Read more</span><svg class="btn-icon chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><a class="btn primary" href="https://agentack.app/" target="_blank" rel="noopener">Open AgenTack</a><!-- build:claude-agentpages --><a class="btn on-claude" href="https://claude.ai/directory/agentack" target="_blank" rel="noopener" aria-label="Published on Claude (opens in a new tab)">Published on Claude <span aria-hidden="true">&#8599;</span></a><!-- /build:claude-agentpages --></div>
+            <div class="proj-details" id="d-agentack" hidden><p><strong>Problem:</strong> AI agents can write a web page in seconds, but putting it online still takes accounts, build steps, and settings.</p><p><strong>Solution:</strong> A web app where people describe a site in a chat or upload their files, an HTTP API that takes a site's files as JSON and returns a live URL, and an MCP server that gives AI apps tools to publish, update, rename, list, and delete sites. Published pages are untrusted, so each site has its own address and a sandbox Content Security Policy, and the service that shows them can only read their files.</p><p><strong>Impact:</strong> Live at agentack.app and in active development. Each site goes live at its own *.agentack.site address.</p><p class="muted"><strong>Tech:</strong> Python, FastAPI, MCP, SQLite, Content Security Policy</p></div>
           </div>
         </article>
 

@@ -484,13 +484,23 @@ def chips(items, cls="sk-chips", hot=0):
         f'<li{" class=\"hot\"" if i < hot else ""}>{t}</li>' for i, t in enumerate(items)) + "</ul>"
 
 
-def link_buttons(links):
+def claude_button(p, lang="en", cls="cta-btn"):
+    """"Published on Claude" link to the project's listing in Claude's directory ("claude_listing" in content.py), or "".
+    Text only: Anthropic's Trademark Guidelines allow its logos only with prior approval."""
+    if not p.get("claude_listing"):
+        return ""
+    u = UI[lang]
+    return (f'<a class="{cls} on-claude" href="{p["claude_listing"]}" target="_blank" rel="noopener" aria-label="{u["on_claude"]} ({u["new_tab"]})">'
+            f'{u["on_claude"]} <span aria-hidden="true">&#8599;</span></a>')
+
+
+def link_buttons(links, extra=""):
     out = []
     for i, (label, href) in enumerate(links):
         primary = " primary" if i == 0 else ""
         icon = brand_icon("github", 14) if "github.com" in href else ""
         out.append(f'<a class="cta-btn{primary}" href="{href}" target="_blank" rel="noopener">{icon}{label} <span aria-hidden="true">&#8599;</span></a>')
-    return '<div class="pg-actions">' + "".join(out) + "</div>"
+    return '<div class="pg-actions">' + "".join(out) + extra + "</div>"
 
 
 def img_class(fit):
@@ -603,7 +613,7 @@ def project_page(p):
           <p class="pg-subtitle">{p["subtitle"]}</p>
           <p class="pg-lead">{p["summary"]}</p>
           {chips(p["highlights"], "sk-chips", hot=len(p["highlights"]))}
-          {link_buttons(p["links"])}
+          {link_buttons(p["links"], claude_button(p))}
           {f'<p class="pg-writeup"><a href="{p["writeup"]}">Read the full write-up &rarr;</a></p>' if p.get("writeup") else ""}
           {note}
         </header>
@@ -1211,6 +1221,10 @@ def sync_existing(path, home=False):
         out = replace_block(out, r"<!-- build:ask -->", r"<!-- /build:ask -->", "<!-- build:ask -->\n    " + ask_section() + "\n    <!-- /build:ask -->")
         out = replace_block(out, r"<!-- build:all-projects -->", r"<!-- /build:all-projects -->",
                             "<!-- build:all-projects -->" + all_projects_button() + "<!-- /build:all-projects -->")
+        for p in ALL:  # the project cards are hand-written; only this button is filled in, so its URL stays in content.py
+            if p.get("claude_listing"):
+                mark = f'build:claude-{p["slug"]} -->'
+                out = replace_block(out, "<!-- " + mark, "<!-- /" + mark, f'<!-- {mark}{claude_button(p, cls="btn")}<!-- /{mark}')
     if path == "resume.html":
         out = replace_block(out, r"<!-- build:seo -->", r"<!-- /build:seo -->", "<!-- build:seo -->\n  " + resume_seo() + "\n  <!-- /build:seo -->")
         out = re.sub(r"<title>.*?</title>", f"<title>{esc(RESUME_TITLE)}</title>", out, count=1)
@@ -1936,16 +1950,22 @@ def local_home(lang):
     cards = []
     for slug in FEATURED:
         p = by_slug[slug]
+        button = claude_button(p, lang)
+        # A link can't contain another link, so a card with a button is a <div> whose title link covers the whole card.
+        tag, title = (f'a class="pj-card" href="{ppath(p)}" hreflang="en"', f'<span class="pj-title">{p["title"]}</span>')
+        if button:
+            tag, title = ('div class="pj-card pj-multi"', f'<a class="pj-title" href="{ppath(p)}" hreflang="en">{p["title"]}</a>')
+            button = "\n              " + button
         cards.append(f'''
-          <a class="pj-card" href="{ppath(p)}" hreflang="en">
+          <{tag}>
             <span class="pj-media{img_class(p.get("image_fit", "cover"))}"><img src="{p["image"]}" alt="" loading="lazy"></span>
             <span class="pj-body">
               <span class="pj-cat">{p["category"]} · {p["year"]}</span>
-              <span class="pj-title">{p["title"]}</span>
+              {title}
               <span class="pj-sum">{h["projects"][slug]}</span>
-              <span class="pj-more">{h["proj_more"]} {u["english"]} &rarr;</span>
+              <span class="pj-more">{h["proj_more"]} {u["english"]} &rarr;</span>{button}
             </span>
-          </a>''')
+          </{tag.split()[0]}>''')
     body = f'''    <section class="section lh-hero">
       <div class="container lh-hero-in">
         <div class="lh-text">

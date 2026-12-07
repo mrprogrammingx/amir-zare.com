@@ -1193,6 +1193,15 @@ section[id]{scroll-margin-top:108px}
 .pj-title{font-size:1.15rem;font-weight:700}
 .pj-sum{font-size:.92rem;line-height:1.55;color:var(--muted)}
 .pj-more{margin-top:4px;font-size:.9rem;color:var(--accent-2);font-weight:600}
+/* "Published on Claude" (build.py claude_button): the normal secondary button, with an explicit focus outline */
+.on-claude:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+/* a card with a button of its own (build.py local_home): the title link covers the card, the button sits above it */
+.pj-multi{position:relative}
+.pj-multi a.pj-title{color:inherit;padding:0;background:none;text-decoration:none}
+.pj-multi a.pj-title::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.pj-multi a.pj-title:focus-visible{outline:none}
+.pj-multi a.pj-title:focus-visible::after{border-radius:16px;outline:2px solid var(--accent-2);outline-offset:-3px}
+.pj-multi .cta-btn{position:relative;z-index:1;align-self:flex-start;margin-top:6px;padding:8px 16px;font-size:.9rem}
 /* about */
 .ab-focus-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .ab-focus{padding:14px 16px;border-radius:12px;border:1px solid rgba(var(--accent-rgb),.22);background:rgba(var(--accent-rgb),.04)}
