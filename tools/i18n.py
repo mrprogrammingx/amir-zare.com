@@ -29,7 +29,8 @@ UI = {
            "ask_slow": "The assistant is taking longer than usual. Open it directly",
            # AgenTack announcement bar above the header (build.py ap_bar). ap_short (+ ap_try_short, if set) is the phone
            # version and must fit one line at 375px
-           "ap_region": "Announcement", "ap_lead": "Amir&rsquo;s new project:", "ap_long": "free websites for you or your AI agent, in 30 seconds.", "ap_short": "free websites", "ap_try": "Try it", "ap_dismiss": "Dismiss"},
+           "ap_region": "Announcement", "ap_lead": "Amir&rsquo;s new project:", "ap_long": "free websites for you or your AI agent, in 30 seconds.", "ap_short": "free websites", "ap_try": "Try it", "ap_dismiss": "Dismiss",
+           "on_claude": "Published on Claude"},
     "hy": {"blog": "Բլոգ", "privacy": "Գաղտնիություն", "home": "Գլխավոր", "about": "Իմ մասին", "projects": "Նախագծեր", "experience": "Փորձ", "community": "Համայնք",
            "resume": "Ռեզյումե", "connect": "Կապ", "language": "Լեզու", "navigation": "Նավիգացիա", "connect_h": "Կապ",
            "built_h": "Ստեղծածս", "sponsor": "Աջակցել", "digital_card": "Թվային այցեքարտ", "telegram_channel": "Telegram ալիք",
@@ -44,7 +45,8 @@ UI = {
            "ask_how": "Ինչպես է այն աշխատում",
            "ask_slow": "Օգնականը սովորականից երկար է բեռնվում։ Բացեք այն անմիջապես",
            # AgenTack announcement bar above the header (build.py ap_bar)
-           "ap_region": "Հայտարարություն", "ap_lead": "Ամիրի նոր նախագիծը՝", "ap_long": "անվճար կայքեր ձեզ կամ ձեր AI գործակալի համար՝ 30 վայրկյանում։", "ap_short": "անվճար կայք", "ap_try": "Փորձել", "ap_dismiss": "Փակել"},
+           "ap_region": "Հայտարարություն", "ap_lead": "Ամիրի նոր նախագիծը՝", "ap_long": "անվճար կայքեր ձեզ կամ ձեր AI գործակալի համար՝ 30 վայրկյանում։", "ap_short": "անվճար կայք", "ap_try": "Փորձել", "ap_dismiss": "Փակել",
+           "on_claude": "Հրապարակված է Claude-ում"},
     "ru": {"blog": "Блог", "privacy": "Конфиденциальность", "home": "Главная", "about": "Обо мне", "projects": "Проекты", "experience": "Опыт", "community": "Сообщество",
            "resume": "Резюме", "connect": "Связаться", "language": "Язык", "navigation": "Навигация", "connect_h": "Контакты",
            "built_h": "Создано", "sponsor": "Поддержать", "digital_card": "Цифровая визитка", "telegram_channel": "Telegram-канал",
@@ -59,7 +61,8 @@ UI = {
            "ask_how": "Как это работает",
            "ask_slow": "Ассистент загружается дольше обычного. Откройте его напрямую",
            # AgenTack announcement bar above the header (build.py ap_bar)
-           "ap_region": "Объявление", "ap_lead": "Новое от Амира:", "ap_long": "бесплатные сайты для вас или вашего AI-агента, за 30 секунд.", "ap_short": "бесплатные сайты", "ap_try": "Попробовать", "ap_try_short": "Открыть", "ap_dismiss": "Закрыть"},
+           "ap_region": "Объявление", "ap_lead": "Новое от Амира:", "ap_long": "бесплатные сайты для вас или вашего AI-агента, за 30 секунд.", "ap_short": "бесплатные сайты", "ap_try": "Попробовать", "ap_try_short": "Открыть", "ap_dismiss": "Закрыть",
+           "on_claude": "Опубликовано в Claude"},
     "fa": {"blog": "وبلاگ", "privacy": "حریم خصوصی", "home": "خانه", "about": "درباره من", "projects": "پروژه‌ها", "experience": "تجربه", "community": "جامعه",
            "resume": "رزومه", "connect": "ارتباط", "language": "زبان", "navigation": "ناوبری", "connect_h": "ارتباط",
            "built_h": "ساخته‌ها", "sponsor": "حمایت", "digital_card": "کارت ویزیت دیجیتال", "telegram_channel": "کانال تلگرام",
@@ -74,7 +77,8 @@ UI = {
            "ask_how": "چطور کار می‌کند",
            "ask_slow": "دستیار بیشتر از معمول طول می‌کشد. مستقیم بازش کنید",
            # AgenTack announcement bar above the header (build.py ap_bar)
-           "ap_region": "اطلاعیه", "ap_lead": "پروژه جدید امیر:", "ap_long": "وب‌سایت رایگان برای شما یا ایجنت هوش مصنوعی‌تان، در ۳۰ ثانیه.", "ap_short": "وب‌سایت رایگان", "ap_try": "امتحان کنید", "ap_dismiss": "بستن"},
+           "ap_region": "اطلاعیه", "ap_lead": "پروژه جدید امیر:", "ap_long": "وب‌سایت رایگان برای شما یا ایجنت هوش مصنوعی‌تان، در ۳۰ ثانیه.", "ap_short": "وب‌سایت رایگان", "ap_try": "امتحان کنید", "ap_dismiss": "بستن",
+           "on_claude": "منتشرشده در Claude"},
     "de": {"blog": "Blog", "privacy": "Datenschutz", "home": "Start", "about": "Über mich", "projects": "Projekte", "experience": "Erfahrung", "community": "Community",
            "resume": "Lebenslauf", "connect": "Kontakt", "language": "Sprache", "navigation": "Navigation", "connect_h": "Kontakt",
            "built_h": "Gebaut", "sponsor": "Unterstützen", "digital_card": "Digitale Visitenkarte", "telegram_channel": "Telegram-Kanal",
@@ -89,13 +93,14 @@ UI = {
            "ask_how": "So funktioniert es",
            "ask_slow": "Der Assistent braucht länger als üblich. Direkt öffnen",
            # AgenTack announcement bar above the header (build.py ap_bar)
-           "ap_region": "Ankündigung", "ap_lead": "Amirs neues Projekt:", "ap_long": "kostenlose Websites für Sie oder Ihren AI-Agenten, in 30 Sekunden.", "ap_short": "Gratis-Websites", "ap_try": "Ausprobieren", "ap_try_short": "Testen", "ap_dismiss": "Schließen"},
+           "ap_region": "Ankündigung", "ap_lead": "Amirs neues Projekt:", "ap_long": "kostenlose Websites für Sie oder Ihren AI-Agenten, in 30 Sekunden.", "ap_short": "Gratis-Websites", "ap_try": "Ausprobieren", "ap_try_short": "Testen", "ap_dismiss": "Schließen",
+           "on_claude": "Auf Claude veröffentlicht"},
 }
 
 NAME = {"en": "Amir Zare", "hy": "Ամիր Զարե", "ru": "Амир Заре", "fa": "امیر زارع", "de": "Amir Zare"}
 
 # Featured projects on the localized home pages (slug -> one-line summary); pages themselves stay English.
-FEATURED = ["flowfleet", "datalayer-evolution-agent", "ai-phone-assistant", "crypto-analytics-lakehouse", "cookie-cats-ab-test", "job-hunter"]
+FEATURED = ["flowfleet", "datalayer-evolution-agent", "ai-phone-assistant", "crypto-analytics-lakehouse", "cookie-cats-ab-test", "agentpages"]
 
 T = {}
 
@@ -123,6 +128,7 @@ T["hy"] = {
             "crypto-analytics-lakehouse": "Կրիպտո վերլուծական lakehouse՝ ժամային Spark ներմուծմամբ, Kafka-ով և dbt մոդելներով։",
             "cookie-cats-ab-test": "90,189 խաղացողի A/B փորձարկման խիստ վիճակագրական վերլուծություն։",
             "job-hunter": "Աշխատանքի որոնման բազմագործակալային հարթակ՝ յոթ մասնագիտացված AI գործակալով։",
+            "agentpages": "Ստատիկ կայքերի հոսթինգ և MCP սերվեր, որը կայքեր է հրապարակում չաթից, API հարցումներով կամ AI գործակալների միջոցով։",
             "ask-about-amir": "AI օգնական իմ պորտֆոլիոյում, որը մի քանի վայրկյանում պատասխանում է իմ փորձի մասին հարցերին՝ օգտագործելով միայն ռեզյումեի փաստերը և ստուգված աղբյուր յուրաքանչյուր նախադասության համար։",
         },
     },
@@ -224,6 +230,7 @@ T["ru"] = {
             "crypto-analytics-lakehouse": "Аналитический lakehouse для криптовалют: ежечасный приём данных на Spark, Kafka и модели dbt.",
             "cookie-cats-ab-test": "Строгий статистический анализ A/B-эксперимента с 90 189 игроками.",
             "job-hunter": "Мультиагентная платформа поиска работы с семью специализированными AI-агентами.",
+            "agentpages": "Хостинг статических сайтов и MCP-сервер: публикует сайты из чата, через API-запросы или с помощью AI-агентов.",
             "ask-about-amir": "AI-ассистент в моём портфолио: за несколько секунд отвечает на вопросы о моём опыте, используя только факты из резюме, и подтверждает каждое предложение проверенной ссылкой на источник.",
         },
     },
@@ -325,6 +332,7 @@ T["fa"] = {
             "crypto-analytics-lakehouse": "لیک‌هاوس تحلیلی رمزارز با دریافت ساعتی داده با Spark، به‌همراه Kafka و مدل‌های dbt.",
             "cookie-cats-ab-test": "تحلیل آماری دقیق یک آزمایش A/B با ۹۰٬۱۸۹ بازیکن.",
             "job-hunter": "پلتفرم کاریابی چندعاملی با هفت عامل تخصصی هوش مصنوعی.",
+            "agentpages": "میزبان وب‌سایت‌های استاتیک و سرور MCP که وب‌سایت‌ها را از طریق چت، درخواست‌های API یا ایجنت‌های هوش مصنوعی منتشر می‌کند.",
             "ask-about-amir": "دستیار هوش مصنوعی در پورتفولیوی من که در چند ثانیه به سؤال‌ها درباره تجربه‌ام پاسخ می‌دهد؛ فقط با واقعیت‌های رزومه‌ام و با منبعی بررسی‌شده برای هر جمله.",
         },
     },
@@ -426,6 +434,7 @@ T["de"] = {
             "crypto-analytics-lakehouse": "Krypto-Analyse-Lakehouse mit stündlicher Spark-Ingestion, Kafka und dbt-Modellen.",
             "cookie-cats-ab-test": "Fundierte statistische Analyse eines A/B-Experiments mit 90.189 Spielern.",
             "job-hunter": "Multi-Agent-Plattform für die Jobsuche mit sieben spezialisierten KI-Agenten.",
+            "agentpages": "Hosting für statische Websites und MCP-Server: veröffentlicht Websites aus dem Chat, per API-Anfrage oder durch KI-Agenten.",
             "ask-about-amir": "Ein KI-Assistent in meinem Portfolio, der Fragen zu meiner Erfahrung in wenigen Sekunden beantwortet – nur mit Fakten aus meinem Lebenslauf und einer geprüften Quelle für jeden Satz.",
         },
     },
