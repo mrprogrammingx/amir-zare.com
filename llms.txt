@@ -77,6 +77,11 @@ By email at info@amirzare.com, on LinkedIn (linkedin.com/in/binahayat00), or on 
 - [Laravel Queue Pipeline](https://amirzare.com/projects/laravel-queue-pipeline/): A Laravel benchmarking system that compares synchronous and queue-based processing on large datasets, eliminating request timeouts.
 - [EvidenceHub](https://amirzare.com/projects/evidencehub/): A reference data platform that migrates a deliberately poor legacy MySQL schema to an optimized, sharded design, where every performance claim is backed by a measured benchmark.
 
+## Blog
+
+- [AgenTack: Ask Claude for a Website, Get a Live Link](https://amirzare.com/blog/agentack-ask-claude-for-a-website/) (2026-12-08): An MCP server that lets Claude publish the websites it writes. How to connect it, what it hosts, and a demo made from one sentence.
+- [I Added an AI to My Portfolio. Here's How I Stopped It From Making Things Up](https://amirzare.com/blog/ask-about-amir/) (2026-11-25): A résumé assistant that answers recruiters in seconds, cites every sentence, and refuses to guess. Built for $0 a month.
+
 ## Contact
 
 - Email: info@amirzare.com

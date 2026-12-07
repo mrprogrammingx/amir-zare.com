@@ -1803,10 +1803,14 @@ def llms_txt():
              "## Frequently asked questions", ""] + [f"### {q}\n\n{a}\n" for q, a in FAQ] + ["## Projects", ""]
     for p in ALL:
         lines.append(f"- [{plain(p['title'])}]({SITE['url']}{ppath(p)}): {plain(p.get('summary_3p', p['summary']))}")
+    if POSTS:
+        lines += ["", "## Blog", ""] + [f"- [{post['title']}]({SITE['url']}/blog/{post['slug']}/) ({post['date'].isoformat()}): {post['description']}" for post in POSTS]
     lines += ["", "## Contact", "", f"- Email: {SITE['email']}", f"- Book a call: {BOOKING_URL}"] + [f"- {u}" for u in SITE["same_as"]] + [f"- Sponsor: {SPONSOR_URL}", ""]
     for line in lines:  # llms.txt speaks about Amir in the third person (FAQ questions are asked by the reader)
+        for post in POSTS:  # a post's title is quoted as published
+            line = line.replace(f"[{post['title']}]", "")
         if not line.startswith("### ") and re.search(r"\b(I|I'm|I've|I'd|me|my|My|mine)\b", re.sub(r"\(?https?://\S+", "", plain(line))):
-            raise SystemExit(f"llms.txt: first-person line (add a third-person 'summary_3p' in tools/content.py):\n  {line}")
+            raise SystemExit(f"llms.txt: first-person line (add a third-person 'summary_3p' in tools/content.py, or reword the post's description):\n  {line}")
     return "\n".join(lines)
 
 
