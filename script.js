@@ -393,7 +393,7 @@
     qrDialog.addEventListener('click', e => { if (e.target === qrDialog) qrDialog.close(); });
     // Two codes: "page" opens /connect; "contact" is a vCard that phones offer to "Add contact" (no download).
     const modes = {
-      page: { src: '/images/qr-connect.svg', alt: 'QR code linking to amir-zare.com/connect', kicker: 'Scan to connect', url: 'amir-zare.com/connect' },
+      page: { src: '/images/qr-connect.svg', alt: 'QR code linking to amirzare.com/connect', kicker: 'Scan to connect', url: 'amirzare.com/connect' },
       contact: { src: '/images/qr-contact.svg', alt: 'QR code that adds Amir Zare to your contacts', kicker: 'Scan to save my contact', url: 'Adds me to your contacts' }
     };
     const qrImg = document.getElementById('cn-qr-img');
@@ -424,9 +424,9 @@
       try { phone = atob(btn.dataset.p).split('').reverse().join(''); } catch (err) { return; } // fall back to the .vcf
       const fallback = new URL(btn.getAttribute('href'), location.href).href;
       const extras = {
-        'S.name': 'Amir Zare', 'S.phone': phone, 'i.phone_type': '2', 'S.email': 'info@amir-zare.com', 'i.email_type': '2',
+        'S.name': 'Amir Zare', 'S.phone': phone, 'i.phone_type': '2', 'S.email': 'info@amirzare.com', 'i.email_type': '2',
         'S.company': 'DataLayer', 'S.job_title': 'AI & Data Engineer, Founder of DataLayer',
-        'S.notes': 'Website: amir-zare.com\nTelegram: t.me/MrProgrammingX\nLinkedIn: linkedin.com/in/binahayat00\nGitHub: github.com/mrprogrammingx',
+        'S.notes': 'Website: amirzare.com\nTelegram: t.me/MrProgrammingX\nLinkedIn: linkedin.com/in/binahayat00\nGitHub: github.com/mrprogrammingx',
         'S.browser_fallback_url': fallback
       };
       const parts = Object.entries(extras).map(([k, v]) => k + '=' + (k[0] === 'i' ? v : encodeURIComponent(v)));

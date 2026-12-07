@@ -2,14 +2,14 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Amir Zare – Blog</title>
-    <link>https://amir-zare.com/blog/</link>
+    <link>https://amirzare.com/blog/</link>
     <description>Notes from Amir Zare on data engineering, AI systems, and what it takes to make them reliable in production.</description>
     <language>en</language>
     <lastBuildDate>Wed, 25 Nov 2026 08:00:00 +0000</lastBuildDate>
-    <atom:link href="https://amir-zare.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <atom:link href="https://amirzare.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>I Added an AI to My Portfolio. Here&#x27;s How I Stopped It From Making Things Up</title>
-      <link>https://amir-zare.com/blog/ask-about-amir/</link>
+      <link>https://amirzare.com/blog/ask-about-amir/</link>
       <guid isPermaLink="true">https://amir-zare.com/blog/ask-about-amir/</guid>
       <pubDate>Wed, 25 Nov 2026 08:00:00 +0000</pubDate>
       <description>A résumé assistant that answers recruiters in seconds, cites every sentence, and refuses to guess. Built for $0 a month.</description>
@@ -17,14 +17,14 @@
       <category>llm</category>
       <category>rag</category>
       <category>cloudflare</category>
-      <content:encoded><![CDATA[<p><img src="https://amir-zare.com/images/ask-about-amir-cover.jpg" alt=""></p>
+      <content:encoded><![CDATA[<p><img src="https://amirzare.com/images/ask-about-amir-cover.jpg" alt=""></p>
 <p>Ask my portfolio "Is he married?" and it politely refuses. Ask "Has he used Airflow?" and you get a short answer in a few seconds, with a citation for every sentence. That refusal is the most important feature I built.</p>
 <p>Recruiters skim a resume in seconds and rarely find the detail they came for. A chatbot on my site could answer their questions, but an LLM that invents a skill, an employer or a date is worse than no chatbot at all. One made-up claim and the whole profile looks dishonest.</p>
-<p>So I set one rule before writing any code: <strong>the model may only say what my resume says, and code checks that it did.</strong> Here is how I built it on <a href="https://amir-zare.com/#ask">amir-zare.com</a>, using free tiers only, and the bug that showed me the design works.</p>
-<p><a href="https://amir-zare.com/projects/ask-about-amir/">Watch the demo video</a>. Real questions get cited answers; personal ones get a polite refusal.</p>
+<p>So I set one rule before writing any code: <strong>the model may only say what my resume says, and code checks that it did.</strong> Here is how I built it on <a href="https://amirzare.com/#ask">amirzare.com</a>, using free tiers only, and the bug that showed me the design works.</p>
+<p><a href="https://amirzare.com/projects/ask-about-amir/">Watch the demo video</a>. Real questions get cited answers; personal ones get a polite refusal.</p>
 <h2 id="how-it-fits-together">How it fits together</h2>
 <p>The system has two halves: search runs in the visitor's browser, and the answer is written on Cloudflare. Only fact IDs cross between them.</p>
-<figure class="post-fig"><img src="https://amir-zare.com/images/ask-about-amir-architecture.png" alt="Architecture: the browser searches 324 resume facts and sends the question plus 8 fact IDs to a Cloudflare Worker; Llama 3.3 70B writes the answer and code checks every citation before it reaches the page" width="1344" height="848" loading="lazy" decoding="async"></figure>
+<figure class="post-fig"><img src="https://amirzare.com/images/ask-about-amir-architecture.png" alt="Architecture: the browser searches 324 resume facts and sends the question plus 8 fact IDs to a Cloudflare Worker; Llama 3.3 70B writes the answer and code checks every citation before it reaches the page" width="1344" height="848" loading="lazy" decoding="async"></figure>
 <p>The question never leaves the browser until search has picked the facts, and the answer never reaches the page until code has checked its citations.</p>
 <h2 id="step-1-one-source-of-truth">Step 1: One source of truth</h2>
 <p>Every answer traces back to my Word master resume, the only document I edit. A Python importer turns it into structured data, and the same build that generates my website, my two PDF resumes and <code>llms.txt</code> also writes <code>kb.json</code>: 324 short facts, each with an ID and a link to the page it came from.</p>
@@ -42,7 +42,7 @@ Engineer at DataLayer (since Jan 2024).</code></pre>
 <p>The keyword bonus uses IDF weighting, so rare exact words like "Kafka" or "Flink" count more than common ones. Pure semantic search sometimes misses a tool name; pure keyword search misses paraphrases. The mix handles both.</p>
 <p>While the model downloads, the page already answers with keyword search alone, so nobody waits for a progress bar. The 8 best-matching facts move on to the next step.</p>
 <h2 id="step-3-a-grounded-answer-from-llama-3-3-70b">Step 3: A grounded answer from Llama 3.3 70B</h2>
-<p>The browser sends the question and the <strong>IDs</strong> of those 8 facts to a small Cloudflare Worker at <code>amir-zare.com/api/ask</code>. It never sends the facts' text. The Worker loads <code>kb.json</code> from my site itself and looks the IDs up, so nobody can call the API with invented "facts" and get my site to repeat them.</p>
+<p>The browser sends the question and the <strong>IDs</strong> of those 8 facts to a small Cloudflare Worker at <code>amirzare.com/api/ask</code>. It never sends the facts' text. The Worker loads <code>kb.json</code> from my site itself and looks the IDs up, so nobody can call the API with invented "facts" and get my site to repeat them.</p>
 <p>The Worker numbers the facts and calls <strong>Llama 3.3 70B</strong> on Cloudflare Workers AI through a binding, with no API key to leak. If Llama fails, it tries GLM-4.7-flash. The core of the system prompt:</p>
 <pre class="code-sample post-code" data-lang="text"><code class="language-text">- Use ONLY the numbered facts provided. Never add skills,
   employers, numbers, dates or opinions that are not in them.
@@ -69,9 +69,9 @@ Engineer at DataLayer (since Jan 2024).</code></pre>
 <ul><li><strong>Versioned facts.</strong> Fact IDs are positions in a list, so for a few minutes after a resume update the browser and the Worker can briefly disagree. Sending a version of the knowledge base with each request fixes that.</li><li><strong>Answers in my site's other languages.</strong> The site is in five languages; the assistant answers in English only.</li><li><strong>An evaluation run on every deploy</strong>, so a retrieval change that breaks a known question fails the build instead of reaching visitors.</li></ul>
 <h2 id="try-to-make-it-guess">Try to make it guess</h2>
 <p>Ask it anything about my work, and try to make it say something that isn't on my resume. If you find a question it answers badly, tell me: that's how it gets better.</p>
-<ul><li><strong>Try it:</strong> <a href="https://amir-zare.com/#ask">amir-zare.com/#ask</a></li><li><strong>Project page with the demo video:</strong> <a href="https://amir-zare.com/projects/ask-about-amir/">amir-zare.com/projects/ask-about-amir</a></li><li><strong>The assistant on Hugging Face:</strong> <a href="https://huggingface.co/spaces/amirzaredev/ask-about-amir" target="_blank" rel="noopener">huggingface.co/spaces/amirzaredev/ask-about-amir</a></li><li><strong>Worker code:</strong> <a href="https://github.com/mrprogrammingx/amir-zare.com/tree/main/ask-worker" target="_blank" rel="noopener">github.com/mrprogrammingx/amir-zare.com</a></li></ul>
+<ul><li><strong>Try it:</strong> <a href="https://amirzare.com/#ask">amirzare.com/#ask</a></li><li><strong>Project page with the demo video:</strong> <a href="https://amirzare.com/projects/ask-about-amir/">amirzare.com/projects/ask-about-amir</a></li><li><strong>The assistant on Hugging Face:</strong> <a href="https://huggingface.co/spaces/amirzaredev/ask-about-amir" target="_blank" rel="noopener">huggingface.co/spaces/amirzaredev/ask-about-amir</a></li><li><strong>Worker code:</strong> <a href="https://github.com/mrprogrammingx/amir-zare.com/tree/main/ask-worker" target="_blank" rel="noopener">github.com/mrprogrammingx/amir-zare.com</a></li></ul>
 <p><strong>Also published on:</strong> <a href="https://medium.com/@amirzaredev/i-added-an-ai-to-my-portfolio-heres-how-i-stopped-it-from-making-things-up-f37db917a5f4" target="_blank" rel="noopener">Medium</a> · <a href="https://dev.to/amirzare/i-added-an-ai-to-my-portfolio-heres-how-i-stopped-it-from-making-things-up-3mfd" target="_blank" rel="noopener">DEV Community</a></p>
-<p><em>I'm an AI and Data Engineer in Yerevan and the founder of DataLayer. I'm open to full-time and contract roles; you can <a href="https://amir-zare.com/#book">book a call</a> or find me on <a href="https://www.linkedin.com/in/binahayat00" target="_blank" rel="noopener">LinkedIn</a>.</em></p>]]></content:encoded>
+<p><em>I'm an AI and Data Engineer in Yerevan and the founder of DataLayer. I'm open to full-time and contract roles; you can <a href="https://amirzare.com/#book">book a call</a> or find me on <a href="https://www.linkedin.com/in/binahayat00" target="_blank" rel="noopener">LinkedIn</a>.</em></p>]]></content:encoded>
     </item>
   </channel>
 </rss>

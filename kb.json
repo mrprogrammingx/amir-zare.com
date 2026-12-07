@@ -2,7 +2,7 @@
   {
     "id": "profile",
     "title": "Profile",
-    "url": "https://amir-zare.com/about/",
+    "url": "https://amirzare.com/about/",
     "sentences": [
       "Amir's job title is AI and Data Engineer.",
       "Amir currently works as ML Mentor / Volunteer Instructor at TUMO Labs (since Aug 2026) and as Founder / AI & Data Engineer at DataLayer (since Jan 2024).",
@@ -19,19 +19,19 @@
       "Amir has worked at TUMO Labs, DataLayer, HireToDo, Ardakan Float Glass Company, Paziresh24, and Mahya Pardaz Company.",
       "Amir's professional interests include Data Platform Engineering, AI Engineering, cloud-native architectures, workflow orchestration systems, distributed systems, modern analytics infrastructure, scalable backend engineering, and LLM-powered data applications.",
       "Amir can be contacted on LinkedIn (linkedin.com/in/binahayat00), on Telegram (t.me/MrProgrammingX), or by booking a call at cal.com/amirzaredev.",
-      "What is Amir's email? His email for professional contact is info@amir-zare.com.",
+      "What is Amir's email? His email for professional contact is info@amirzare.com.",
       "Amir's Telegram is t.me/MrProgrammingX.",
       "Amir's LinkedIn profile is linkedin.com/in/binahayat00.",
       "Amir's GitHub profile is github.com/mrprogrammingx.",
       "Amir's Hugging Face profile is huggingface.co/amirzaredev.",
       "Amir's Kaggle profile is kaggle.com/amirzaredev.",
-      "All ways to reach Amir are listed at amir-zare.com/connect/."
+      "All ways to reach Amir are listed at amirzare.com/connect/."
     ]
   },
   {
     "id": "skills",
     "title": "Skills",
-    "url": "https://amir-zare.com/resume.html",
+    "url": "https://amirzare.com/resume.html",
     "sentences": [
       "Amir's programming languages include Python, PHP, SQL, and JavaScript.",
       "Amir's data engineering skills include Apache Airflow, ETL / ELT Pipelines, Data Modeling, dbt, Apache Kafka, DuckDB, Parquet, Data Orchestration, Batch Data Processing, and Analytics Pipelines.",
@@ -47,7 +47,7 @@
   {
     "id": "experience-tumo-labs",
     "title": "TUMO Labs — ML Mentor / Volunteer Instructor",
-    "url": "https://amir-zare.com/resume.html",
+    "url": "https://amirzare.com/resume.html",
     "sentences": [
       "Amir has worked at TUMO Labs as ML Mentor / Volunteer Instructor since Aug 2026, in Yerevan, Armenia.",
       "At TUMO Labs, Amir mentors Machine Learning students at TUMO Labs, guiding them through the program with hands-on support on their coursework and projects."
@@ -56,7 +56,7 @@
   {
     "id": "experience-datalayer",
     "title": "DataLayer — Founder / AI & Data Engineer",
-    "url": "https://amir-zare.com/resume.html",
+    "url": "https://amirzare.com/resume.html",
     "sentences": [
       "Amir has worked at DataLayer as Founder / AI & Data Engineer since Jan 2024, in Yerevan, Armenia.",
       "At DataLayer, Amir founded and lead DataLayer, an AI analytics platform that turns e-commerce sellers' sales exports into dashboards with segmentation, anomaly and churn detection.",
@@ -75,7 +75,7 @@
   {
     "id": "experience-hiretodo",
     "title": "HireToDo — Software Engineer",
-    "url": "https://amir-zare.com/resume.html",
+    "url": "https://amirzare.com/resume.html",
     "sentences": [
       "Amir worked at HireToDo as Software Engineer from Dec 2022 to Dec 2023, in Yerevan, Armenia.",
       "At HireToDo, Amir worked on backend and platform features for a hiring and payment system platform.",
@@ -91,7 +91,7 @@
   {
     "id": "experience-ardakan-float-glass-company",
     "title": "Ardakan Float Glass Company — Software Engineer",
-    "url": "https://amir-zare.com/resume.html",
+    "url": "https://amirzare.com/resume.html",
     "sentences": [
       "Amir worked at Ardakan Float Glass Company as Software Engineer from Oct 2021 to Nov 2022.",
       "At Ardakan Float Glass Company, Amir developed enterprise web applications and internal business systems using Laravel.",
@@ -105,7 +105,7 @@
   {
     "id": "experience-paziresh24",
     "title": "Paziresh24 — PHP Developer",
-    "url": "https://amir-zare.com/resume.html",
+    "url": "https://amirzare.com/resume.html",
     "sentences": [
       "Amir worked at Paziresh24 as PHP Developer from Jun 2021 to Oct 2021.",
       "At Paziresh24, Amir contributed to backend systems for a high-traffic healthcare platform widely used in local.",
@@ -118,7 +118,7 @@
   {
     "id": "experience-mahya-pardaz-company",
     "title": "Mahya Pardaz Company — Web Developer",
-    "url": "https://amir-zare.com/resume.html",
+    "url": "https://amirzare.com/resume.html",
     "sentences": [
       "Amir worked at Mahya Pardaz Company as Web Developer from Aug 2019 to Jun 2021.",
       "At Mahya Pardaz Company, Amir developed and maintained web applications using CakePHP 4.",
@@ -132,7 +132,7 @@
   {
     "id": "project-agentpages",
     "title": "AgenTack — Static-Site Host and MCP Server for AI Agents",
-    "url": "https://amir-zare.com/projects/agentpages/",
+    "url": "https://amirzare.com/projects/agentpages/",
     "sentences": [
       "AgenTack — Static-Site Host and MCP Server for AI Agents (2026) is one of Amir Zare's projects.",
       "In AgenTack, Amir built a static-site host and MCP server that publishes websites from chat, API requests, or AI agents.",
@@ -160,7 +160,7 @@
   {
     "id": "project-voice-narrator",
     "title": "Voice Narrator — Local Voice Cloning for Tutorial Production",
-    "url": "https://amir-zare.com/projects/voice-narrator/",
+    "url": "https://amirzare.com/projects/voice-narrator/",
     "sentences": [
       "Voice Narrator — Local Voice Cloning for Tutorial Production (2026) is one of Amir Zare's projects.",
       "In Voice Narrator, Amir built a fully local voice-cloning narration tool for programming tutorials, so there are no recurring fees and recordings never leave the machine.",
@@ -173,7 +173,7 @@
   {
     "id": "project-uigen",
     "title": "UIGen — AI React Component Generator",
-    "url": "https://amir-zare.com/resume.html",
+    "url": "https://amirzare.com/resume.html",
     "sentences": [
       "UIGen — AI React Component Generator (2026, Anthropic “Claude Code in Action” course project) is one of Amir Zare's projects.",
       "In UIGen, Amir worked on an AI-powered React component generator that uses Claude, with a live preview, a virtual file system, a code editor and saved projects.",
@@ -184,7 +184,7 @@
   {
     "id": "project-cookie-cats-ab-test",
     "title": "A/B Test Analysis — Cookie Cats Game Gate Experiment",
-    "url": "https://amir-zare.com/projects/cookie-cats-ab-test/",
+    "url": "https://amirzare.com/projects/cookie-cats-ab-test/",
     "sentences": [
       "A/B Test Analysis — Cookie Cats Game Gate Experiment (2026) is one of Amir Zare's projects.",
       "In A/B Test Analysis, Amir analyzed a public mobile-game A/B test with 90,189 players to see whether moving the first progress gate from level 30 to 40 affects retention and engagement.",
@@ -251,7 +251,7 @@
   {
     "id": "project-barbershop-queue",
     "title": "Barbershop Queue — Booking & Queue Management System",
-    "url": "https://amir-zare.com/projects/barbershop-queue/",
+    "url": "https://amirzare.com/projects/barbershop-queue/",
     "sentences": [
       "Barbershop Queue — Booking & Queue Management System (2026) is one of Amir Zare's projects.",
       "In Barbershop Queue, Amir built a full-stack booking and walk-in queue system: customers book or check in online, and admins get an email for each new check-in.",
@@ -297,7 +297,7 @@
   {
     "id": "project-flowfleet",
     "title": "FlowFleet — Real-Time Logistics Data Platform",
-    "url": "https://amir-zare.com/projects/flowfleet/",
+    "url": "https://amirzare.com/projects/flowfleet/",
     "sentences": [
       "FlowFleet — Real-Time Logistics Data Platform (2026) is one of Amir Zare's projects.",
       "In FlowFleet, Amir designed and built a production-style real-time streaming platform for a fictional delivery company, delivered in 8 phases, each with working code, tests and architecture notes.",
@@ -316,7 +316,7 @@
   {
     "id": "project-ai-phone-assistant",
     "title": "AI Phone Assistant — Voice Agent Booking System",
-    "url": "https://amir-zare.com/projects/ai-phone-assistant/",
+    "url": "https://amirzare.com/projects/ai-phone-assistant/",
     "sentences": [
       "AI Phone Assistant — Voice Agent Booking System (2026) is one of Amir Zare's projects.",
       "In AI Phone Assistant, Amir built an AI phone assistant for a barbershop on Suisse Line’s voice agent platform for Suisse IT’s Challenge A.",
@@ -333,7 +333,7 @@
   {
     "id": "project-evidencehub",
     "title": "EvidenceHub — MySQL Performance & Sharding Platform",
-    "url": "https://amir-zare.com/projects/evidencehub/",
+    "url": "https://amirzare.com/projects/evidencehub/",
     "sentences": [
       "EvidenceHub — MySQL Performance & Sharding Platform (2026, in progress) is one of Amir Zare's projects.",
       "In EvidenceHub, Amir is building a reference data platform that migrates a deliberately poor legacy MySQL schema to an optimized, sharded design.",
@@ -348,7 +348,7 @@
   {
     "id": "project-datalayer-evolution-agent",
     "title": "DataLayer Evolution Agent — Internal Growth Intelligence System",
-    "url": "https://amir-zare.com/projects/datalayer-evolution-agent/",
+    "url": "https://amirzare.com/projects/datalayer-evolution-agent/",
     "sentences": [
       "DataLayer Evolution Agent — Internal Growth Intelligence System (2026) is one of Amir Zare's projects.",
       "In DataLayer Evolution Agent, Amir designed and shipped a production system that automates DataLayer's own growth decision-making: a daily batch job pulling product, marketing, and lead data, synthesized via LLM into one prioritized \"Growth Brief\" emailed to the team each morning.",
@@ -367,7 +367,7 @@
   {
     "id": "project-crypto-analytics-lakehouse",
     "title": "Crypto Analytics Data Platform",
-    "url": "https://amir-zare.com/projects/crypto-analytics-lakehouse/",
+    "url": "https://amirzare.com/projects/crypto-analytics-lakehouse/",
     "sentences": [
       "Crypto Analytics Data Platform (2026) is one of Amir Zare's projects.",
       "In Crypto Analytics Data Platform, Amir designed and developed an end-to-end crypto analytics lakehouse platform using Python and modern data engineering technologies.",
@@ -392,7 +392,7 @@
   {
     "id": "project-classic-web-based-online-chat-application",
     "title": "Classic Web-Based Online Chat Application",
-    "url": "https://amir-zare.com/classic-web-based-online-chat-application/",
+    "url": "https://amirzare.com/classic-web-based-online-chat-application/",
     "sentences": [
       "Classic Web-Based Online Chat Application is one of Amir Zare's projects.",
       "In Classic Web-Based Online Chat Application, Amir built a Dockerized classic web-based online chat application with backend-focused architecture.",
@@ -407,7 +407,7 @@
   {
     "id": "project-run-walk",
     "title": "Run-Walk Data Pipeline",
-    "url": "https://amir-zare.com/run-walk/",
+    "url": "https://amirzare.com/run-walk/",
     "sentences": [
       "Run-Walk Data Pipeline (2026) is one of Amir Zare's projects.",
       "In Run-Walk Data Pipeline, Amir designed and implemented an end-to-end batch data pipeline for activity monitoring using Python, Apache Airflow, DuckDB, Parquet, Streamlit, and Flask.",
@@ -426,7 +426,7 @@
   {
     "id": "project-analytics",
     "title": "Claude Code Analytics Platform",
-    "url": "https://amir-zare.com/analytics/",
+    "url": "https://amirzare.com/analytics/",
     "sentences": [
       "Claude Code Analytics Platform (2026) is one of Amir Zare's projects.",
       "In Claude Code Analytics Platform, Amir built a complete analytics platform for AI telemetry monitoring using Python, DuckDB, FastAPI, Streamlit, and machine learning workflows.",
@@ -445,7 +445,7 @@
   {
     "id": "project-job-hunter",
     "title": "Job Hunter — 7-Agent AI Job Search Platform",
-    "url": "https://amir-zare.com/projects/job-hunter/",
+    "url": "https://amirzare.com/projects/job-hunter/",
     "sentences": [
       "Job Hunter — 7-Agent AI Job Search Platform (2026) is one of Amir Zare's projects.",
       "In Job Hunter, Amir architected a production-grade multi-agent job search platform with 7 specialized AI agents handling job discovery, resume tailoring, cover letter generation, company research, outreach drafting, interview prep, and application tracking.",
@@ -456,7 +456,7 @@
   {
     "id": "project-gdg-yerevan-multi-agent-workshop",
     "title": "GDG Yerevan — Multi-Agent Workshop (Google ADK + A2A)",
-    "url": "https://amir-zare.com/projects/gdg-yerevan-multi-agent-workshop/",
+    "url": "https://amirzare.com/projects/gdg-yerevan-multi-agent-workshop/",
     "sentences": [
       "GDG Yerevan — Multi-Agent Workshop (Google ADK + A2A) (Jun 2026) is one of Amir Zare's projects.",
       "In GDG Yerevan, Amir took part in a hands-on GDG Yerevan (Google Developer Groups) workshop on building multi-agent systems with Google’s Agent Development Kit (ADK) for TypeScript.",
@@ -484,7 +484,7 @@
   {
     "id": "project-laravel-queue-pipeline",
     "title": "Laravel Queue Performance Benchmark System",
-    "url": "https://amir-zare.com/projects/laravel-queue-pipeline/",
+    "url": "https://amirzare.com/projects/laravel-queue-pipeline/",
     "sentences": [
       "Laravel Queue Performance Benchmark System (2025) is one of Amir Zare's projects.",
       "In Laravel Queue Performance Benchmark System, Amir built a Laravel-based benchmarking system to compare synchronous and asynchronous processing strategies for large-scale datasets.",
@@ -534,7 +534,7 @@
   {
     "id": "training",
     "title": "Professional training",
-    "url": "https://amir-zare.com/resume.html",
+    "url": "https://amirzare.com/resume.html",
     "sentences": [
       "Amir took the Data Software Engineering Training at Epam Systems (Sep 2025 – Jan 2026).",
       "In the Epam Systems Data Software Engineering Training, Amir participated in Data Software Engineering training focused on modern backend and data engineering concepts.",
@@ -545,7 +545,7 @@
   {
     "id": "certifications",
     "title": "Certifications",
-    "url": "https://amir-zare.com/resume.html",
+    "url": "https://amirzare.com/resume.html",
     "sentences": [
       "Amir completed Building AI Agents with Multimodal Models (NVIDIA, Aug 2026).",
       "Building AI Agents with Multimodal Models is an NVIDIA Certificate of Competency validating practical proficiency in building AI agents using multimodal AI models.",
@@ -582,7 +582,7 @@
   {
     "id": "education",
     "title": "Education",
-    "url": "https://amir-zare.com/resume.html",
+    "url": "https://amirzare.com/resume.html",
     "sentences": [
       "Amir earned a Bachelor of Engineering (B.E.) in Computer Software Engineering from Meybod University (2018 – 2022).",
       "Amir has studied Machine Learning at TUMO Labs since Feb 2026.",
@@ -592,7 +592,7 @@
   {
     "id": "languages",
     "title": "Languages",
-    "url": "https://amir-zare.com/resume.html",
+    "url": "https://amirzare.com/resume.html",
     "sentences": [
       "Amir speaks Persian (Native).",
       "Amir speaks English (Full Professional).",
@@ -604,7 +604,7 @@
   {
     "id": "community",
     "title": "Teaching & community",
-    "url": "https://amir-zare.com/community/",
+    "url": "https://amirzare.com/community/",
     "sentences": [
       "Amir has run his Python Course on YouTube since Oct 2026.",
       "On YouTube, Amir creates a weekly Python programming course, with code examples for each week and narration produced with his own local voice-cloning tool.",

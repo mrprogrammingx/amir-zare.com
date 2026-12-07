@@ -6,7 +6,7 @@ Edit facts here, then run `python3 tools/build.py`. Text may contain simple HTML
 # Public profile and contact links: the one list used by the footer, the header Connect menu, /connect/, JSON-LD sameAs
 # and the contact facts in kb.json. Only links that are public on the site; never the phone number or a personal email.
 LINKS = {
-    "email": "info@amir-zare.com",  # the only public email address (also the only one allowed in kb.json)
+    "email": "info@amirzare.com",  # the only public email address (also the only one allowed in kb.json)
     "linkedin": "https://linkedin.com/in/binahayat00",
     "telegram": "https://t.me/MrProgrammingX",
     "github": "https://github.com/mrprogrammingx",
@@ -21,7 +21,8 @@ SITE = {
     # "Ask about Amir" assistant (Hugging Face Space): section embed for the home #ask section, and the full Space page
     "assistant_section": "https://amirzaredev-ask-about-amir.static.hf.space/index.html?embed=section",
     "assistant_page": "https://huggingface.co/spaces/amirzaredev/ask-about-amir",
-    "url": "https://amir-zare.com",
+    "url": "https://amirzare.com",
+    "old_url": "https://amir-zare.com",  # redirects (301) to url, keeping the path; still printed in the /connect/ QR code
     "name": "Amir Zare",
     "headline": "AI & Data Engineer",
     "description": "Amir Zare is an AI & Data Engineer and the founder of DataLayer, based in Yerevan, Armenia. "
@@ -305,7 +306,7 @@ PROJECTS = [
             "13 Worker tests and a 21-question evaluation set, including questions it must refuse.",
         ],
         "tech": ["JavaScript", "Transformers.js", "all-MiniLM-L6-v2", "Cloudflare Workers", "Workers AI", "Llama 3.3 70B", "Hugging Face Spaces", "Python", "GitHub Pages", "GitHub Actions"],
-        "links": [("Try it on amir-zare.com", "https://amir-zare.com/#ask"), ("Article on Medium", "https://medium.com/@amirzaredev/i-added-an-ai-to-my-portfolio-heres-how-i-stopped-it-from-making-things-up-f37db917a5f4?sharedUserId=amirzaredev"), ("Full assistant (Hugging Face)", "https://huggingface.co/spaces/amirzaredev/ask-about-amir"), ("Worker code", "https://github.com/mrprogrammingx/amir-zare.com/tree/main/ask-worker")],
+        "links": [("Try it on amirzare.com", "https://amirzare.com/#ask"), ("Article on Medium", "https://medium.com/@amirzaredev/i-added-an-ai-to-my-portfolio-heres-how-i-stopped-it-from-making-things-up-f37db917a5f4?sharedUserId=amirzaredev"), ("Full assistant (Hugging Face)", "https://huggingface.co/spaces/amirzaredev/ask-about-amir"), ("Worker code", "https://github.com/mrprogrammingx/amir-zare.com/tree/main/ask-worker")],
     },
     {
         "slug": "job-hunter",

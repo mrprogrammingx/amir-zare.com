@@ -1,6 +1,7 @@
 """Generate the QR codes used on /connect.
 
-  images/qr-connect.svg / .png  -> https://amir-zare.com/connect/  (permanent: printed on cards and slides, never change)
+  images/qr-connect.svg / .png  -> https://amir-zare.com/connect/  (permanent: printed on cards and slides, never change;
+                                   the old domain redirects to amirzare.com)
   images/qr-contact.svg         -> the contact itself as a vCard ("Add contact" on iPhone and Android, no download)
 
 Needs the `qrcode` package (not used by the site build or CI):
@@ -21,7 +22,7 @@ CONNECT_URL = "https://amir-zare.com/connect/"
 CONTACT = "\r\n".join([
     "BEGIN:VCARD", "VERSION:3.0", "N:Zare;Amir;;;", "FN:Amir Zare", "ORG:DataLayer",
     "TITLE:AI & Data Engineer, Founder of DataLayer", "TEL;TYPE=CELL:+37477393112",
-    "EMAIL;TYPE=INTERNET:info@amir-zare.com", "URL:https://amir-zare.com",
+    "EMAIL;TYPE=INTERNET:info@amirzare.com", "URL:https://amirzare.com",
     "item1.URL:https://t.me/MrProgrammingX", "item1.X-ABLabel:Telegram",
     "item2.URL:https://linkedin.com/in/binahayat00", "item2.X-ABLabel:LinkedIn",
     "END:VCARD", ""])

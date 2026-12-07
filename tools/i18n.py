@@ -167,7 +167,7 @@ T["hy"] = {
                 ("Ի՞նչ է DataLayer-ը։", "DataLayer-ը AI-ով աշխատող վերլուծական հարթակ է էլեկտրոնային առևտրի վաճառողների համար, որը Ամիր Զարեն հիմնել է 2024 թվականին։ Այն չմշակված վաճառքի տվյալները վերածում է վահանակների՝ հաճախորդների սեգմենտավորմամբ, անոմալիաների և churn-ի հայտնաբերմամբ։ F6S-ը այն դասում է 2-րդը տվյալների վերլուծության ոլորտում և 6-րդը Հայաստանի ծրագրային ընկերությունների շարքում։"),
                 ("Հասանելի՞ է Ամիր Զարեն աշխատանքի համար։", "Այո։ Ամիրը Հայաստանի մշտական բնակիչ է, ապրում է Երևանում և բաց է տվյալների ինժեներիայի, վերլուծական ինժեներիայի և AI ինժեներիայի դերերի ու նախագծերի համար։"),
                 ("Դասավանդո՞ւմ է Ամիր Զարեն, ելույթ ունենո՞ւմ է միջոցառումներում։", "Այո։ Նա վարում է շաբաթական Python դասընթաց YouTube-ում և մենթորում է մեքենայական ուսուցման ուսանողներին TUMO Labs-ում։ Նա նաև մասնակցել է GDG Yerevan-ի բազմագործակալային վորքշոփին (Google ADK + A2A)։"),
-                ("Ինչպե՞ս կապվել Ամիր Զարեի հետ։", "Էլ. փոստով՝ info@amir-zare.com, LinkedIn-ում (linkedin.com/in/binahayat00) կամ Telegram-ում (@MrProgrammingX)։ Թվային այցեքարտը՝ amir-zare.com/connect։")],
+                ("Ինչպե՞ս կապվել Ամիր Զարեի հետ։", "Էլ. փոստով՝ info@amirzare.com, LinkedIn-ում (linkedin.com/in/binahayat00) կամ Telegram-ում (@MrProgrammingX)։ Թվային այցեքարտը՝ amirzare.com/connect։")],
         "back_projects": "Դիտել նախագծերս", "back_community": "Համայնք և դասավանդում",
     },
     "community": {
@@ -268,7 +268,7 @@ T["ru"] = {
                 ("Что такое DataLayer?", "DataLayer — AI-платформа аналитики для продавцов в e-commerce, которую Амир Заре основал в 2024 году. Она превращает сырые выгрузки продаж в дашборды с сегментацией клиентов, обнаружением аномалий и оттока. F6S ставит её на 2-е место в Data Analytics и на 6-е среди софтверных компаний Армении."),
                 ("Открыт ли Амир Заре к работе?", "Да. Амир — постоянный резидент Армении, живёт в Ереване и открыт к ролям и проектам в data engineering, analytics engineering и AI engineering."),
                 ("Преподаёт ли Амир Заре и выступает ли на мероприятиях?", "Да. Он ведёт еженедельный курс по Python на YouTube и менторит студентов по машинному обучению в TUMO Labs. Также он участвовал в воркшопе GDG Yerevan по мультиагентным системам (Google ADK + A2A)."),
-                ("Как связаться с Амиром Заре?", "По email info@amir-zare.com, в LinkedIn (linkedin.com/in/binahayat00) или в Telegram (@MrProgrammingX). Цифровая визитка: amir-zare.com/connect.")],
+                ("Как связаться с Амиром Заре?", "По email info@amirzare.com, в LinkedIn (linkedin.com/in/binahayat00) или в Telegram (@MrProgrammingX). Цифровая визитка: amirzare.com/connect.")],
         "back_projects": "Мои проекты", "back_community": "Сообщество и преподавание",
     },
     "community": {
@@ -369,7 +369,7 @@ T["fa"] = {
                 ("DataLayer چیست؟", "DataLayer یک پلتفرم تحلیلی مبتنی بر هوش مصنوعی برای فروشندگان تجارت الکترونیک است که امیر زارع در سال ۲۰۲۴ بنیان گذاشت. این پلتفرم خروجی‌های خام فروش را به داشبوردهایی با بخش‌بندی مشتریان، تشخیص ناهنجاری و تشخیص ریزش تبدیل می‌کند. F6S آن را در رتبه ۲ تحلیل داده و رتبه ۶ شرکت‌های نرم‌افزاری ارمنستان قرار داده است."),
                 ("آیا امیر زارع آماده همکاری است؟", "بله. امیر اقامت دائم ارمنستان را دارد، در ایروان زندگی می‌کند و برای نقش‌ها و پروژه‌های مهندسی داده، مهندسی تحلیل و مهندسی هوش مصنوعی آماده همکاری است."),
                 ("آیا امیر زارع تدریس می‌کند یا در رویدادها سخنرانی دارد؟", "بله. او یک دوره هفتگی پایتون در یوتیوب دارد و در TUMO Labs به دانشجویان یادگیری ماشین منتورینگ می‌دهد. او همچنین در کارگاه سیستم‌های چندعاملی GDG Yerevan (Google ADK + A2A) شرکت کرده است."),
-                ("چطور با امیر زارع در ارتباط باشم؟", "از طریق ایمیل info@amir-zare.com، لینکدین (linkedin.com/in/binahayat00) یا تلگرام (@MrProgrammingX). کارت ویزیت دیجیتال او: amir-zare.com/connect")],
+                ("چطور با امیر زارع در ارتباط باشم؟", "از طریق ایمیل info@amirzare.com، لینکدین (linkedin.com/in/binahayat00) یا تلگرام (@MrProgrammingX). کارت ویزیت دیجیتال او: amirzare.com/connect")],
         "back_projects": "پروژه‌های من", "back_community": "جامعه و آموزش",
     },
     "community": {
@@ -470,7 +470,7 @@ T["de"] = {
                 ("Was ist DataLayer?", "DataLayer ist eine KI-gestützte Analyseplattform für E-Commerce-Händler, die Amir Zare 2024 gegründet hat. Sie verwandelt rohe Verkaufsexporte in Dashboards mit Kundensegmentierung, Anomalie- und Abwanderungserkennung. F6S führt sie auf Platz 2 in Data Analytics und auf Platz 6 unter den Softwareunternehmen Armeniens."),
                 ("Ist Amir Zare für neue Aufgaben verfügbar?", "Ja. Amir hat eine dauerhafte Aufenthaltserlaubnis in Armenien, lebt in Jerewan und ist offen für Rollen und Projekte in Data Engineering, Analytics Engineering und AI Engineering."),
                 ("Unterrichtet Amir Zare oder spricht er auf Veranstaltungen?", "Ja. Er betreibt einen wöchentlichen Python-Kurs auf YouTube und betreut Machine-Learning-Studierende bei TUMO Labs. Außerdem hat er am Multi-Agent-Workshop von GDG Yerevan (Google ADK + A2A) teilgenommen."),
-                ("Wie kann ich Amir Zare kontaktieren?", "Per E-Mail an info@amir-zare.com, über LinkedIn (linkedin.com/in/binahayat00) oder Telegram (@MrProgrammingX). Seine digitale Visitenkarte: amir-zare.com/connect.")],
+                ("Wie kann ich Amir Zare kontaktieren?", "Per E-Mail an info@amirzare.com, über LinkedIn (linkedin.com/in/binahayat00) oder Telegram (@MrProgrammingX). Seine digitale Visitenkarte: amirzare.com/connect.")],
         "back_projects": "Meine Projekte", "back_community": "Community & Lehre",
     },
     "community": {
