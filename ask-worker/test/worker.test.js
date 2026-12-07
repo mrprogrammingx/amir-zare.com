@@ -1,17 +1,18 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { handle, validateAnswer } from "../src/index.js";
 
 const KB = [
-  { id: "profile", title: "Profile", url: "https://amir-zare.com/about/", sentences: [
+  { id: "profile", title: "Profile", url: "https://amirzare.com/about/", sentences: [
     "Amir's job title is AI and Data Engineer.",
     "Amir currently works as Founder / AI & Data Engineer at DataLayer (since Jan 2024)." ] },
-  { id: "languages", title: "Languages", url: "https://amir-zare.com/resume.html", sentences: [
+  { id: "languages", title: "Languages", url: "https://amirzare.com/resume.html", sentences: [
     "Amir speaks English (Full Professional)." ] },
 ];
 globalThis.fetch = async () => new Response(JSON.stringify(KB), { status: 200 });
 
-const ORIGIN = "https://amir-zare.com";
+const ORIGIN = "https://amirzare.com";
 const env = (reply, opts = {}) => {
   const e = { AI: { run: async (model, input) => {
     if (opts.fail && opts.fail.includes(model)) throw new Error("quota exceeded");
@@ -20,7 +21,7 @@ const env = (reply, opts = {}) => {
   } } };
   return e;
 };
-const req = (body, origin = ORIGIN, method = "POST", ip = String(Math.random())) => new Request("https://amir-zare.com/api/ask", {
+const req = (body, origin = ORIGIN, method = "POST", ip = String(Math.random())) => new Request("https://amirzare.com/api/ask", {
   method, headers: { "Content-Type": "application/json", Origin: origin, "CF-Connecting-IP": ip },
   body: method === "POST" ? JSON.stringify(body) : undefined });
 const call = async (body, e, ...rest) => { const r = await handle(req(body, ...rest), e, {}); return { r, j: await r.json().catch(() => null) }; };
@@ -63,6 +64,16 @@ test("guard, unknown ids, other origins and bad input", async () => {
   assert.equal((await call({ question: "x".repeat(400), ids: ["profile#0"] }, e)).r.status, 400);
   const pre = await handle(req(null, ORIGIN, "OPTIONS"), e, {});
   assert.equal(pre.status, 204); assert.equal(pre.headers.get("Access-Control-Allow-Methods"), "POST, OPTIONS");
+  // the new and the old domain may call the API, and wrangler.toml matches the code defaults
+  const origins = ["https://amirzare.com", "https://www.amirzare.com", "https://amir-zare.com", "https://www.amir-zare.com",
+    "https://amirzaredev-ask-about-amir.static.hf.space"];
+  for (const o of origins) {
+    const { r, j } = await call({ question: "Job?", ids: ["profile#0"] }, env({ response: "AI and Data Engineer [1]." }), o);
+    assert.equal(j.status, "answer", o); assert.equal(r.headers.get("Access-Control-Allow-Origin"), o);
+  }
+  const toml = readFileSync(new URL("../wrangler.toml", import.meta.url), "utf8");
+  assert.deepEqual(toml.match(/^ALLOWED_ORIGINS = "(.*)"/m)[1].split(","), origins);
+  assert.match(toml, /^KB_URL = "https:\/\/amirzare\.com\/kb\.json"/m);
 });
 test("per-IP limit kicks in after 6 questions a minute", async () => {
   const e = env({ response: "x [1]" }); let last;
@@ -95,7 +106,7 @@ test("other citation styles are understood", () => {
 
 test("a JSON body that isn't an object is a bad request, not a crash", async () => {
   for (const body of ["null", "[]", "42", '"text"']) {
-    const r = await handle(new Request("https://amir-zare.com/api/ask", { method: "POST", body,
+    const r = await handle(new Request("https://amirzare.com/api/ask", { method: "POST", body,
       headers: { "Content-Type": "application/json", Origin: ORIGIN, "CF-Connecting-IP": String(Math.random()) } }), env({ response: "x [1]" }), {});
     assert.equal(r.status, 400, body); assert.equal((await r.json()).status, "bad_request", body);
   }

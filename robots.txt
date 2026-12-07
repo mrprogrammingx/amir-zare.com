@@ -16,4 +16,4 @@ User-agent: CCBot
 Allow: /
 Disallow: /connect/amir-zare.vcf
 
-Sitemap: https://amir-zare.com/sitemap.xml
+Sitemap: https://amirzare.com/sitemap.xml

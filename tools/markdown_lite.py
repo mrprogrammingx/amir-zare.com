@@ -14,6 +14,9 @@ without one it becomes a plain link to the file.
 import html
 import re
 
+# Links to the site itself open in the same tab: the current domain and the old one, which redirects to it.
+OWN_SITE = re.compile(r"https?://(www\.)?(amirzare|amir-zare)\.com(?=[/?#]|$)")
+
 
 def parse_front_matter(text):
     """'---\\nkey: value\\n---\\nbody' -> (dict, body). Values: quoted or bare strings, [a, b] lists, or "- item" lists."""
@@ -76,7 +79,7 @@ def render_inline(text, url_for, img_attrs=lambda src: ""):
 
     def link(m):
         href = url_for(m.group(2))
-        external = re.match(r"https?://", href) and not href.startswith("https://amir-zare.com")
+        external = re.match(r"https?://", href) and not OWN_SITE.match(href)
         attrs = ' target="_blank" rel="noopener"' if external else ""
         return keep(f'<a href="{html.escape(href)}"{attrs}>') + m.group(1) + keep("</a>")
 

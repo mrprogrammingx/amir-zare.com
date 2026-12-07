@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build amir-zare.com: shared header/footer, generated pages, sitemap, robots.txt, llms.txt.
+"""Build amirzare.com: shared header/footer, generated pages, sitemap, robots.txt, llms.txt.
 
 Usage:
   python3 tools/build.py          write all generated files
@@ -363,7 +363,7 @@ PRESS = {"url": "https://tech.news.am/en/news/7656", "outlet": "NEWS.am Tech", "
          "date": "2026-08-26", "date_text": "Aug 26, 2026", "where": "Interview at Seaside Startup Summit Armenia 2026"}
 PRESS_LD = {"@type": "NewsArticle", "headline": PRESS["headline"], "url": PRESS["url"], "datePublished": PRESS["date"],
             "publisher": {"@type": "Organization", "name": "NEWS.am Tech", "url": "https://tech.news.am/"},
-            "about": [{"@id": "https://amir-zare.com/#person"}, {"@id": "https://usedatalayer.com/#org"}]}
+            "about": [{"@id": SITE["url"] + "/#person"}, {"@id": "https://usedatalayer.com/#org"}]}
 NEWS_ICON = ('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" '
              'stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13v15a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 8h3v11a2 2 0 0 1-2 2"/>'
              '<path d="M8 8h5M8 12h5M8 16h3"/></svg>')
@@ -671,15 +671,17 @@ BLOG_DIR = ROOT / "content" / "blog"
 BLOG_TITLE = "Blog | Amir Zare"
 BLOG_DESC = "Notes from Amir Zare on data engineering, AI systems, and what it takes to make them reliable in production."
 BLOG_FEED = "/blog/feed.xml"
+DOMAIN_MOVED = datetime.date(2026, 12, 7)  # amir-zare.com -> amirzare.com
 WORDS_PER_MINUTE = 220
 
 
 def blog_url(url):
-    """Links and images in a post: https://amir-zare.com/... becomes a site path (so the link check covers it), /images/
+    """Links and images in a post: https://amirzare.com/... (or the old amir-zare.com) becomes a site path (so the link check covers it), /images/
     files must exist, and a relative path (./x.png, x.png) points at images/. Anything else is kept."""
     url = url.strip()
-    if url.startswith(SITE["url"] + "/"):
-        url = url[len(SITE["url"]):]
+    for base in (SITE["url"], SITE["old_url"]):
+        if url.startswith(base + "/"):
+            url = url[len(base):]
     if url.startswith("/images/") and not (ROOT / url.lstrip("/").split("?")[0]).is_file():
         raise SystemExit(f"blog: {url!r} not found (put the file in images/)")
     if not url or re.match(r"^(https?:|mailto:|#|/)", url):
@@ -887,11 +889,13 @@ def blog_feed():
     items = []
     for post in POSTS:
         url = f"{SITE['url']}/blog/{post['slug']}/"
+        # A changed GUID shows the post again as new in feed readers, so posts from before the move keep the old domain.
+        guid = url.replace(SITE["url"], SITE["old_url"], 1) if post["date"] < DOMAIN_MOVED else url
         cover = f'<p><img src="{post["cover"]}" alt=""></p>\n' if post["cover"] else ""
         items.append(f"""    <item>
       <title>{esc(post["title"])}</title>
       <link>{url}</link>
-      <guid isPermaLink="true">{url}</guid>
+      <guid isPermaLink="true">{guid}</guid>
       <pubDate>{rfc822(post["date"])}</pubDate>
       <description>{esc(post["description"])}</description>
 {"".join(f"      <category>{esc(t)}</category>{chr(10)}" for t in post["tags"])}      <content:encoded>{cdata(absolute_urls(cover + post["feed_html"]))}</content:encoded>
@@ -965,8 +969,8 @@ FAQ = [
      f"Yes. He runs a weekly Python course on YouTube and mentors machine learning students at TUMO Labs as an {TUMO['title']} "
      f"(since {TUMO['dates'].split(' – ')[0]}). He also took part in the GDG Yerevan multi-agent workshop (Google ADK + A2A)."),
     ("How can I contact Amir Zare?",
-     "By email at info@amir-zare.com, on LinkedIn (linkedin.com/in/binahayat00), or on Telegram (@MrProgrammingX). "
-     "His digital contact card is at amir-zare.com/connect."),
+     "By email at info@amirzare.com, on LinkedIn (linkedin.com/in/binahayat00), or on Telegram (@MrProgrammingX). "
+     "His digital contact card is at amirzare.com/connect."),
 ]
 
 
@@ -1265,7 +1269,7 @@ def rs_h(key, title):
 
 
 def site_project(rp):
-    """The amir-zare.com page for a resume project: matched by any of its links, then by name."""
+    """The amirzare.com page for a resume project: matched by any of its links, then by name."""
     urls = {l["url"].rstrip("/").lower() for l in rp["links"]}
     for p in ALL:
         if urls & {u.rstrip("/").lower() for _, u in p.get("links", [])}:
@@ -1446,7 +1450,7 @@ SUBJECT_START = {"The", "This", "These", "Every", "Each", "One", "All", "Both"}
 VOWEL_SOUND = re.compile(r"^(?:[AEIOU]|(?:[FHLMNRSX])[A-Z0-9])")
 PRONOUNS = [(r"\bmy\b", "his"), (r"\bMy\b", "His"), (r"\bI\b", "he"), (r"\bme\b", "him"), (r"\bmyself\b", "himself"), (r"\bmine\b", "his")]
 
-CONNECT_URL = "https://amir-zare.com/connect/"  # printed in the QR code (images/qr-connect.*): never change or remove this path
+CONNECT_URL = SITE["url"] + "/connect/"  # the printed QR code (images/qr-connect.*) opens this path on the old domain: never remove it
 
 
 def bare(url):
@@ -1457,9 +1461,9 @@ def bare(url):
 # Contact facts come from the same public links as the footer and /connect/ (LINKS in tools/content.py), plus the
 # booking page and the contact card. The phone number and personal email are never in LINKS, so never in kb.json.
 KB_CONTACT_LINKS = [LINKS[k] for k in ("linkedin", "telegram", "github", "huggingface", "kaggle")] + [SITE["booking_url"], CONNECT_URL]
-# The only email address allowed in kb.json is LINKS["email"] (info@amir-zare.com); listed first so it is removed
-# before "amir-zare.com" when kb_check looks for other text that looks like a URL.
-KB_ALLOWED_URLS = (LINKS["email"],) + tuple(bare(u) for u in KB_CONTACT_LINKS) + ("amir-zare.com",)
+# The only email address allowed in kb.json is LINKS["email"] (info@amirzare.com); listed first so it is removed
+# before "amirzare.com" when kb_check looks for other text that looks like a URL.
+KB_ALLOWED_URLS = (LINKS["email"],) + tuple(bare(u) for u in KB_CONTACT_LINKS) + (bare(SITE["url"]),)
 
 
 def kb_contact_sentences():
@@ -1784,11 +1788,11 @@ def vcard():
     photo = base64.b64encode((ROOT / "images/amir-contact.jpg").read_bytes()).decode()
     photo = "\n ".join(photo[i:i + 74] for i in range(0, len(photo), 74))
     lines = ["BEGIN:VCARD", "VERSION:3.0", "N:Zare;Amir;;;", "FN:Amir Zare", "ORG:DataLayer",
-             "TITLE:AI & Data Engineer · Founder of DataLayer", "EMAIL;TYPE=INTERNET,WORK:info@amir-zare.com",
+             "TITLE:AI & Data Engineer · Founder of DataLayer", "EMAIL;TYPE=INTERNET,WORK:info@amirzare.com",
              "TEL;TYPE=CELL:+37477393112", "ADR;TYPE=WORK:;;;Yerevan;;;Armenia",
              # Labeled URL fields (itemN.URL + itemN.X-ABLabel) are the form both iPhone and Android Contacts keep;
              # X-SOCIALPROFILE alone is dropped for services the phone doesn't know (Telegram, GitHub).
-             "item1.URL:https://amir-zare.com", "item1.X-ABLabel:Website",
+             "item1.URL:https://amirzare.com", "item1.X-ABLabel:Website",
              "item2.URL:https://linkedin.com/in/binahayat00", "item2.X-ABLabel:LinkedIn",
              "item3.URL:https://t.me/MrProgrammingX", "item3.X-ABLabel:Telegram",
              "item4.URL:https://github.com/mrprogrammingx", "item4.X-ABLabel:GitHub",
@@ -1817,7 +1821,7 @@ def connect_page(lang="en"):
                      for code in LANG_ORDER)
     graph = [{"@type": "ProfilePage", "url": SITE["url"] + path, "name": title, "inLanguage": lang,
               "mainEntity": {"@type": "Person", "name": "Amir Zare", "jobTitle": "AI & Data Engineer", "url": SITE["url"],
-                             "image": SITE["url"] + "/images/amir-contact.jpg", "email": "mailto:info@amir-zare.com",
+                             "image": SITE["url"] + "/images/amir-contact.jpg", "email": "mailto:info@amirzare.com",
                              "sameAs": [LINKS[k] for k in ("linkedin", "telegram", "github", "huggingface", "kaggle", "youtube")]}}]
     doc = f'''<!doctype html>
 <html lang="{lang}"{' dir="rtl"' if lang in RTL else ""}>
@@ -1849,7 +1853,7 @@ def connect_page(lang="en"):
       {row("/connect/amir-zare.vcf", contact, c["save"], primary=True, ext=False, extra=' download="Amir-Zare.vcf" data-save-contact data-p="MjExMzkzNzc0NzMr"')}
       {row(LINKS["linkedin"], brand_icon("linkedin", 20), c["linkedin"])}
       {row(LINKS["telegram"], brand_icon("telegram", 20), c["telegram"])}
-      {row("mailto:info@amir-zare.com", brand_icon("email", 20), c["email"], ext=False)}
+      {row("mailto:info@amirzare.com", brand_icon("email", 20), c["email"], ext=False)}
       {row(BOOKING_URL, CAL_ICON.format(s=20), u["book_call"] + f' <span aria-hidden="true">&#8599;</span>')}
       <div class="cn-row3">
         {row(lpath(lang, "home"), globe, c["site"], ext=False)}
@@ -1867,13 +1871,13 @@ def connect_page(lang="en"):
   </main>
   <dialog class="cn-qr" id="cn-qr">
     <div class="cn-qr-switch">
-      <button type="button" data-qr-mode="page" aria-pressed="true" data-kicker="{esc(c["scan_connect"])}" data-caption="amir-zare.com/connect">{c["qr_page"]}</button>
+      <button type="button" data-qr-mode="page" aria-pressed="true" data-kicker="{esc(c["scan_connect"])}" data-caption="amirzare.com/connect">{c["qr_page"]}</button>
       <button type="button" data-qr-mode="contact" aria-pressed="false" data-kicker="{esc(c["scan_contact"])}" data-caption="{esc(c["adds"])}">{c["qr_contact"]}</button>
     </div>
     <p class="cn-qr-kicker" id="cn-qr-kicker">{c["scan_connect"]}</p>
-    <img id="cn-qr-img" src="/images/qr-connect.svg" alt="QR code linking to amir-zare.com/connect" width="260" height="260">
+    <img id="cn-qr-img" src="/images/qr-connect.svg" alt="QR code linking to amirzare.com/connect" width="260" height="260">
     <p class="cn-qr-name">{NAME[lang]}</p>
-    <p class="cn-qr-url" id="cn-qr-url">amir-zare.com/connect</p>
+    <p class="cn-qr-url" id="cn-qr-url">amirzare.com/connect</p>
     <form method="dialog"><button class="cn-qr-close">{c["close"]}</button></form>
   </dialog>
 {ask_widget(lang, "  ")}
@@ -2165,7 +2169,7 @@ def privacy_page():
         <p class="cm-sub">Last updated: {PRIVACY_UPDATED}</p>
         <section class="pg-sec">
           <h2>Who runs this site</h2>
-          <p>amir-zare.com is the personal website of Amir Zare, based in Yerevan, Armenia. For any privacy question or request, email
+          <p>amirzare.com is the personal website of Amir Zare, based in Yerevan, Armenia. For any privacy question or request, email
           <a href="mailto:{SITE["email"]}">{SITE["email"]}</a>.</p>
         </section>
         <section class="pg-sec">
@@ -2235,7 +2239,7 @@ def privacy_page():
     graph = [{"@type": "WebPage", "name": "Privacy Policy — Amir Zare", "url": SITE["url"] + path, "dateModified": "2026-12-07",
               "isPartOf": {"@id": SITE["url"] + "/#website"}}, breadcrumbs(trail)]
     return page("Privacy Policy | Amir Zare",
-                "How amir-zare.com and AgenTack use Google Analytics and Microsoft Clarity, what is collected, how long it is kept, and your choices.",
+                "How amirzare.com and AgenTack use Google Analytics and Microsoft Clarity, what is collected, how long it is kept, and your choices.",
                 path, body, og_image("home"), graph)
 
 

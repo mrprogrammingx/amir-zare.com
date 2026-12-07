@@ -6,15 +6,15 @@ Amir has 7+ years of experience, from enterprise backend engineering (PHP, Larav
 
 ## Pages
 
-- [Home](https://amir-zare.com/): overview of skills, projects, experience, and community work
-- [About](https://amir-zare.com/about/): background, focus areas, career journey, education, and certifications
-- [Projects](https://amir-zare.com/projects/): all projects with problem, approach, and results
-- [Community](https://amir-zare.com/community/): YouTube Python course, ML mentoring, hackathons, and events
-- [Resume](https://amir-zare.com/resume.html): full resume
-- [Knowledge base](https://amir-zare.com/kb.json): the resume as standalone third-person facts (JSON)
-- [Contact card](https://amir-zare.com/connect/): email, LinkedIn, Telegram, and a downloadable contact card
-- [Ask about Amir](https://amir-zare.com/#ask): an assistant that answers questions about Amir's experience with citations
-- Translations of Home, About, Community, and Contact card: [Հայերեն](https://amir-zare.com/hy/), [Русский](https://amir-zare.com/ru/), [فارسی](https://amir-zare.com/fa/), [Deutsch](https://amir-zare.com/de/)
+- [Home](https://amirzare.com/): overview of skills, projects, experience, and community work
+- [About](https://amirzare.com/about/): background, focus areas, career journey, education, and certifications
+- [Projects](https://amirzare.com/projects/): all projects with problem, approach, and results
+- [Community](https://amirzare.com/community/): YouTube Python course, ML mentoring, hackathons, and events
+- [Resume](https://amirzare.com/resume.html): full resume
+- [Knowledge base](https://amirzare.com/kb.json): the resume as standalone third-person facts (JSON)
+- [Contact card](https://amirzare.com/connect/): email, LinkedIn, Telegram, and a downloadable contact card
+- [Ask about Amir](https://amirzare.com/#ask): an assistant that answers questions about Amir's experience with citations
+- Translations of Home, About, Community, and Contact card: [Հայերեն](https://amirzare.com/hy/), [Русский](https://amirzare.com/ru/), [فارسی](https://amirzare.com/fa/), [Deutsch](https://amirzare.com/de/)
 
 ## Press
 
@@ -56,30 +56,30 @@ Yes. He runs a weekly Python course on YouTube and mentors machine learning stud
 
 ### How can I contact Amir Zare?
 
-By email at info@amir-zare.com, on LinkedIn (linkedin.com/in/binahayat00), or on Telegram (@MrProgrammingX). His digital contact card is at amir-zare.com/connect.
+By email at info@amirzare.com, on LinkedIn (linkedin.com/in/binahayat00), or on Telegram (@MrProgrammingX). His digital contact card is at amirzare.com/connect.
 
 ## Projects
 
-- [DataLayer Evolution Agent](https://amir-zare.com/projects/datalayer-evolution-agent/): A production system that turns DataLayer's product, marketing, and lead data into one prioritized growth brief, emailed to the team every morning.
-- [FlowFleet](https://amir-zare.com/projects/flowfleet/): A production-style real-time streaming platform for a fictional delivery company: change data capture from PostgreSQL into Kafka and Flink, deployed on Kubernetes and load-tested to 50,000 events per second.
-- [A/B Test Analysis: Cookie Cats](https://amir-zare.com/projects/cookie-cats-ab-test/): A rigorous analysis of a 90,189-player mobile-game experiment that tested moving the first progress gate from level 30 to level 40.
-- [Crypto Analytics Lakehouse](https://amir-zare.com/projects/crypto-analytics-lakehouse/): An end-to-end crypto analytics lakehouse: hourly Spark ingestion, Kafka streaming, and dbt models organized as a tested medallion pipeline.
-- [Run/Walk Data Pipeline](https://amir-zare.com/run-walk/): An end-to-end batch pipeline that turns raw activity CSV files into fast, analytics-ready DuckDB tables, orchestrated by Apache Airflow and served through a Streamlit dashboard and a JSON API.
-- [Claude Code Analytics Platform](https://amir-zare.com/analytics/): A complete analytics platform for AI telemetry monitoring: JSONL telemetry is normalized into a DuckDB warehouse and served through Streamlit dashboards, FastAPI analytics endpoints, and machine-learning forecasts.
-- [Real-Time Chat Application](https://amir-zare.com/classic-web-based-online-chat-application/): A production-minded web chat built with FastAPI and SQLite (WAL): real-time messaging over WebSockets, presence, multi-device sessions, file sharing, and moderation, packaged with Docker and end-to-end tests.
-- [AI Phone Assistant](https://amir-zare.com/projects/ai-phone-assistant/): An AI phone assistant built on Suisse Line’s voice-agent platform for Suisse IT’s Challenge A. Callers check availability, book, find, and cancel appointments, and join a waitlist.
-- [Ask about Amir](https://amir-zare.com/projects/ask-about-amir/): An AI assistant on Amir’s portfolio that answers questions about his experience in a few seconds, using only facts from his resume, with a checked citation for every sentence.
-- [Job Hunter](https://amir-zare.com/projects/job-hunter/): A multi-agent job search platform where seven specialized AI agents find jobs, tailor applications, and prepare interviews, with every step streamed live.
-- [AgenTack](https://amir-zare.com/projects/agentpages/): A static-site host and MCP server that publishes websites from chat, API requests, or AI agents. Each site goes live at its own *.agentack.site address.
-- [GDG Yerevan Multi-Agent Workshop](https://amir-zare.com/projects/gdg-yerevan-multi-agent-workshop/): Amir took part in a hands-on GDG Yerevan workshop on multi-agent systems, where he built three independent AI agents with Google’s Agent Development Kit for TypeScript, then an orchestrator that coordinates them over the A2A protocol.
-- [Voice Narrator](https://amir-zare.com/projects/voice-narrator/): A fully local voice-cloning narration tool for programming tutorials, so there are no recurring fees and recordings never leave the machine.
-- [Barbershop Queue](https://amir-zare.com/projects/barbershop-queue/): A full-stack booking and walk-in queue system: customers book or check in online, and admins get an email for each new check-in.
-- [Laravel Queue Pipeline](https://amir-zare.com/projects/laravel-queue-pipeline/): A Laravel benchmarking system that compares synchronous and queue-based processing on large datasets, eliminating request timeouts.
-- [EvidenceHub](https://amir-zare.com/projects/evidencehub/): A reference data platform that migrates a deliberately poor legacy MySQL schema to an optimized, sharded design, where every performance claim is backed by a measured benchmark.
+- [DataLayer Evolution Agent](https://amirzare.com/projects/datalayer-evolution-agent/): A production system that turns DataLayer's product, marketing, and lead data into one prioritized growth brief, emailed to the team every morning.
+- [FlowFleet](https://amirzare.com/projects/flowfleet/): A production-style real-time streaming platform for a fictional delivery company: change data capture from PostgreSQL into Kafka and Flink, deployed on Kubernetes and load-tested to 50,000 events per second.
+- [A/B Test Analysis: Cookie Cats](https://amirzare.com/projects/cookie-cats-ab-test/): A rigorous analysis of a 90,189-player mobile-game experiment that tested moving the first progress gate from level 30 to level 40.
+- [Crypto Analytics Lakehouse](https://amirzare.com/projects/crypto-analytics-lakehouse/): An end-to-end crypto analytics lakehouse: hourly Spark ingestion, Kafka streaming, and dbt models organized as a tested medallion pipeline.
+- [Run/Walk Data Pipeline](https://amirzare.com/run-walk/): An end-to-end batch pipeline that turns raw activity CSV files into fast, analytics-ready DuckDB tables, orchestrated by Apache Airflow and served through a Streamlit dashboard and a JSON API.
+- [Claude Code Analytics Platform](https://amirzare.com/analytics/): A complete analytics platform for AI telemetry monitoring: JSONL telemetry is normalized into a DuckDB warehouse and served through Streamlit dashboards, FastAPI analytics endpoints, and machine-learning forecasts.
+- [Real-Time Chat Application](https://amirzare.com/classic-web-based-online-chat-application/): A production-minded web chat built with FastAPI and SQLite (WAL): real-time messaging over WebSockets, presence, multi-device sessions, file sharing, and moderation, packaged with Docker and end-to-end tests.
+- [AI Phone Assistant](https://amirzare.com/projects/ai-phone-assistant/): An AI phone assistant built on Suisse Line’s voice-agent platform for Suisse IT’s Challenge A. Callers check availability, book, find, and cancel appointments, and join a waitlist.
+- [Ask about Amir](https://amirzare.com/projects/ask-about-amir/): An AI assistant on Amir’s portfolio that answers questions about his experience in a few seconds, using only facts from his resume, with a checked citation for every sentence.
+- [Job Hunter](https://amirzare.com/projects/job-hunter/): A multi-agent job search platform where seven specialized AI agents find jobs, tailor applications, and prepare interviews, with every step streamed live.
+- [AgenTack](https://amirzare.com/projects/agentpages/): A static-site host and MCP server that publishes websites from chat, API requests, or AI agents. Each site goes live at its own *.agentack.site address.
+- [GDG Yerevan Multi-Agent Workshop](https://amirzare.com/projects/gdg-yerevan-multi-agent-workshop/): Amir took part in a hands-on GDG Yerevan workshop on multi-agent systems, where he built three independent AI agents with Google’s Agent Development Kit for TypeScript, then an orchestrator that coordinates them over the A2A protocol.
+- [Voice Narrator](https://amirzare.com/projects/voice-narrator/): A fully local voice-cloning narration tool for programming tutorials, so there are no recurring fees and recordings never leave the machine.
+- [Barbershop Queue](https://amirzare.com/projects/barbershop-queue/): A full-stack booking and walk-in queue system: customers book or check in online, and admins get an email for each new check-in.
+- [Laravel Queue Pipeline](https://amirzare.com/projects/laravel-queue-pipeline/): A Laravel benchmarking system that compares synchronous and queue-based processing on large datasets, eliminating request timeouts.
+- [EvidenceHub](https://amirzare.com/projects/evidencehub/): A reference data platform that migrates a deliberately poor legacy MySQL schema to an optimized, sharded design, where every performance claim is backed by a measured benchmark.
 
 ## Contact
 
-- Email: info@amir-zare.com
+- Email: info@amirzare.com
 - Book a call: https://cal.com/amirzaredev
 - https://linkedin.com/in/binahayat00
 - https://t.me/MrProgrammingX

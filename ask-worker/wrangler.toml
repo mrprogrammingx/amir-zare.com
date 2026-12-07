@@ -1,13 +1,15 @@
 name = "ask-about-amir"
 main = "src/index.js"
 compatibility_date = "2026-11-01"
-# Only serve on amir-zare.com/api/ask (no public workers.dev or preview URLs).
+# Only serve on the routes below (no public workers.dev or preview URLs).
 workers_dev = false
 preview_urls = false
 
-# Serve the API on your own domain: https://amir-zare.com/api/ask
-# (amir-zare.com must be on Cloudflare with the orange-cloud proxy on, which it is.)
+# Serve the API on your own domain: https://amirzare.com/api/ask
+# A route only runs when its domain's DNS record in Cloudflare is proxied (orange cloud). The old domain's route is kept,
+# but the redirect to amirzare.com runs before Workers, so it only answers if that redirect rule skips /api/ask.
 routes = [
+  { pattern = "amirzare.com/api/ask", zone_name = "amirzare.com" },
   { pattern = "amir-zare.com/api/ask", zone_name = "amir-zare.com" }
 ]
 
@@ -16,8 +18,8 @@ routes = [
 binding = "AI"
 
 [vars]
-KB_URL = "https://amir-zare.com/kb.json"
-ALLOWED_ORIGINS = "https://amir-zare.com,https://www.amir-zare.com,https://amirzaredev-ask-about-amir.static.hf.space"
+KB_URL = "https://amirzare.com/kb.json"
+ALLOWED_ORIGINS = "https://amirzare.com,https://www.amirzare.com,https://amir-zare.com,https://www.amir-zare.com,https://amirzaredev-ask-about-amir.static.hf.space"
 MODELS = "@cf/meta/llama-3.3-70b-instruct-fp8-fast,@cf/zai-org/glm-4.7-flash"
 
 # Per-visitor limit (Workers rate limiting binding): 6 questions a minute per IP. It is counted per Cloudflare

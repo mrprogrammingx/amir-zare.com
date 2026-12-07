@@ -34,7 +34,7 @@ p{font-size:28px;line-height:1.35;color:#cbd5e1;font-weight:500}
 .portrait::before{content:"";position:absolute;bottom:-120px;left:50%;width:470px;height:470px;transform:translateX(-50%);border-radius:50%;background:linear-gradient(160deg,#93B4FF,#1E3A8A)}
 .portrait img{position:relative;width:auto;height:118%;margin-bottom:-56px;object-fit:contain}
 </style></head><body><div class="wrap">
-<div class="text">${s.title === 'Amir Zare' ? '' : '<div class="brand">Amir Zare</div>'}<h1>${esc(s.title)}</h1><p>${esc(s.subtitle)}</p><div class="url">amir-zare.com</div></div>
+<div class="text">${s.title === 'Amir Zare' ? '' : '<div class="brand">Amir Zare</div>'}<h1>${esc(s.title)}</h1><p>${esc(s.subtitle)}</p><div class="url">amirzare.com</div></div>
 <div class="media${portrait ? ' portrait' : ''}"><img src="${s.image.replace(/^\//, '')}" alt=""></div>
 </div></body></html>`;
 }

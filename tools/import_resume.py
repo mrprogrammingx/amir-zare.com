@@ -44,7 +44,7 @@ SECTIONS = {
 # Privacy: none of these may reach the committed JSON.
 PHONE = re.compile(r"\+\d[\d ()-]{7,}\d|\b\d{3}[ -]\d{3}[ -]\d{3,4}\b")
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
-ALLOWED_EMAIL = "info@amir-zare.com"
+ALLOWED_EMAIL = "info@amirzare.com"
 CRED_ID = re.compile(r"\s*\(?\s*Credential ID:?\s*[^)]*\)?", re.I)
 
 

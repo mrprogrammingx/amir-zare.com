@@ -3,8 +3,8 @@ title: I Added an AI to My Portfolio. Here's How I Stopped It From Making Things
 published: false
 description: A résumé assistant that answers recruiters in seconds, cites every sentence, and refuses to guess. Built for $0 a month.
 tags: ai, llm, rag, cloudflare
-cover_image: https://amir-zare.com/images/ask-about-amir-cover.jpg
-canonical_url: https://amir-zare.com/blog/ask-about-amir/
+cover_image: https://amirzare.com/images/ask-about-amir-cover.jpg
+canonical_url: https://amirzare.com/blog/ask-about-amir/
 date: 2026-11-25
 ---
 
@@ -12,7 +12,7 @@ Ask my portfolio "Is he married?" and it politely refuses. Ask "Has he used Airf
 
 Recruiters skim a resume in seconds and rarely find the detail they came for. A chatbot on my site could answer their questions, but an LLM that invents a skill, an employer or a date is worse than no chatbot at all. One made-up claim and the whole profile looks dishonest.
 
-So I set one rule before writing any code: **the model may only say what my resume says, and code checks that it did.** Here is how I built it on [amir-zare.com](https://amir-zare.com/#ask), using free tiers only, and the bug that showed me the design works.
+So I set one rule before writing any code: **the model may only say what my resume says, and code checks that it did.** Here is how I built it on [amirzare.com](https://amirzare.com/#ask), using free tiers only, and the bug that showed me the design works.
 
 !video[Real questions get cited answers; personal ones get a polite refusal.](/images/ask-about-amir.mp4 "/images/ask-about-amir-poster.jpg")
 
@@ -20,7 +20,7 @@ So I set one rule before writing any code: **the model may only say what my resu
 
 The system has two halves: search runs in the visitor's browser, and the answer is written on Cloudflare. Only fact IDs cross between them.
 
-![Architecture: the browser searches 324 resume facts and sends the question plus 8 fact IDs to a Cloudflare Worker; Llama 3.3 70B writes the answer and code checks every citation before it reaches the page](https://amir-zare.com/images/ask-about-amir-architecture.png)
+![Architecture: the browser searches 324 resume facts and sends the question plus 8 fact IDs to a Cloudflare Worker; Llama 3.3 70B writes the answer and code checks every citation before it reaches the page](https://amirzare.com/images/ask-about-amir-architecture.png)
 
 The question never leaves the browser until search has picked the facts, and the answer never reaches the page until code has checked its citations.
 
@@ -57,7 +57,7 @@ While the model downloads, the page already answers with keyword search alone, s
 
 ## Step 3: A grounded answer from Llama 3.3 70B
 
-The browser sends the question and the **IDs** of those 8 facts to a small Cloudflare Worker at `amir-zare.com/api/ask`. It never sends the facts' text. The Worker loads `kb.json` from my site itself and looks the IDs up, so nobody can call the API with invented "facts" and get my site to repeat them.
+The browser sends the question and the **IDs** of those 8 facts to a small Cloudflare Worker at `amirzare.com/api/ask`. It never sends the facts' text. The Worker loads `kb.json` from my site itself and looks the IDs up, so nobody can call the API with invented "facts" and get my site to repeat them.
 
 The Worker numbers the facts and calls **Llama 3.3 70B** on Cloudflare Workers AI through a binding, with no API key to leak. If Llama fails, it tries GLM-4.7-flash. The core of the system prompt:
 
@@ -111,11 +111,11 @@ What I'd improve next:
 
 Ask it anything about my work, and try to make it say something that isn't on my resume. If you find a question it answers badly, tell me: that's how it gets better.
 
-- **Try it:** [amir-zare.com/#ask](https://amir-zare.com/#ask)
-- **Project page with the demo video:** [amir-zare.com/projects/ask-about-amir](https://amir-zare.com/projects/ask-about-amir/)
+- **Try it:** [amirzare.com/#ask](https://amirzare.com/#ask)
+- **Project page with the demo video:** [amirzare.com/projects/ask-about-amir](https://amirzare.com/projects/ask-about-amir/)
 - **The assistant on Hugging Face:** [huggingface.co/spaces/amirzaredev/ask-about-amir](https://huggingface.co/spaces/amirzaredev/ask-about-amir)
 - **Worker code:** [github.com/mrprogrammingx/amir-zare.com](https://github.com/mrprogrammingx/amir-zare.com/tree/main/ask-worker)
 
 **Also published on:** [Medium](https://medium.com/@amirzaredev/i-added-an-ai-to-my-portfolio-heres-how-i-stopped-it-from-making-things-up-f37db917a5f4) · [DEV Community](https://dev.to/amirzare/i-added-an-ai-to-my-portfolio-heres-how-i-stopped-it-from-making-things-up-3mfd)
 
-*I'm an AI and Data Engineer in Yerevan and the founder of DataLayer. I'm open to full-time and contract roles; you can [book a call](https://amir-zare.com/#book) or find me on [LinkedIn](https://www.linkedin.com/in/binahayat00).*
+*I'm an AI and Data Engineer in Yerevan and the founder of DataLayer. I'm open to full-time and contract roles; you can [book a call](https://amirzare.com/#book) or find me on [LinkedIn](https://www.linkedin.com/in/binahayat00).*

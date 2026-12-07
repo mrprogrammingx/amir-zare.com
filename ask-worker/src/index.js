@@ -4,7 +4,7 @@
  * POST /api/ask  { "question": "...", "ids": ["profile#0", "experience-datalayer#2", ...] }
  *
  * The browser does the retrieval (it already ranks the facts) and sends only the question and the IDs of the
- * best-matching facts. The Worker reads the facts itself from amir-zare.com/kb.json, so callers can't inject their
+ * best-matching facts. The Worker reads the facts itself from amirzare.com/kb.json, so callers can't inject their
  * own text and can't use this endpoint as a general-purpose chatbot. The model may only use those facts, must cite
  * them, and must reply NO_ANSWER when they don't answer the question. Citations are checked in code.
  *
@@ -17,8 +17,10 @@
  */
 
 const DEFAULT_MODELS = ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/zai-org/glm-4.7-flash"];
-const DEFAULT_KB_URL = "https://amir-zare.com/kb.json";
+const DEFAULT_KB_URL = "https://amirzare.com/kb.json";
 const DEFAULT_ORIGINS = [
+  "https://amirzare.com",
+  "https://www.amirzare.com",
   "https://amir-zare.com",
   "https://www.amir-zare.com",
   "https://amirzaredev-ask-about-amir.static.hf.space",
