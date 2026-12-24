@@ -1931,3 +1931,17 @@ html:not([lang="en"]) .section .sec-h{font-size:clamp(1.5rem,3vw,2rem);letter-sp
   .ap-short{display:inline}
   .ap-bar-x{inset-inline-end:2px}
 }
+
+/* ---------- AgenTack card (tools/build.py agentack_card) ----------
+   The last block above the footer. Its background continues the contact stage and footer, so there is no seam. */
+.at-sec{padding:0 16px 56px;background:#060b14}
+:root[data-theme='light'] .at-sec{background:#e3ebf7}
+html:root:not([lang="en"]) .at-sec{padding-top:28px;background:none}  /* no contact stage there */
+.lh-tag a{padding:0}
+.at-card{box-sizing:border-box;max-width:640px;margin:0 auto;padding:20px 24px;border-radius:16px;background:var(--card-bg);border:1px solid rgba(var(--accent-rgb),.25);text-align:center}
+.at-card .at-card-h{display:block;margin:0 0 6px;padding:0;border:0;font-size:1.15rem;font-weight:700;color:var(--text)}
+.at-card p{margin:0 0 10px;font-size:.95rem;line-height:1.6;color:var(--muted)}
+.at-link{display:inline-block;padding:4px 6px;border-radius:6px;font-weight:600;color:var(--accent)}
+.at-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pj-btns{display:flex;flex-wrap:wrap;gap:0 8px}
+.pj-btns .cta-btn:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}

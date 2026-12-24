@@ -2,7 +2,7 @@
 
 Languages: hy (Armenian), ru (Russian), fa (Persian, right-to-left), de (German).
 Project pages and the resume stay English; localized pages link to them with an "(in English)" note.
-Strings may contain inline HTML. {DL} and {NEWS} are replaced with the DataLayer and NEWS.am links.
+Strings may contain inline HTML. {DL}, {AT} and {NEWS} are replaced with the DataLayer, AgenTack and NEWS.am links.
 Machine-assisted translations: have a native speaker review them (Armenian especially) before relying on them.
 """
 
@@ -29,8 +29,10 @@ UI = {
            "ask_slow": "The assistant is taking longer than usual. Open it directly",
            # AgenTack announcement bar above the header (build.py ap_bar). ap_short (+ ap_try_short, if set) is the phone
            # version and must fit one line at 375px
-           "ap_region": "Announcement", "ap_lead": "Amir&rsquo;s new project:", "ap_long": "free websites for you or your AI agent, in 30 seconds.", "ap_short": "free websites", "ap_try": "Try it", "ap_dismiss": "Dismiss",
-           "on_claude": "Published on Claude"},
+           "ap_region": "Announcement", "ap_lead": "Amir&rsquo;s new project:", "ap_long": "describe your business, get a website. Free to try.", "ap_short": "get a website", "ap_try": "Try AgenTack", "ap_dismiss": "Dismiss",
+           "on_claude": "Published on Claude",
+           "at_visit": "Visit AgenTack", "at_card_h": "Need a website for your business?",
+           "at_card_text": "Try AgenTack, the website maker I built. Describe your business and it makes the website for you. Free to try."},
     "hy": {"blog": "Բլոգ", "privacy": "Գաղտնիություն", "home": "Գլխավոր", "about": "Իմ մասին", "projects": "Նախագծեր", "experience": "Փորձ", "community": "Համայնք",
            "resume": "Ռեզյումե", "connect": "Կապ", "language": "Լեզու", "navigation": "Նավիգացիա", "connect_h": "Կապ",
            "built_h": "Ստեղծածս", "sponsor": "Աջակցել", "digital_card": "Թվային այցեքարտ", "telegram_channel": "Telegram ալիք",
@@ -45,8 +47,10 @@ UI = {
            "ask_how": "Ինչպես է այն աշխատում",
            "ask_slow": "Օգնականը սովորականից երկար է բեռնվում։ Բացեք այն անմիջապես",
            # AgenTack announcement bar above the header (build.py ap_bar)
-           "ap_region": "Հայտարարություն", "ap_lead": "Ամիրի նոր նախագիծը՝", "ap_long": "անվճար կայքեր ձեզ կամ ձեր AI գործակալի համար՝ 30 վայրկյանում։", "ap_short": "անվճար կայք", "ap_try": "Փորձել", "ap_dismiss": "Փակել",
-           "on_claude": "Հրապարակված է Claude-ում"},
+           "ap_region": "Հայտարարություն", "ap_lead": "Ամիրի նոր նախագիծը՝", "ap_long": "նկարագրեք ձեր բիզնեսը և ստացեք կայք։ Փորձելն անվճար է։", "ap_short": "ձեր կայքը", "ap_try": "Փորձել AgenTack-ը", "ap_try_short": "AgenTack", "ap_dismiss": "Փակել",
+           "on_claude": "Հրապարակված է Claude-ում",
+           "at_visit": "Այցելել AgenTack", "at_card_h": "Ձեր բիզնեսին կա՞յք է պետք",
+           "at_card_text": "Փորձեք AgenTack-ը՝ կայքեր ստեղծելու իմ գործիքը։ Նկարագրեք ձեր բիզնեսը, և այն կստեղծի կայքը ձեզ համար։ Փորձելն անվճար է։"},
     "ru": {"blog": "Блог", "privacy": "Конфиденциальность", "home": "Главная", "about": "Обо мне", "projects": "Проекты", "experience": "Опыт", "community": "Сообщество",
            "resume": "Резюме", "connect": "Связаться", "language": "Язык", "navigation": "Навигация", "connect_h": "Контакты",
            "built_h": "Создано", "sponsor": "Поддержать", "digital_card": "Цифровая визитка", "telegram_channel": "Telegram-канал",
@@ -61,8 +65,10 @@ UI = {
            "ask_how": "Как это работает",
            "ask_slow": "Ассистент загружается дольше обычного. Откройте его напрямую",
            # AgenTack announcement bar above the header (build.py ap_bar)
-           "ap_region": "Объявление", "ap_lead": "Новое от Амира:", "ap_long": "бесплатные сайты для вас или вашего AI-агента, за 30 секунд.", "ap_short": "бесплатные сайты", "ap_try": "Попробовать", "ap_try_short": "Открыть", "ap_dismiss": "Закрыть",
-           "on_claude": "Опубликовано в Claude"},
+           "ap_region": "Объявление", "ap_lead": "Новое от Амира:", "ap_long": "опишите свой бизнес и получите сайт. Попробовать можно бесплатно.", "ap_short": "сайт для бизнеса", "ap_try": "Попробовать AgenTack", "ap_try_short": "AgenTack", "ap_dismiss": "Закрыть",
+           "on_claude": "Опубликовано в Claude",
+           "at_visit": "Перейти на AgenTack", "at_card_h": "Нужен сайт для вашего бизнеса?",
+           "at_card_text": "Попробуйте AgenTack — конструктор сайтов, который я создал. Опишите свой бизнес, и он сделает сайт за вас. Попробовать можно бесплатно."},
     "fa": {"blog": "وبلاگ", "privacy": "حریم خصوصی", "home": "خانه", "about": "درباره من", "projects": "پروژه‌ها", "experience": "تجربه", "community": "جامعه",
            "resume": "رزومه", "connect": "ارتباط", "language": "زبان", "navigation": "ناوبری", "connect_h": "ارتباط",
            "built_h": "ساخته‌ها", "sponsor": "حمایت", "digital_card": "کارت ویزیت دیجیتال", "telegram_channel": "کانال تلگرام",
@@ -77,8 +83,10 @@ UI = {
            "ask_how": "چطور کار می‌کند",
            "ask_slow": "دستیار بیشتر از معمول طول می‌کشد. مستقیم بازش کنید",
            # AgenTack announcement bar above the header (build.py ap_bar)
-           "ap_region": "اطلاعیه", "ap_lead": "پروژه جدید امیر:", "ap_long": "وب‌سایت رایگان برای شما یا ایجنت هوش مصنوعی‌تان، در ۳۰ ثانیه.", "ap_short": "وب‌سایت رایگان", "ap_try": "امتحان کنید", "ap_dismiss": "بستن",
-           "on_claude": "منتشرشده در Claude"},
+           "ap_region": "اطلاعیه", "ap_lead": "پروژه جدید امیر:", "ap_long": "کسب‌وکارتان را توصیف کنید و وب‌سایت بگیرید. امتحانش رایگان است.", "ap_short": "وب‌سایت برای کسب‌وکار", "ap_try": "AgenTack را امتحان کنید", "ap_try_short": "AgenTack", "ap_dismiss": "بستن",
+           "on_claude": "منتشرشده در Claude",
+           "at_visit": "مشاهدهٔ AgenTack", "at_card_h": "برای کسب‌وکارتان وب‌سایت می‌خواهید؟",
+           "at_card_text": "AgenTack را امتحان کنید؛ وب‌سایت‌سازی که خودم ساخته‌ام. کسب‌وکارتان را توصیف کنید تا وب‌سایت را برایتان بسازد. امتحانش رایگان است."},
     "de": {"blog": "Blog", "privacy": "Datenschutz", "home": "Start", "about": "Über mich", "projects": "Projekte", "experience": "Erfahrung", "community": "Community",
            "resume": "Lebenslauf", "connect": "Kontakt", "language": "Sprache", "navigation": "Navigation", "connect_h": "Kontakt",
            "built_h": "Gebaut", "sponsor": "Unterstützen", "digital_card": "Digitale Visitenkarte", "telegram_channel": "Telegram-Kanal",
@@ -93,14 +101,16 @@ UI = {
            "ask_how": "So funktioniert es",
            "ask_slow": "Der Assistent braucht länger als üblich. Direkt öffnen",
            # AgenTack announcement bar above the header (build.py ap_bar)
-           "ap_region": "Ankündigung", "ap_lead": "Amirs neues Projekt:", "ap_long": "kostenlose Websites für Sie oder Ihren AI-Agenten, in 30 Sekunden.", "ap_short": "Gratis-Websites", "ap_try": "Ausprobieren", "ap_try_short": "Testen", "ap_dismiss": "Schließen",
-           "on_claude": "Auf Claude veröffentlicht"},
+           "ap_region": "Ankündigung", "ap_lead": "Amirs neues Projekt:", "ap_long": "Unternehmen beschreiben, Website erhalten. Kostenlos testen.", "ap_short": "Ihre Website", "ap_try": "AgenTack ausprobieren", "ap_try_short": "AgenTack", "ap_dismiss": "Schließen",
+           "on_claude": "Auf Claude veröffentlicht",
+           "at_visit": "AgenTack besuchen", "at_card_h": "Brauchen Sie eine Website für Ihr Unternehmen?",
+           "at_card_text": "Testen Sie AgenTack, den Website-Baukasten, den ich entwickelt habe. Beschreiben Sie Ihr Unternehmen, und AgenTack erstellt die Website für Sie. Kostenlos testen."},
 }
 
 NAME = {"en": "Amir Zare", "hy": "Ամիր Զարե", "ru": "Амир Заре", "fa": "امیر زارع", "de": "Amir Zare"}
 
 # Featured projects on the localized home pages (slug -> one-line summary); pages themselves stay English.
-FEATURED = ["flowfleet", "datalayer-evolution-agent", "ai-phone-assistant", "crypto-analytics-lakehouse", "cookie-cats-ab-test", "agentpages"]
+FEATURED = ["flowfleet", "agentpages", "datalayer-evolution-agent", "ai-phone-assistant", "crypto-analytics-lakehouse", "cookie-cats-ab-test"]
 
 T = {}
 
@@ -109,7 +119,7 @@ T["hy"] = {
         "title": "Ամիր Զարե — AI և տվյալների ինժեներ, DataLayer-ի հիմնադիր",
         "desc": "Ամիր Զարեն AI և տվյալների ինժեներ է և DataLayer-ի հիմնադիրը Երևանում՝ տվյալների փոխակրիչներ, վերլուծական հարթակներ և LLM հավելվածներ։",
         "kicker": "Բարև, ես",
-        "tagline": "7+ տարի կառուցում եմ տվյալների հարթակներ, backend համակարգեր և արտադրական AI լուծումներ։ Հիմնել եմ DataLayer-ը՝ AI-ով աշխատող վերլուծական հարթակ էլեկտրոնային առևտրի վաճառողների համար։",
+        "tagline": "7+ տարի կառուցում եմ տվյալների հարթակներ, backend համակարգեր և արտադրական AI լուծումներ։ Հիմնել եմ {DL}-ը՝ AI-ով աշխատող վերլուծական հարթակ էլեկտրոնային առևտրի վաճառողների համար, և {AT}-ը։",
         "cta_contact": "Կապ հաստատել", "cta_projects": "Դիտել նախագծերը", "cta_resume": "Ռեզյումե (անգլերեն)",
         "available": "Հասանելի եմ աշխատանքի համար",
         "stats": [("7+", "տարվա փորձ"), ("#2", "Տվյալների վերլուծություն, F6S Հայաստան"), ("$170K+", "ստարտափ կրեդիտների հայտ"), ("NEWS.am", "Tech հարցազրույց")],
@@ -128,7 +138,7 @@ T["hy"] = {
             "crypto-analytics-lakehouse": "Կրիպտո վերլուծական lakehouse՝ ժամային Spark ներմուծմամբ, Kafka-ով և dbt մոդելներով։",
             "cookie-cats-ab-test": "90,189 խաղացողի A/B փորձարկման խիստ վիճակագրական վերլուծություն։",
             "job-hunter": "Աշխատանքի որոնման բազմագործակալային հարթակ՝ յոթ մասնագիտացված AI գործակալով։",
-            "agentpages": "Ստատիկ կայքերի հոսթինգ և MCP սերվեր, որը կայքեր է հրապարակում չաթից, API հարցումներով կամ AI գործակալների միջոցով։",
+            "agentpages": "AI գործիք, որը կայքեր է ստեղծում փոքր բիզնեսների համար։ Դուք նկարագրում եք ձեր բիզնեսը, իսկ այն ստեղծում է կայքը և տրամադրում հոսթինգ։ Վճարովի փաթեթներում հաճախորդները կարող են միացնել իրենց սեփական դոմենը։",
             "ask-about-amir": "AI օգնական իմ պորտֆոլիոյում, որը մի քանի վայրկյանում պատասխանում է իմ փորձի մասին հարցերին՝ օգտագործելով միայն ռեզյումեի փաստերը և ստուգված աղբյուր յուրաքանչյուր նախադասության համար։",
         },
     },
@@ -211,7 +221,7 @@ T["ru"] = {
         "title": "Амир Заре — инженер AI и данных, основатель DataLayer",
         "desc": "Амир Заре — инженер AI и данных, основатель DataLayer в Ереване: конвейеры данных, аналитические платформы и LLM-приложения в продакшене.",
         "kicker": "Привет, я",
-        "tagline": "Более 7 лет создаю платформы данных, бэкенд-системы и AI-решения для продакшена. Основал DataLayer — AI-платформу аналитики для продавцов в e-commerce.",
+        "tagline": "Более 7 лет создаю платформы данных, бэкенд-системы и AI-решения для продакшена. Основал {DL} — AI-платформу аналитики для продавцов в e-commerce — и {AT}.",
         "cta_contact": "Связаться", "cta_projects": "Смотреть проекты", "cta_resume": "Резюме (на английском)",
         "available": "Открыт к предложениям",
         "stats": [("7+", "лет опыта"), ("#2", "Data Analytics в Армении, F6S"), ("$170K+", "заявки на стартап-кредиты"), ("NEWS.am", "интервью в Tech")],
@@ -230,7 +240,7 @@ T["ru"] = {
             "crypto-analytics-lakehouse": "Аналитический lakehouse для криптовалют: ежечасный приём данных на Spark, Kafka и модели dbt.",
             "cookie-cats-ab-test": "Строгий статистический анализ A/B-эксперимента с 90 189 игроками.",
             "job-hunter": "Мультиагентная платформа поиска работы с семью специализированными AI-агентами.",
-            "agentpages": "Хостинг статических сайтов и MCP-сервер: публикует сайты из чата, через API-запросы или с помощью AI-агентов.",
+            "agentpages": "AI-конструктор сайтов для малого бизнеса. Вы описываете свой бизнес, а он создаёт сайт и размещает его на хостинге. На платных тарифах клиенты могут подключить собственный домен.",
             "ask-about-amir": "AI-ассистент в моём портфолио: за несколько секунд отвечает на вопросы о моём опыте, используя только факты из резюме, и подтверждает каждое предложение проверенной ссылкой на источник.",
         },
     },
@@ -313,7 +323,7 @@ T["fa"] = {
         "title": "امیر زارع — مهندس هوش مصنوعی و داده، بنیان‌گذار DataLayer",
         "desc": "امیر زارع، مهندس هوش مصنوعی و داده، بنیان‌گذار DataLayer در ایروان: پایپ‌لاین‌های داده، پلتفرم‌های تحلیلی و اپلیکیشن‌های LLM عملیاتی.",
         "kicker": "سلام، من",
-        "tagline": "بیش از ۷ سال است که پلتفرم‌های داده، سیستم‌های بک‌اند و راهکارهای هوش مصنوعی عملیاتی می‌سازم. بنیان‌گذار DataLayer هستم؛ پلتفرم تحلیلی مبتنی بر هوش مصنوعی برای فروشندگان آنلاین.",
+        "tagline": "بیش از ۷ سال است که پلتفرم‌های داده، سیستم‌های بک‌اند و راهکارهای هوش مصنوعی عملیاتی می‌سازم. بنیان‌گذار {DL} (پلتفرم تحلیلی مبتنی بر هوش مصنوعی برای فروشندگان آنلاین) و {AT} هستم.",
         "cta_contact": "تماس با من", "cta_projects": "مشاهده پروژه‌ها", "cta_resume": "رزومه (انگلیسی)",
         "available": "آماده همکاری",
         "stats": [("7+", "سال تجربه"), ("#2", "تحلیل داده در ارمنستان، F6S"), ("$170K+", "درخواست اعتبار استارتاپی"), ("NEWS.am", "مصاحبه در Tech")],
@@ -332,7 +342,7 @@ T["fa"] = {
             "crypto-analytics-lakehouse": "لیک‌هاوس تحلیلی رمزارز با دریافت ساعتی داده با Spark، به‌همراه Kafka و مدل‌های dbt.",
             "cookie-cats-ab-test": "تحلیل آماری دقیق یک آزمایش A/B با ۹۰٬۱۸۹ بازیکن.",
             "job-hunter": "پلتفرم کاریابی چندعاملی با هفت عامل تخصصی هوش مصنوعی.",
-            "agentpages": "میزبان وب‌سایت‌های استاتیک و سرور MCP که وب‌سایت‌ها را از طریق چت، درخواست‌های API یا ایجنت‌های هوش مصنوعی منتشر می‌کند.",
+            "agentpages": "وب‌سایت‌ساز هوش مصنوعی برای کسب‌وکارهای کوچک. شما کسب‌وکارتان را توصیف می‌کنید و AgenTack وب‌سایت را می‌سازد و میزبانی می‌کند. مشتریان می‌توانند در پلن‌های پولی دامنهٔ خودشان را وصل کنند.",
             "ask-about-amir": "دستیار هوش مصنوعی در پورتفولیوی من که در چند ثانیه به سؤال‌ها درباره تجربه‌ام پاسخ می‌دهد؛ فقط با واقعیت‌های رزومه‌ام و با منبعی بررسی‌شده برای هر جمله.",
         },
     },
@@ -415,7 +425,7 @@ T["de"] = {
         "title": "Amir Zare — AI & Data Engineer, Gründer von DataLayer",
         "desc": "Amir Zare ist AI & Data Engineer und Gründer von DataLayer in Jerewan: Datenpipelines, Analyseplattformen und produktive LLM-Anwendungen.",
         "kicker": "Hallo, ich bin",
-        "tagline": "Seit über 7 Jahren baue ich Datenplattformen, Backend-Systeme und produktive KI-Lösungen. Ich habe DataLayer gegründet, eine KI-gestützte Analyseplattform für E-Commerce-Händler.",
+        "tagline": "Seit über 7 Jahren baue ich Datenplattformen, Backend-Systeme und produktive KI-Lösungen. Ich habe {DL}, eine KI-gestützte Analyseplattform für E-Commerce-Händler, und {AT} gegründet.",
         "cta_contact": "Kontakt aufnehmen", "cta_projects": "Projekte ansehen", "cta_resume": "Lebenslauf (Englisch)",
         "available": "Offen für neue Aufgaben",
         "stats": [("7+", "Jahre Erfahrung"), ("#2", "Data Analytics in Armenien, F6S"), ("$170K+", "beantragte Startup-Credits"), ("NEWS.am", "Tech-Interview")],
@@ -434,7 +444,7 @@ T["de"] = {
             "crypto-analytics-lakehouse": "Krypto-Analyse-Lakehouse mit stündlicher Spark-Ingestion, Kafka und dbt-Modellen.",
             "cookie-cats-ab-test": "Fundierte statistische Analyse eines A/B-Experiments mit 90.189 Spielern.",
             "job-hunter": "Multi-Agent-Plattform für die Jobsuche mit sieben spezialisierten KI-Agenten.",
-            "agentpages": "Hosting für statische Websites und MCP-Server: veröffentlicht Websites aus dem Chat, per API-Anfrage oder durch KI-Agenten.",
+            "agentpages": "Ein KI-Website-Baukasten für kleine Unternehmen. Sie beschreiben Ihr Unternehmen, und AgenTack erstellt und hostet die Website. In kostenpflichtigen Tarifen können Kunden ihre eigene Domain verbinden.",
             "ask-about-amir": "Ein KI-Assistent in meinem Portfolio, der Fragen zu meiner Erfahrung in wenigen Sekunden beantwortet – nur mit Fakten aus meinem Lebenslauf und einer geprüften Quelle für jeden Satz.",
         },
     },

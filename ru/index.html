@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <script>try{if(localStorage.getItem("ap-bar-dismissed-v1"))document.documentElement.classList.add("ap-bar-off")}catch(e){}</script>
+  <script>try{if(2592000000>Date.now()-localStorage.getItem("ap-bar-dismissed-v2"))document.documentElement.classList.add("ap-bar-off")}catch(e){}</script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="index, follow">
   <title>Амир Заре — инженер AI и данных, основатель DataLayer</title>
@@ -37,7 +37,7 @@
   <link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="stylesheet" href="/styles.css?v=86eb7e2eff">
+  <link rel="stylesheet" href="/styles.css?v=e1fbb1890c">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -155,6 +155,17 @@
           }
         ]
       }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://agentack.app/#app",
+      "name": "AgenTack",
+      "url": "https://agentack.app/",
+      "applicationCategory": "BusinessApplication",
+      "creator": {
+        "@id": "https://amirzare.com/#person"
+      },
+      "description": "An AI website maker for small businesses."
     }
   ]
 }
@@ -162,8 +173,8 @@
 </head>
 <body class="subpage">
   <div id="scroll-progress" aria-hidden="true"></div>
-  <section class="ap-bar" id="ap-bar" aria-label="Объявление" data-key="ap-bar-dismissed-v1">
-    <p class="ap-bar-text"><strong>Новое от Амира:</strong> <span class="ap-long">бесплатные сайты для вас или вашего AI-агента, за 30 секунд.</span><span class="ap-short">бесплатные сайты &middot;</span> <a href="https://agentack.app/?utm_source=amirzare&amp;utm_medium=banner" target="_blank" rel="noopener" aria-label="Попробовать (откроется в новой вкладке)"><span class="ap-long">Попробовать</span><span class="ap-short">Открыть</span> <span aria-hidden="true">&rarr;</span></a></p>
+  <section class="ap-bar" id="ap-bar" aria-label="Объявление" data-key="ap-bar-dismissed-v2">
+    <p class="ap-bar-text"><strong>Новое от Амира:</strong> <span class="ap-long">опишите свой бизнес и получите сайт. Попробовать можно бесплатно.</span><span class="ap-short">сайт для бизнеса &middot;</span> <a href="https://agentack.app/?utm_source=amirzare&amp;utm_medium=referral&amp;utm_campaign=top_bar" target="_blank" rel="noopener" aria-label="Попробовать AgenTack (откроется в новой вкладке)"><span class="ap-long">Попробовать AgenTack</span><span class="ap-short">AgenTack</span> <span aria-hidden="true">&rarr;</span></a></p>
     <button type="button" class="ap-bar-x" aria-label="Закрыть"><span aria-hidden="true">&times;</span></button>
   </section>
   <header class="site-header">
@@ -208,7 +219,7 @@
           <p class="lh-kicker">Привет, я</p>
           <h1 class="lh-name">Амир Заре</h1>
           <p class="lh-role">Инженер AI и данных</p>
-          <p class="lh-tag">Более 7 лет создаю платформы данных, бэкенд-системы и AI-решения для продакшена. Основал DataLayer — AI-платформу аналитики для продавцов в e-commerce.</p>
+          <p class="lh-tag">Более 7 лет создаю платформы данных, бэкенд-системы и AI-решения для продакшена. Основал <a href="https://usedatalayer.com" target="_blank" rel="noopener">DataLayer</a> — AI-платформу аналитики для продавцов в e-commerce — и <a href="https://agentack.app/?utm_source=amirzare&amp;utm_medium=referral&amp;utm_campaign=intro" target="_blank" rel="noopener">AgenTack</a>.</p>
           <div class="pg-actions">
             <a class="cta-btn primary" href="/ru/connect/">Связаться</a>
             <a class="cta-btn" href="#projects">Смотреть проекты</a>
@@ -245,6 +256,16 @@
               <span class="pj-more">Подробнее (на английском) &rarr;</span>
             </span>
           </a>
+          <div class="pj-card pj-multi">
+            <span class="pj-media fit-top"><img src="/images/agentpages.webp" alt="" loading="lazy"></span>
+            <span class="pj-body">
+              <span class="pj-cat">AI / Agents · 2026</span>
+              <a class="pj-title" href="/projects/agentpages/" hreflang="en">AgenTack</a>
+              <span class="pj-sum">AI-конструктор сайтов для малого бизнеса. Вы описываете свой бизнес, а он создаёт сайт и размещает его на хостинге. На платных тарифах клиенты могут подключить собственный домен.</span>
+              <span class="pj-more">Подробнее (на английском) &rarr;</span>
+              <span class="pj-btns"><a class="cta-btn" href="https://agentack.app/?utm_source=amirzare&amp;utm_medium=referral&amp;utm_campaign=projects" target="_blank" rel="noopener" aria-label="Перейти на AgenTack (откроется в новой вкладке)">Перейти на AgenTack <span aria-hidden="true">&rarr;</span></a><a class="cta-btn on-claude" href="https://claude.ai/directory/agentack" target="_blank" rel="noopener" aria-label="Опубликовано в Claude (откроется в новой вкладке)">Опубликовано в Claude <span aria-hidden="true">&#8599;</span></a></span>
+            </span>
+          </div>
           <a class="pj-card" href="/projects/datalayer-evolution-agent/" hreflang="en">
             <span class="pj-media"><img src="/images/evolution-agent.webp" alt="" loading="lazy"></span>
             <span class="pj-body">
@@ -281,16 +302,6 @@
               <span class="pj-more">Подробнее (на английском) &rarr;</span>
             </span>
           </a>
-          <div class="pj-card pj-multi">
-            <span class="pj-media fit-top"><img src="/images/agentpages.webp" alt="" loading="lazy"></span>
-            <span class="pj-body">
-              <span class="pj-cat">AI / Agents · 2026</span>
-              <a class="pj-title" href="/projects/agentpages/" hreflang="en">AgenTack</a>
-              <span class="pj-sum">Хостинг статических сайтов и MCP-сервер: публикует сайты из чата, через API-запросы или с помощью AI-агентов.</span>
-              <span class="pj-more">Подробнее (на английском) &rarr;</span>
-              <a class="cta-btn on-claude" href="https://claude.ai/directory/agentack" target="_blank" rel="noopener" aria-label="Опубликовано в Claude (откроется в новой вкладке)">Опубликовано в Claude <span aria-hidden="true">&#8599;</span></a>
-            </span>
-          </div>
         </div>
         <p class="pg-back"><a href="/projects/" hreflang="en">Все проекты (на английском) &rarr;</a></p>
       </div>
@@ -341,6 +352,13 @@
         </div>
       </div>
     </section>
+    <section class="at-sec" aria-labelledby="at-card-title">
+      <div class="at-card">
+        <h2 id="at-card-title" class="at-card-h">Нужен сайт для вашего бизнеса?</h2>
+        <p>Попробуйте AgenTack — конструктор сайтов, который я создал. Опишите свой бизнес, и он сделает сайт за вас. Попробовать можно бесплатно.</p>
+        <a class="at-link" href="https://agentack.app/?utm_source=amirzare&amp;utm_medium=referral&amp;utm_campaign=home_card" target="_blank" rel="noopener" aria-label="Попробовать AgenTack (откроется в новой вкладке)">Попробовать AgenTack <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </section>
   </main>
   <footer class="site-footer footer-rich">
     <div class="container">
@@ -388,6 +406,6 @@
     </div>
     <div class="ask"><a class="ask-btn" href="/ru/#ask" data-ask-jump aria-label="Спросите мой ИИ"><svg viewBox="0 0 32 32" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 6h20a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H14l-6 5v-5H6a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z"/><circle cx="11" cy="15" r="1.3" fill="currentColor" stroke="none"/><circle cx="16" cy="15" r="1.3" fill="currentColor" stroke="none"/><circle cx="21" cy="15" r="1.3" fill="currentColor" stroke="none"/></svg><span class="ask-label">Спросите мой ИИ</span></a></div>
   </footer>
-  <script src="/script.js?v=120bd2105e" defer></script>
+  <script src="/script.js?v=c6847bee5f" defer></script>
 </body>
 </html>

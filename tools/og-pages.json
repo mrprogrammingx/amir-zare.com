@@ -63,6 +63,13 @@
     "fit": "cover"
   },
   {
+    "slug": "agentpages",
+    "title": "AgenTack",
+    "subtitle": "AI website maker for small businesses",
+    "image": "/images/agentpages.webp",
+    "fit": "cover"
+  },
+  {
     "slug": "flowfleet",
     "title": "FlowFleet",
     "subtitle": "Real-time logistics data platform",
@@ -124,13 +131,6 @@
     "subtitle": "A 7-agent AI job search platform",
     "image": "/images/job-hunter.webp",
     "fit": "contain"
-  },
-  {
-    "slug": "agentpages",
-    "title": "AgenTack",
-    "subtitle": "Static-site host and MCP server for AI agents",
-    "image": "/images/agentpages.webp",
-    "fit": "cover"
   },
   {
     "slug": "gdg-yerevan-multi-agent-workshop",

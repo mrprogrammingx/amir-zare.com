@@ -61,6 +61,7 @@ By email at info@amirzare.com, on LinkedIn (linkedin.com/in/binahayat00), or on 
 ## Projects
 
 - [DataLayer Evolution Agent](https://amirzare.com/projects/datalayer-evolution-agent/): A production system that turns DataLayer's product, marketing, and lead data into one prioritized growth brief, emailed to the team every morning.
+- [AgenTack](https://amirzare.com/projects/agentpages/): An AI website maker for small businesses. You describe your business, and it makes and hosts the website. Customers can connect their own domain on paid plans.
 - [FlowFleet](https://amirzare.com/projects/flowfleet/): A production-style real-time streaming platform for a fictional delivery company: change data capture from PostgreSQL into Kafka and Flink, deployed on Kubernetes and load-tested to 50,000 events per second.
 - [A/B Test Analysis: Cookie Cats](https://amirzare.com/projects/cookie-cats-ab-test/): A rigorous analysis of a 90,189-player mobile-game experiment that tested moving the first progress gate from level 30 to level 40.
 - [Crypto Analytics Lakehouse](https://amirzare.com/projects/crypto-analytics-lakehouse/): An end-to-end crypto analytics lakehouse: hourly Spark ingestion, Kafka streaming, and dbt models organized as a tested medallion pipeline.
@@ -70,7 +71,6 @@ By email at info@amirzare.com, on LinkedIn (linkedin.com/in/binahayat00), or on 
 - [AI Phone Assistant](https://amirzare.com/projects/ai-phone-assistant/): An AI phone assistant built on Suisse Line’s voice-agent platform for Suisse IT’s Challenge A. Callers check availability, book, find, and cancel appointments, and join a waitlist.
 - [Ask about Amir](https://amirzare.com/projects/ask-about-amir/): An AI assistant on Amir’s portfolio that answers questions about his experience in a few seconds, using only facts from his resume, with a checked citation for every sentence.
 - [Job Hunter](https://amirzare.com/projects/job-hunter/): A multi-agent job search platform where seven specialized AI agents find jobs, tailor applications, and prepare interviews, with every step streamed live.
-- [AgenTack](https://amirzare.com/projects/agentpages/): A static-site host and MCP server that publishes websites from chat, API requests, or AI agents. Each site goes live at its own *.agentack.site address.
 - [GDG Yerevan Multi-Agent Workshop](https://amirzare.com/projects/gdg-yerevan-multi-agent-workshop/): Amir took part in a hands-on GDG Yerevan workshop on multi-agent systems, where he built three independent AI agents with Google’s Agent Development Kit for TypeScript, then an orchestrator that coordinates them over the A2A protocol.
 - [Voice Narrator](https://amirzare.com/projects/voice-narrator/): A fully local voice-cloning narration tool for programming tutorials, so there are no recurring fees and recordings never leave the machine.
 - [Barbershop Queue](https://amirzare.com/projects/barbershop-queue/): A full-stack booking and walk-in queue system: customers book or check in online, and admins get an email for each new check-in.

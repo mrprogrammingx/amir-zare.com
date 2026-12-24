@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="utf-8" />
-  <script>try{if(localStorage.getItem("ap-bar-dismissed-v1"))document.documentElement.classList.add("ap-bar-off")}catch(e){}</script>
+  <script>try{if(2592000000>Date.now()-localStorage.getItem("ap-bar-dismissed-v2"))document.documentElement.classList.add("ap-bar-off")}catch(e){}</script>
   <meta name="robots" content="index, follow">
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Amir Zare — AI &amp; Data Engineer, Founder of DataLayer</title>
@@ -137,6 +137,17 @@
       }
     },
     {
+      "@type": "WebApplication",
+      "@id": "https://agentack.app/#app",
+      "name": "AgenTack",
+      "url": "https://agentack.app/",
+      "applicationCategory": "BusinessApplication",
+      "creator": {
+        "@id": "https://amirzare.com/#person"
+      },
+      "description": "An AI website maker for small businesses."
+    },
+    {
       "@type": "WebSite",
       "@id": "https://amirzare.com/#website",
       "name": "Amir Zare",
@@ -155,13 +166,13 @@
   <link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="/site.webmanifest">
-    <link rel="stylesheet" href="/styles.css?v=86eb7e2eff">
+    <link rel="stylesheet" href="/styles.css?v=e1fbb1890c">
   </head>
   <body>
     <!-- scroll progress bar -->
     <div id="scroll-progress" aria-hidden="true"></div>
-    <section class="ap-bar" id="ap-bar" aria-label="Announcement" data-key="ap-bar-dismissed-v1">
-      <p class="ap-bar-text"><strong>Amir&rsquo;s new project:</strong> <span class="ap-long">free websites for you or your AI agent, in 30 seconds.</span><span class="ap-short">free websites &middot;</span> <a href="https://agentack.app/?utm_source=amirzare&amp;utm_medium=banner" target="_blank" rel="noopener" aria-label="Try it (opens in a new tab)">Try it <span aria-hidden="true">&rarr;</span></a></p>
+    <section class="ap-bar" id="ap-bar" aria-label="Announcement" data-key="ap-bar-dismissed-v2">
+      <p class="ap-bar-text"><strong>Amir&rsquo;s new project:</strong> <span class="ap-long">describe your business, get a website. Free to try.</span><span class="ap-short">get a website &middot;</span> <a href="https://agentack.app/?utm_source=amirzare&amp;utm_medium=referral&amp;utm_campaign=top_bar" target="_blank" rel="noopener" aria-label="Try AgenTack (opens in a new tab)">Try AgenTack <span aria-hidden="true">&rarr;</span></a></p>
       <button type="button" class="ap-bar-x" aria-label="Dismiss"><span aria-hidden="true">&times;</span></button>
     </section>
     <header class="site-header">
@@ -228,7 +239,8 @@
               fill="currentColor" />
           </svg>
           <p>I build data pipelines, analytics platforms, and production LLM apps. Founder of
-            <a href="https://usedatalayer.com" target="_blank" rel="noopener">DataLayer</a>.</p>
+            <a href="https://usedatalayer.com" target="_blank" rel="noopener">DataLayer</a> and
+            <a href="https://agentack.app/?utm_source=amirzare&amp;utm_medium=referral&amp;utm_campaign=intro" target="_blank" rel="noopener">AgenTack</a>.</p>
           <p class="hp-note">Open to full-time &amp; contract roles · remote / hybrid</p>
         </div>
 
@@ -341,6 +353,23 @@
         <article class="featured-project reveal">
           <div class="featured-media">
             <div class="img-placeholder">
+              <img class="img-src img-top" src="images/agentpages.webp" alt="AgenTack home page with a box to describe the website to build" loading="lazy" width="1200" height="900">
+              <div class="img-fallback" aria-hidden="true">AgenTack</div>
+            </div>
+          </div>
+          <div class="featured-content">
+            <h3><span class="proj-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3 12h18" /><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" /></svg></span> <a class="proj-link" href="/projects/agentpages/">AgenTack</a></h3>
+            <p class="proj-summary">An AI website maker for small businesses. You describe your business, and it makes and hosts the website. Customers can connect their own domain on paid plans.</p>
+            <ul class="proj-chips"><li>Describe your business</li><li>Hosting included</li><li>Own domain on paid plans</li></ul>
+            <ul class="proj-tags"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>Docker</li><li class="proj-tag-more" title="Cloudflare">+1</li></ul>
+            <div class="proj-actions"><button type="button" class="btn proj-more" aria-expanded="false" aria-controls="d-agentack"><span>Read more</span><svg class="btn-icon chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><a class="btn primary" href="https://agentack.app/?utm_source=amirzare&amp;utm_medium=referral&amp;utm_campaign=projects" target="_blank" rel="noopener">Visit AgenTack <span aria-hidden="true">&rarr;</span></a><!-- build:claude-agentpages --><a class="btn on-claude" href="https://claude.ai/directory/agentack" target="_blank" rel="noopener" aria-label="Published on Claude (opens in a new tab)">Published on Claude <span aria-hidden="true">&#8599;</span></a><!-- /build:claude-agentpages --></div>
+            <div class="proj-details" id="d-agentack" hidden><p><strong>Problem:</strong> AI agents can write a web page in seconds, but putting it online still takes accounts, build steps, and settings.</p><p><strong>Solution:</strong> A web app where people describe a site in a chat or upload their files, an HTTP API that takes a site's files as JSON and returns a live URL, and an MCP server that gives AI apps tools to publish, update, rename, list, and delete sites. Published pages are untrusted, so each site has its own address and a sandbox Content Security Policy, and the service that shows them can only read their files.</p><p><strong>Impact:</strong> Live at agentack.app and in active development. Each site goes live at its own *.agentack.site address.</p><p class="muted"><strong>Tech:</strong> Python, FastAPI, PostgreSQL, Docker, Cloudflare</p></div>
+          </div>
+        </article>
+
+        <article class="featured-project reveal">
+          <div class="featured-media">
+            <div class="img-placeholder">
               <img class="img-src img-contain dark" src="images/flowfleet.webp" alt="FlowFleet: real-time streaming for logistics, with a live fleet dashboard built on Kafka, Flink, Kubernetes, and PostgreSQL" loading="lazy" width="1000" height="750">
               <div class="img-fallback" aria-hidden="true">FlowFleet</div>
             </div>
@@ -386,23 +415,6 @@
             <ul class="proj-tags"><li>Spark</li><li>dbt</li><li>BigQuery</li><li>DuckDB</li><li class="proj-tag-more" title="Python, Kafka, Terraform, GitHub Actions">+4</li></ul>
             <div class="proj-actions"><button type="button" class="btn proj-more" aria-expanded="false" aria-controls="d-crypto"><span>Read more</span><svg class="btn-icon chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><a class="btn" href="https://github.com/mrprogrammingx/crypto-analytics-platform" target="_blank" rel="noopener"><svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="14" height="14"><path d="M12 .5C5.7.5.6 5.7.6 12c0 5.1 3.3 9.5 7.9 11 .6.1.8-.3.8-.6v-2.1c-3.2.7-3.8-1.4-3.8-1.4-.5-1.2-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 .1 1.6.7 2 1.1.1-.9.4-1.5.7-1.8-2.6-.3-5.3-1.3-5.3-6 0-1.3.5-2.4 1.2-3.3-.1-.3-.5-1.6.1-3.3 0 0 1-.3 3.3 1.3 1-.3 2-.4 3-.4s2 .1 3 .4c2.3-1.6 3.3-1.3 3.3-1.3.6 1.7.2 3 .1 3.3.8.9 1.2 2 1.2 3.3 0 4.7-2.7 5.7-5.3 6 .4.3.7 1 .7 2v3c0 .3.2.7.8.6 4.6-1.5 7.9-5.9 7.9-11C23.4 5.7 18.3.5 12 .5z"/></svg>Repository</a></div>
             <div class="proj-details" id="d-crypto" hidden><p><strong>Problem:</strong> Crypto market data arrives constantly and raw; analysts need trustworthy, modeled, analytics-ready datasets.</p><p><strong>Solution:</strong> An end-to-end lakehouse with hourly Spark ingestion running on GitHub Actions, modeled in dbt as a 4-layer medallion pipeline (staging, bronze, silver, gold) with not_null and unique tests in CI against DuckDB and BigQuery, and GCP infrastructure provisioned with Terraform.</p><p><strong>Impact:</strong> Automated, tested, documented pipelines — dbt docs published on GitHub Pages — feeding dashboards for market trend analysis. Extending with Snowflake and AI-assisted anomaly detection.</p><p class="muted"><strong>Tech:</strong> Spark, dbt, BigQuery, DuckDB, Python, Kafka, Terraform, GitHub Actions</p></div>
-          </div>
-        </article>
-
-        <article class="featured-project reveal">
-          <div class="featured-media">
-            <div class="img-placeholder">
-              <img class="img-src img-top" src="images/agentpages.webp" alt="AgenTack home page with a box to describe the website to build" loading="lazy" width="1200" height="900">
-              <div class="img-fallback" aria-hidden="true">AgenTack</div>
-            </div>
-          </div>
-          <div class="featured-content">
-            <h3><span class="proj-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3 12h18" /><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" /></svg></span> <a class="proj-link" href="/projects/agentpages/">AgenTack</a></h3>
-            <p class="proj-summary">A static-site host and MCP server that publishes websites from chat, API requests, or AI agents.</p>
-            <ul class="proj-chips"><li>MCP server</li><li>CSP-sandboxed sites</li><li>Read-only sites service</li></ul>
-            <ul class="proj-tags"><li>Python</li><li>FastAPI</li><li>MCP</li><li>SQLite</li><li class="proj-tag-more" title="Content Security Policy">+1</li></ul>
-            <div class="proj-actions"><button type="button" class="btn proj-more" aria-expanded="false" aria-controls="d-agentack"><span>Read more</span><svg class="btn-icon chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><a class="btn primary" href="https://agentack.app/" target="_blank" rel="noopener">Open AgenTack</a><!-- build:claude-agentpages --><a class="btn on-claude" href="https://claude.ai/directory/agentack" target="_blank" rel="noopener" aria-label="Published on Claude (opens in a new tab)">Published on Claude <span aria-hidden="true">&#8599;</span></a><!-- /build:claude-agentpages --></div>
-            <div class="proj-details" id="d-agentack" hidden><p><strong>Problem:</strong> AI agents can write a web page in seconds, but putting it online still takes accounts, build steps, and settings.</p><p><strong>Solution:</strong> A web app where people describe a site in a chat or upload their files, an HTTP API that takes a site's files as JSON and returns a live URL, and an MCP server that gives AI apps tools to publish, update, rename, list, and delete sites. Published pages are untrusted, so each site has its own address and a sandbox Content Security Policy, and the service that shows them can only read their files.</p><p><strong>Impact:</strong> Live at agentack.app and in active development. Each site goes live at its own *.agentack.site address.</p><p class="muted"><strong>Tech:</strong> Python, FastAPI, MCP, SQLite, Content Security Policy</p></div>
           </div>
         </article>
 
@@ -714,6 +726,15 @@
         </div>
       </div>
     </section>
+    <!-- build:agentack-card -->
+    <section class="at-sec" aria-labelledby="at-card-title">
+      <div class="at-card">
+        <h2 id="at-card-title" class="at-card-h">Need a website for your business?</h2>
+        <p>Try AgenTack, the website maker I built. Describe your business and it makes the website for you. Free to try.</p>
+        <a class="at-link" href="https://agentack.app/?utm_source=amirzare&amp;utm_medium=referral&amp;utm_campaign=home_card" target="_blank" rel="noopener" aria-label="Try AgenTack (opens in a new tab)">Try AgenTack <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </section>
+    <!-- /build:agentack-card -->
   </main>
 
   <footer class="site-footer footer-rich">
@@ -763,7 +784,7 @@
     <div class="ask"><a class="ask-btn" href="/#ask" data-ask-jump aria-label="Ask my AI about me"><svg viewBox="0 0 32 32" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 6h20a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H14l-6 5v-5H6a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z"/><circle cx="11" cy="15" r="1.3" fill="currentColor" stroke="none"/><circle cx="16" cy="15" r="1.3" fill="currentColor" stroke="none"/><circle cx="21" cy="15" r="1.3" fill="currentColor" stroke="none"/></svg><span class="ask-label">Ask my AI about me</span></a></div>
   </footer>
 
-  <script src="/script.js?v=120bd2105e" defer></script>
+  <script src="/script.js?v=c6847bee5f" defer></script>
 </body>
 
 </html>
