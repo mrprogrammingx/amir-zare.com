@@ -146,7 +146,7 @@
   setTheme(saved);
   if(themeBtn){ themeBtn.addEventListener('click', ()=> setTheme(document.documentElement.getAttribute('data-theme')==='light'?'dark':'light')) }
 
-  // Announcement bar (tools/build.py ap_bar): × hides it and remembers that under its versioned key. If storage fails
+  // Announcement bar (tools/build.py ap_bar): × hides it for 30 days (AP_BAR_DAYS) by storing the time under its versioned key. If storage fails
   // it is hidden for this page only. The inline script in <head> reads the same key so a dismissed bar never flashes.
   const apBar = document.getElementById('ap-bar');
   const apClose = apBar && apBar.querySelector('.ap-bar-x');
@@ -172,7 +172,7 @@
     apTrack('agentpages_banner_dismiss');
     const hadFocus = document.activeElement === apClose;
     document.documentElement.classList.add('ap-bar-off');
-    _safeSetItem(apBar.dataset.key, '1');
+    _safeSetItem(apBar.dataset.key, Date.now());
     const logo = document.querySelector('.site-header .logo');  // keep keyboard focus on the page, not on <body>
     if (hadFocus && logo) logo.focus();
   });

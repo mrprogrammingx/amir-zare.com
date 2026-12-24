@@ -141,7 +141,12 @@
       "In AgenTack, the sites service is read-only, only reads published files and never touches the database.",
       "In AgenTack, Amir served untrusted uploaded pages from a separate origin inside a CSP sandbox, and built a sandbox test page that checks the isolation guarantees (opaque origin; storage, cookies and fetch blocked).",
       "In AgenTack, Amir added API-key bearer authentication, upload size limits, and a web dashboard for publishing, updating and deleting sites from a folder.",
-      "AgenTack uses Python, FastAPI, SQLite, and Content Security Policy."
+      "AgenTack uses Python, FastAPI, PostgreSQL, Docker, and Cloudflare.",
+      "AgenTack is an AI website maker for small businesses.",
+      "Amir Zare is the founder of AgenTack.",
+      "AgenTack customers describe their business, and AgenTack makes and hosts the website.",
+      "AgenTack customers can connect their own domain on paid plans.",
+      "AgenTack is free to try."
     ]
   },
   {

@@ -18,7 +18,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-from content import ABOUT, CASE_STUDIES, COMMUNITY, CORE_SKILLS, LINKS, PROJECTS, SHORT_RESUME, SITE  # noqa: E402
+from content import AGENTACK_URL, agentack_link, ABOUT, CASE_STUDIES, COMMUNITY, CORE_SKILLS, LINKS, PROJECTS, SHORT_RESUME, SITE  # noqa: E402
 from i18n import CONNECT_EN, FEATURED, LANG_NAME, LANG_ORDER, LANG_SHORT, NAME, OG_LOCALE, RTL, T, UI  # noqa: E402
 
 from import_resume import privacy_check  # noqa: E402
@@ -242,12 +242,14 @@ def header(home, active=None, lang="en", alts=None):
 
 
 # Announcement bar above the shared header (every page with it except the 404; /connect/ has no header). Rendered here,
-# not by script.js, so the page doesn't jump. Dismissing stores AP_BAR_KEY; AP_BAR_HEAD runs in <head> before the body is
-# parsed and adds .ap-bar-off to <html>, so a dismissed bar never flashes. Bump the key's -vN for a new announcement.
-AP_BAR_KEY = "ap-bar-dismissed-v1"
-AP_BAR_URL = "https://agentack.app/?utm_source=amirzare&amp;utm_medium=banner"
-AP_BAR_HEAD = (f'<script>try{{if(localStorage.getItem("{AP_BAR_KEY}"))document.documentElement.classList.add("ap-bar-off")}}'
-               'catch(e){}</script>')
+# not by script.js, so the page doesn't jump. Dismissing stores the time under AP_BAR_KEY; AP_BAR_HEAD runs in <head>
+# before the body is parsed and adds .ap-bar-off to <html> for AP_BAR_DAYS after that, so a dismissed bar never flashes.
+# Bump the key's -vN for a new announcement.
+AP_BAR_KEY = "ap-bar-dismissed-v2"
+AP_BAR_DAYS = 30
+AP_BAR_URL = agentack_link("top_bar")
+AP_BAR_HEAD = (f'<script>try{{if({AP_BAR_DAYS * 86400000}>Date.now()-localStorage.getItem("{AP_BAR_KEY}"))'
+               'document.documentElement.classList.add("ap-bar-off")}catch(e){}</script>')
 
 
 def ap_bar(lang="en", indent="  "):
@@ -255,13 +257,26 @@ def ap_bar(lang="en", indent="  "):
     u = UI[lang]
     arrow = "&larr;" if lang in RTL else "&rarr;"
     label = u["ap_try"]
-    if u.get("ap_try_short"):  # a shorter link label on phones where "Try it" is long (ru, de)
+    if u.get("ap_try_short"):  # a shorter link label on phones where the full one is long
         label = f'<span class="ap-long">{u["ap_try"]}</span><span class="ap-short">{u["ap_try_short"]}</span>'
     return (f'<section class="ap-bar" id="ap-bar" aria-label="{u["ap_region"]}" data-key="{AP_BAR_KEY}">\n'
             f'{indent}  <p class="ap-bar-text"><strong>{u["ap_lead"]}</strong> <span class="ap-long">{u["ap_long"]}</span>'
             f'<span class="ap-short">{u["ap_short"]} &middot;</span> <a href="{AP_BAR_URL}" target="_blank" rel="noopener" aria-label="{u["ap_try"]} ({u["new_tab"]})">{label} <span aria-hidden="true">{arrow}</span></a></p>\n'
             f'{indent}  <button type="button" class="ap-bar-x" aria-label="{u["ap_dismiss"]}"><span aria-hidden="true">&times;</span></button>\n'
             f'{indent}</section>')
+
+
+def agentack_card(lang="en"):
+    """Home: the last block above the footer. A text link, so it stays quieter than the page's buttons."""
+    u = UI[lang]
+    arrow = "&larr;" if lang in RTL else "&rarr;"
+    return f'''<section class="at-sec" aria-labelledby="at-card-title">
+      <div class="at-card">
+        <h2 id="at-card-title" class="at-card-h">{u["at_card_h"]}</h2>
+        <p>{u["at_card_text"]}</p>
+        <a class="at-link" href="{agentack_link("home_card")}" target="_blank" rel="noopener" aria-label="{u["ap_try"]} ({u["new_tab"]})">{u["ap_try"]} <span aria-hidden="true">{arrow}</span></a>
+      </div>
+    </section>'''
 
 
 def bubble_icon(size):
@@ -382,6 +397,9 @@ PERSON = {
 ORG = {"@type": "Organization", "@id": "https://usedatalayer.com/#org", "name": "DataLayer", "url": "https://usedatalayer.com",
        "founder": {"@id": SITE["url"] + "/#person"}, "description": "An AI-powered analytics platform for e-commerce sellers.",
        "subjectOf": PRESS_LD}
+AGENTACK = {"@type": "WebApplication", "@id": AGENTACK_URL + "#app", "name": "AgenTack", "url": AGENTACK_URL,
+            "applicationCategory": "BusinessApplication", "creator": {"@id": SITE["url"] + "/#person"},
+            "description": "An AI website maker for small businesses."}
 
 
 def breadcrumbs(trail):
@@ -514,7 +532,7 @@ def ppath(p):
     return p.get("path", f"/projects/{p['slug']}/")
 
 
-ALL = PROJECTS[:4] + CASE_STUDIES + PROJECTS[4:]
+ALL = PROJECTS[:5] + CASE_STUDIES + PROJECTS[5:]
 
 FEATURE_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>'
 
@@ -654,6 +672,8 @@ def project_page(p):
             "headline": plain(p["subtitle"]), "description": plain(p["summary"]), "url": SITE["url"] + path,
             "image": SITE["url"] + og_image(p["slug"]), "dateCreated": p["year"], "author": {"@id": SITE["url"] + "/#person"},
             "keywords": ", ".join(plain(t) for t in p["tech"])}
+    if p.get("site"):
+        work["sameAs"] = p["site"]
     if code_repo:
         work["codeRepository"] = code_repo
         work["programmingLanguage"] = [t for t in p["tech"] if t.split()[0] in ("Python", "Java", "PHP", "SQL", "TypeScript", "JavaScript")]
@@ -1188,7 +1208,7 @@ HOME_TITLE = "Amir Zare — AI & Data Engineer, Founder of DataLayer"
 
 def home_seo():
     desc = "Portfolio of Amir Zare — AI & Data Engineer and Founder of DataLayer. Data pipelines, analytics platforms, A/B testing, and production LLM applications."
-    graph = [PERSON, ORG, {"@type": "WebSite", "@id": SITE["url"] + "/#website", "name": "Amir Zare", "url": SITE["url"] + "/",
+    graph = [PERSON, ORG, AGENTACK, {"@type": "WebSite", "@id": SITE["url"] + "/#website", "name": "Amir Zare", "url": SITE["url"] + "/",
                            "publisher": {"@id": SITE["url"] + "/#person"}}]
     return seo_tags(HOME_TITLE, desc, "/", og_image("home"), alts=alts_for("home")) + "\n  " + jsonld(graph)
 
@@ -1218,7 +1238,7 @@ def sync_existing(path, home=False):
     ind = re.search(r"\n([ \t]*)(?:<(?:div|section) class=\"ap-bar\"|<header class=\"site-header\">)", src).group(1)
     out = replace_block(src, r'(?:<(?:div|section) class="ap-bar"[^>]*>.*?</(?:div|section)>\s*)?<header class="site-header">', r"</header>",
                         ap_bar(indent=ind) + "\n" + ind + header(home=home, alts=alts_for("home") if home else None))
-    out = re.sub(r"\n  <script>try\{if\(localStorage\.getItem\(\"ap-bar-[^<]*</script>", "", out)
+    out = re.sub(r"\n  <script>try\{if\([^<]*\"ap-bar-[^<]*</script>", "", out)
     out = re.sub(r"(<meta charset=\"utf-8\" ?/?>)", lambda m: m.group(1) + "\n  " + AP_BAR_HEAD, out, count=1)
     out = replace_block(out, r'<footer class="site-footer[^"]*">', r"</footer>", footer(telegram=path != "resume.html"))
     out = re.sub(r"styles\.css\?v=[0-9a-z]+", f"styles.css?v={CSS_VERSION}", out)
@@ -1230,6 +1250,8 @@ def sync_existing(path, home=False):
         out = re.sub(r"<title>.*?</title>", f"<title>{esc(HOME_TITLE)}</title>", out, count=1)
         out = replace_block(out, r"<!-- build:book -->", r"<!-- /build:book -->", "<!-- build:book -->\n    " + book_section() + "\n    <!-- /build:book -->")
         out = replace_block(out, r"<!-- build:ask -->", r"<!-- /build:ask -->", "<!-- build:ask -->\n    " + ask_section() + "\n    <!-- /build:ask -->")
+        out = replace_block(out, r"<!-- build:agentack-card -->", r"<!-- /build:agentack-card -->",
+                            "<!-- build:agentack-card -->\n    " + agentack_card() + "\n    <!-- /build:agentack-card -->")
         out = replace_block(out, r"<!-- build:all-projects -->", r"<!-- /build:all-projects -->",
                             "<!-- build:all-projects -->" + all_projects_button() + "<!-- /build:all-projects -->")
         for p in ALL:  # the project cards are hand-written; only this button is filled in, so its URL stays in content.py
@@ -1677,8 +1699,10 @@ def kb_entries():
         sents = [finish(f"{full}{when} is one of Amir Zare's projects")]
         for b in rp["bullets"]:
             sents += facts(b, f"In {rp['name']}, ", noun_subject=rp["name"])
-        if rp["tech"]:
-            sents.append(finish(f"{rp['name']} uses {join_items(rp['tech'])}"))
+        tech = (sp or {}).get("kb_tech") or rp["tech"]
+        if tech:
+            sents.append(finish(f"{rp['name']} uses {join_items(tech)}"))
+        sents += (sp or {}).get("kb", [])  # last, so the ids of the resume's facts (project-x#n) don't move
         out.append({"id": pid, "title": full, "url": url, "sentences": sents})
 
     training = []
@@ -1945,8 +1969,9 @@ def not_found_page():
 # ---------------------------------------------------------------- translated pages (Home, About, Community)
 
 def fill(text):
-    """Replace {DL}/{NEWS} placeholders in translated strings with links."""
+    """Replace {DL}/{AT}/{NEWS} placeholders in translated strings with links."""
     return (text.replace("{DL}", '<a href="https://usedatalayer.com" target="_blank" rel="noopener">DataLayer</a>')
+                .replace("{AT}", f'<a href="{agentack_link("intro")}" target="_blank" rel="noopener">AgenTack</a>')
                 .replace("{NEWS}", f'<a href="{PRESS["url"]}" target="_blank" rel="noopener">NEWS.am Tech</a>'))
 
 
@@ -1956,7 +1981,7 @@ def local_graph(lang, key, title, desc, extra=()):
                "isPartOf": {"@id": SITE["url"] + "/#website"}}
     if key in ("home", "about"):
         page_ld["mainEntity"] = {"@id": SITE["url"] + "/#person"}
-    return [page_ld, PERSON, ORG, *extra]
+    return [page_ld, PERSON, ORG, *([AGENTACK] if key == "home" else []), *extra]
 
 
 def local_home(lang):
@@ -1974,7 +1999,10 @@ def local_home(lang):
         tag, title = (f'a class="pj-card" href="{ppath(p)}" hreflang="en"', f'<span class="pj-title">{p["title"]}</span>')
         if button:
             tag, title = ('div class="pj-card pj-multi"', f'<a class="pj-title" href="{ppath(p)}" hreflang="en">{p["title"]}</a>')
-            button = "\n              " + button
+            if p.get("visit"):
+                button = (f'<a class="cta-btn" href="{p["visit"]}" target="_blank" rel="noopener" aria-label="{u["at_visit"]} ({u["new_tab"]})">'
+                          f'{u["at_visit"]} <span aria-hidden="true">{"&larr;" if lang in RTL else "&rarr;"}</span></a>') + button
+            button = f'\n              <span class="pj-btns">{button}</span>'
         cards.append(f'''
           <{tag}>
             <span class="pj-media{img_class(p.get("image_fit", "cover"))}"><img src="{p["image"]}" alt="" loading="lazy"></span>
@@ -1992,7 +2020,7 @@ def local_home(lang):
           <p class="lh-kicker">{h["kicker"]}</p>
           <h1 class="lh-name">{NAME[lang]}</h1>
           <p class="lh-role">{u["role"]}</p>
-          <p class="lh-tag">{h["tagline"]}</p>
+          <p class="lh-tag">{fill(h["tagline"])}</p>
           <div class="pg-actions">
             <a class="cta-btn primary" href="{lpath(lang, "connect")}">{h["cta_contact"]}</a>
             <a class="cta-btn" href="#projects">{h["cta_projects"]}</a>
@@ -2047,7 +2075,8 @@ def local_home(lang):
           <a class="cta-btn" href="{lpath(lang, "connect")}">{QR_ICON}{h["card"]}</a>
         </div>
       </div>
-    </section>'''
+    </section>
+    {agentack_card(lang)}'''
     graph = local_graph(lang, "home", h["title"], h["desc"])
     return page(h["title"], h["desc"], lpath(lang, "home"), body, og_image("home"), graph, active="home", og_type="profile",
                 lang=lang, alts=alts_for("home"))

@@ -35,6 +35,14 @@ SITE = {
 
 GH = "https://github.com/mrprogrammingx/"
 
+AGENTACK_URL = "https://agentack.app/"  # the plain address: JSON-LD and anywhere a link isn't clicked
+
+
+def agentack_link(campaign):
+    """AgenTack link for an href; campaign: top_bar, intro, projects or home_card."""
+    return f"{AGENTACK_URL}?utm_source=amirzare&amp;utm_medium=referral&amp;utm_campaign={campaign}"
+
+
 # Former hand-written case studies, now generated at their original URLs with extra sections.
 CASE_STUDIES = [
     {
@@ -187,6 +195,39 @@ PROJECTS = [
         "links": [("Live product", "https://usedatalayer.com/products/evolution-agent"), ("Repository", GH + "datalayer-growth-agent")],
     },
     {
+        "slug": "agentpages",  # AgenTack's old name: kept, the URL is linked and indexed and GitHub Pages can't redirect it
+        "title": "AgenTack",
+        "subtitle": "AI website maker for small businesses",
+        "year": "2026", "category": "AI / Agents", "status": "Live",
+        "image": "/images/agentpages.webp", "image_fit": "top",
+        "summary": "An AI website maker for small businesses. You describe your business, and it makes and hosts the website. Customers can connect their own domain on paid plans.",
+        "highlights": ["Describe your business", "Hosting included", "Own domain on paid plans"],
+        "problem": "AI agents can write a web page in seconds, but putting it online still takes accounts, build steps, and settings.",
+        "built": [
+            "A web app at <a href=\"https://agentack.app/\" target=\"_blank\" rel=\"noopener\">agentack.app</a> where people describe a site in a chat or upload their files, then update or delete their sites in a dashboard.",
+            "An HTTP API: an agent or script sends the site&rsquo;s files as JSON with its API key and gets back a live URL.",
+            "An MCP server at <code>https://mcp.agentack.app/mcp</code> that gives AI apps tools to publish, update, rename, list, and delete sites.",
+            "A separate service that shows the published sites. It can only read their files and never sees the database.",
+            "Untrusted pages served with a sandbox Content Security Policy, each site at its own address, so a page can&rsquo;t read cookies or browser storage or act as AgenTack or another site.",
+            "API keys stored only as hashes, sign-in links by email instead of passwords, and upload size limits.",
+        ],
+        "impact": ["Live at agentack.app and in active development."],
+        "tech": ["Python", "FastAPI", "PostgreSQL", "Docker", "Cloudflare"],
+        "links": [("Visit AgenTack", agentack_link("projects")), ("API docs", "https://agentack.app/agents/docs"), ("Sample site", "https://heyangaj.agentack.site/")],
+        "writeup": "/blog/agentack-ask-claude-for-a-website/",
+        "claude_listing": "https://claude.ai/directory/agentack",  # optional: the "Published on Claude" button (build.py claude_button)
+        "visit": agentack_link("projects"),  # localized home cards: a link to the product next to the page link
+        "site": AGENTACK_URL,  # JSON-LD
+        # kb.json ("Ask about Amir"): facts added to the resume's; kb_tech replaces the resume's tech list
+        "kb": ["AgenTack is an AI website maker for small businesses.",
+               "Amir Zare is the founder of AgenTack.",
+               "AgenTack customers describe their business, and AgenTack makes and hosts the website.",
+               "AgenTack customers can connect their own domain on paid plans.",
+               "AgenTack is free to try."],
+        "kb_tech": ["Python", "FastAPI", "PostgreSQL", "Docker", "Cloudflare"],
+        "note": "The source code is in a private repository.",
+    },
+    {
         "slug": "flowfleet",
         "title": "FlowFleet",
         "subtitle": "Real-time logistics data platform",
@@ -325,30 +366,6 @@ PROJECTS = [
         "impact": ["An end-to-end example of agentic system design, from orchestration to a live user interface."],
         "tech": ["Python", "FastAPI", "Next.js 14", "JWT", "SSE", "SQLite / PostgreSQL"],
         "links": [("Repository", GH + "job-hunter")],
-    },
-    {
-        "slug": "agentpages",  # AgenTack's old name: kept, the URL is linked and indexed and GitHub Pages can't redirect it
-        "title": "AgenTack",
-        "subtitle": "Static-site host and MCP server for AI agents",
-        "year": "2026", "category": "AI / Agents", "status": "Live",
-        "image": "/images/agentpages.webp", "image_fit": "top",
-        "summary": "A static-site host and MCP server that publishes websites from chat, API requests, or AI agents. Each site goes live at its own *.agentack.site address.",
-        "highlights": ["MCP server", "CSP-sandboxed sites", "Read-only sites service"],
-        "problem": "AI agents can write a web page in seconds, but putting it online still takes accounts, build steps, and settings.",
-        "built": [
-            "A web app at <a href=\"https://agentack.app/\" target=\"_blank\" rel=\"noopener\">agentack.app</a> where people describe a site in a chat or upload their files, then update or delete their sites in a dashboard.",
-            "An HTTP API: an agent or script sends the site&rsquo;s files as JSON with its API key and gets back a live URL.",
-            "An MCP server at <code>https://mcp.agentack.app/mcp</code> that gives AI apps tools to publish, update, rename, list, and delete sites.",
-            "A separate service that shows the published sites. It can only read their files and never sees the database.",
-            "Untrusted pages served with a sandbox Content Security Policy, each site at its own address, so a page can&rsquo;t read cookies or browser storage or act as AgenTack or another site.",
-            "API keys stored only as hashes, sign-in links by email instead of passwords, and upload size limits.",
-        ],
-        "impact": ["Live at agentack.app and in active development."],
-        "tech": ["Python", "FastAPI", "MCP", "SQLite", "Content Security Policy"],
-        "links": [("Open AgenTack", "https://agentack.app/"), ("API docs", "https://agentack.app/agents/docs"), ("Sample site", "https://heyangaj.agentack.site/")],
-        "writeup": "/blog/agentack-ask-claude-for-a-website/",
-        "claude_listing": "https://claude.ai/directory/agentack",  # optional: the "Published on Claude" button (build.py claude_button)
-        "note": "The source code is in a private repository.",
     },
     {
         "slug": "gdg-yerevan-multi-agent-workshop",
